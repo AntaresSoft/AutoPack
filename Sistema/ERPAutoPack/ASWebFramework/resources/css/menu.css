@@ -1,0 +1,127 @@
+﻿/*
+ * AntaresSoft Web Framework - Menu Styles
+ * v1.0.0
+ * https://antaressoft.com
+ * 
+ * Date: 2022-09-02
+ */
+
+.as-menu-panel {
+    position: relative;
+}
+    .as-menu-panel a, .as-menu-panel a:hover {
+        text-decoration: none;
+    }
+
+.as-menu-section {
+    color: #444;
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: #ccc;
+    background-repeat: repeat-x;
+    border: none;
+    width: 99%;
+    height: 25px;
+    padding: 5px 0px 5px 10px;
+    cursor: pointer;
+}
+
+.as-menu-panel-options {
+    border: none;
+    min-height: 11px;
+    width: 99%;
+    padding: 0px 0px 0px 10px;
+}
+    .as-menu-panel-options .as-menu-section {
+        color: #000;
+        background-color: #fff;
+        height: 25px;
+        padding: 10px 0px 5px 10px;
+        cursor: default;
+    }
+
+.as-menu-option {
+    position: relative;
+    font-size: 0.9em;
+    text-align: center;
+    color: #444;
+    width: 110px;
+    height: 110px;
+    margin: 10px 20px;
+    cursor: pointer;
+    padding: 2px;
+    display: inline-table;
+    border: solid 1px #444;
+    border-radius: 20px;
+    box-shadow: 5px 5px 10px #000;
+}
+    .as-menu-option a {
+        color: #000;
+    }
+
+.as-menu-end {
+    background-color: #ccc;
+    border: none;
+    width: 99%;
+    height: 5px;
+    padding: 0px;
+    clear: both;
+}
+
+.as-menu-option-icon {
+    border: none;
+    width: 60px;
+    height: 60px;
+    margin-top: 10px;
+    margin-left: 25px;
+    display: block;
+}
+
+/**** Small menu ****/
+.as-left-panel a {
+    text-decoration: none;
+}
+.as-left-panel .as-menu-section {
+    color: #000;
+    font-size: 1.1em;
+    font-weight: bold;
+    background: none;
+    border: none;
+    padding: 0px;
+}
+.as-left-panel .as-menu-panel-options {
+    height: auto;
+    background: none;
+    padding: 0px 0px 10px;
+}
+    .as-left-panel .as-menu-option, .as-left-panel .as-menu-panel-options .as-menu-section {
+        font-size: 1em;
+        text-align: left;
+        width: auto;
+        height: auto;
+        margin: 0px 0px 5px 10px;
+        float: none;
+        display: block;
+        cursor: pointer;
+        padding: 0px;
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+    .as-left-panel .as-menu-panel-options .as-menu-section {
+        cursor: default;
+    }
+.as-left-panel .as-menu-end {
+    background: none;
+    border: none;
+    width: 0px;
+    height: 0px;
+    padding: 0px;
+}
+.as-left-panel .as-menu-option-icon {
+    border: none;
+    width: 30px;
+    height: 30px;
+    margin: 0px 2px -10px 0px;
+    display: inline;
+}

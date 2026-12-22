@@ -1,0 +1,73 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/masterDefault.Master" AutoEventWireup="true" CodeBehind="masterPages.master.cs" Inherits="ASWebFramework.masterPages" %>
+<%@ Register Src="~/UserControls/FrameworkControls/AppMenuControl.ascx" TagPrefix="AntaresSoft" TagName="AppMenuControl" %>
+<asp:Content ID="HeadSection" ContentPlaceHolderID="cphHeadSection" runat="server">
+    <asp:ContentPlaceHolder ID="cphHeadSection" runat="server" />
+</asp:Content>
+<asp:Content ID="Header" ContentPlaceHolderID="cphHeader" runat="server">
+    <nav id="TopMenuShow">
+        <span class="as-btn-menu">
+            <svg width="30" height="30" onclick="showHideMenu()">
+                <path id="MenuBtnLn1" d="M0,5 30,5" stroke="#444" stroke-width="2" />
+                <path id="MenuBtnLn2" d="M0,14 30,14" stroke="#444" stroke-width="2" />
+                <path id="MenuBtnLn3" d="M0,23 30,23" stroke="#444" stroke-width="2" />
+                <path id="x1" d="M0,0 30,30" stroke="#444" stroke-width="0" />
+                <path id="x2" d="M30,0 0,30" stroke="#444" stroke-width="0" />
+            </svg>
+            <span id="LabelMenu" class="as-menu-label">MENU</span>
+        </span>
+    </nav>
+    <nav id="TopMenuHide">
+        <span class="as-btn-menu">
+            <svg width="30" height="30" onclick="openMenu()">
+                <path d="M0,5 30,5" stroke="#444" stroke-width="2" />
+                <path d="M0,14 30,14" stroke="#444" stroke-width="2" />
+                <path d="M0,23 30,23" stroke="#444" stroke-width="2" />
+                <path d="M0,0 30,30" stroke="#444" stroke-width="0" />
+                <path d="M30,0 0,30" stroke="#444" stroke-width="0" />
+            </svg>
+            <span class="as-menu-label">MENU</span>
+        </span>
+    </nav>
+</asp:Content>
+<asp:Content ID="Main" ContentPlaceHolderID="cphMain" runat="server">
+    <div id="LeftBar">
+        <div id="Scroll">
+            <div class="as-left-panel">
+                <div class="as-menu-close" onclick="closeMenu()">&times; Close</div>
+                <a href="../Default.aspx"><div class='as-menu-option'><img class="as-menu-option-icon" src="../resources/images/menu_images/home.png" />Home</div></a>
+                <AntaresSoft:AppMenuControl runat="server" id="AppMenuControl" />
+            </div>
+        </div>
+    </div>
+    <div id="Content">
+        <div id="TitleArea">
+            <div class="as-page-icon">
+                <asp:ContentPlaceHolder ID="cphTitlePageIcon" runat="server" />
+            </div>
+            <div class="as-page-name">
+                <asp:ContentPlaceHolder ID="cphTitlePageName" runat="server" />
+            </div>
+        </div>
+        <div id="ContentArea">
+            <div id="PopUpWindows" class="as-popup-windows">
+                <asp:ContentPlaceHolder ID="cphPopupWindows" runat="server" />
+            </div>
+            <div id="ActionsBar" class="as-actions-panel">
+                <div class="as-buttons-area">
+                    <asp:ContentPlaceHolder ID="cphActions" runat="server" />
+                </div>
+                <asp:UpdatePanel ID="upErrorMessage" runat="server">
+                    <ContentTemplate>
+                        <div class="as-error-message">
+                            <asp:Label ID="lblErrorMessagePage" runat="server"></asp:Label>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+            <asp:ContentPlaceHolder ID="chhContent" runat="server" />
+        </div>
+    </div>
+</asp:Content>
+<asp:Content ID="Scripts" ContentPlaceHolderID="cphScripts" runat="server">
+    <asp:ContentPlaceHolder ID="cphScripts" runat="server" />
+</asp:Content>

@@ -1,0 +1,9 @@
+﻿Envío de Reporte
+
+{Message}
+----------
+
+Fecha de envío: {FechaEnvio}
+Nombre del reporte: {NombreReporte}
+
+{ReporteBody}

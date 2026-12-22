@@ -1,0 +1,2 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="AppMenuControl.ascx.cs" Inherits="ASWebFramework.UserControls.FrameworkControls.AppMenuControl" %>
+<asp:Label ID="lblMenu" runat="server"></asp:Label>

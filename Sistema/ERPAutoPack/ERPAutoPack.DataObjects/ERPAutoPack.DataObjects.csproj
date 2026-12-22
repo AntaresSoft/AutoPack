@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{70CBCC29-F910-485C-9BAF-63756AEC44A5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ERPAutoPack.DataObjects</RootNamespace>
+    <AssemblyName>ERPAutoPack.DataObjects</AssemblyName>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AntaresSoft, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.dll</HintPath>
+    </Reference>
+    <Reference Include="AntaresSoft.ASApplications">
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.ASApplications.dll</HintPath>
+    </Reference>
+    <Reference Include="AntaresSoft.ASWebFrameworkLib">
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.ASWebFrameworkLib.dll</HintPath>
+    </Reference>
+    <Reference Include="AntaresSoft.CatalogosSAT">
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.CatalogosSAT.dll</HintPath>
+    </Reference>
+    <Reference Include="AntaresSoft.CFDI">
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.CFDI.dll</HintPath>
+    </Reference>
+    <Reference Include="AntaresSoft.CSD">
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.CSD.dll</HintPath>
+    </Reference>
+    <Reference Include="AntaresSoft.ServiciosPAC">
+      <HintPath>..\..\..\..\..\Librerias\AntaresSoft\AntaresSoft.ServiciosPAC.dll</HintPath>
+    </Reference>
+    <Reference Include="MessagingToolkit.QRCode">
+      <HintPath>..\..\..\..\..\Librerias\MessagingToolkit.QRCode\MessagingToolkit.QRCode.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ASEntities\Almacen.cs" />
+    <Compile Include="ASEntities\Archivo.cs" />
+    <Compile Include="ASEntities\ASRegistryHeaderObject.cs" />
+    <Compile Include="ASEntities\CatClaveProdServDB.cs" />
+    <Compile Include="ASEntities\Cliente.cs" />
+    <Compile Include="ASEntities\ClienteConfigCFDI.cs" />
+    <Compile Include="ASEntities\ClienteContacto.cs" />
+    <Compile Include="ASEntities\ClienteDireccion.cs" />
+    <Compile Include="ASEntities\Comentario.cs" />
+    <Compile Include="ASEntities\ComprobanteCFDI.cs" />
+    <Compile Include="ASEntities\ComprobantePago.cs" />
+    <Compile Include="ASEntities\ComprobantePagoDetalle.cs" />
+    <Compile Include="ASEntities\ComprobantePagoFactura.cs" />
+    <Compile Include="ASEntities\ComprobantePagoImpuesto.cs" />
+    <Compile Include="ASEntities\ComprobanteRelacionado.cs" />
+    <Compile Include="ASEntities\ConteoCiclico.cs" />
+    <Compile Include="ASEntities\ConteoCiclicoLocalidad.cs" />
+    <Compile Include="ASEntities\ConteoCiclicoRegistro.cs" />
+    <Compile Include="ASEntities\ControlFolio.cs" />
+    <Compile Include="ASEntities\CorreoDefinido.cs" />
+    <Compile Include="ASEntities\Cotizacion.cs" />
+    <Compile Include="ASEntities\CotizacionComentario.cs" />
+    <Compile Include="ASEntities\CotizacionDetalle.cs" />
+    <Compile Include="ASEntities\CotizacionTerminoCondicion.cs" />
+    <Compile Include="ASEntities\CuentaPorPagar.cs" />
+    <Compile Include="ASEntities\CuentaPorPagarPago.cs" />
+    <Compile Include="ASEntities\Direccion.cs" />
+    <Compile Include="ASEntities\DireccionEnvio.cs" />
+    <Compile Include="ASEntities\Empresa.cs" />
+    <Compile Include="ASEntities\EmpresaConfigCFDI.cs" />
+    <Compile Include="ASEntities\EmpresaDatosFiscales.cs" />
+    <Compile Include="ASEntities\EmpresaDireccion.cs" />
+    <Compile Include="ASEntities\EmpresaSatClave.cs" />
+    <Compile Include="ASEntities\Entrada.cs" />
+    <Compile Include="ASEntities\EntradaDetalle.cs" />
+    <Compile Include="ASEntities\Existencia.cs" />
+    <Compile Include="ASEntities\ExistenciaCosto.cs" />
+    <Compile Include="ASEntities\ExistenciaMovimiento.cs" />
+    <Compile Include="ASEntities\Factura.cs" />
+    <Compile Include="ASEntities\FacturaDetalle.cs" />
+    <Compile Include="ASEntities\FacturaTerminoCondicion.cs" />
+    <Compile Include="ASEntities\Folder.cs" />
+    <Compile Include="ASEntities\Gasto.cs" />
+    <Compile Include="ASEntities\ListaDistribucion.cs" />
+    <Compile Include="ASEntities\Localidad.cs" />
+    <Compile Include="ASEntities\Moneda.cs" />
+    <Compile Include="ASEntities\NotaCredito.cs" />
+    <Compile Include="ASEntities\NotaCreditoDetalle.cs" />
+    <Compile Include="ASEntities\Oportunidad.cs" />
+    <Compile Include="ASEntities\OportunidadComentario.cs" />
+    <Compile Include="ASEntities\OrdenCompra.cs" />
+    <Compile Include="ASEntities\OrdenCompraComentario.cs" />
+    <Compile Include="ASEntities\OrdenCompraDetalle.cs" />
+    <Compile Include="ASEntities\OrdenCompraFactura.cs" />
+    <Compile Include="ASEntities\OrdenCompraTerminoCondicion.cs" />
+    <Compile Include="ASEntities\Producto.cs" />
+    <Compile Include="ASEntities\ProductoConfigCFDI.cs" />
+    <Compile Include="ASEntities\ProductoUnidadMedida.cs" />
+    <Compile Include="ASEntities\Proveedor.cs" />
+    <Compile Include="ASEntities\ProveedorContacto.cs" />
+    <Compile Include="ASEntities\ProveedorDireccion.cs" />
+    <Compile Include="ASEntities\RegistryHeader.cs" />
+    <Compile Include="ASEntities\RegistryHeaderLog.cs" />
+    <Compile Include="ASEntities\Remision.cs" />
+    <Compile Include="ASEntities\RemisionDetalle.cs" />
+    <Compile Include="ASEntities\ReporteDefinido.cs" />
+    <Compile Include="ASEntities\Salida.cs" />
+    <Compile Include="ASEntities\SalidaDetalle.cs" />
+    <Compile Include="ASEntities\SalidaDetalleCosto.cs" />
+    <Compile Include="ASEntities\TerminoCondicion.cs" />
+    <Compile Include="ASEntities\TipoCambio.cs" />
+    <Compile Include="ASEntities\UnidadMedida.cs" />
+    <Compile Include="ASEntities\UserLog.cs" />
+    <Compile Include="ASEntities\Vendedor.cs" />
+    <Compile Include="ASEntities\_ObjectTemplate.cs" />
+    <Compile Include="ASEntities\_RegistryHeaderObjectTemplate.cs" />
+    <Compile Include="ASEntities\AppUser.cs" />
+    <Compile Include="Classes\Exceptions.cs" />
+    <Compile Include="Interfaces\IComentable.cs" />
+    <Compile Include="Interfaces\ITerminosCondiciones.cs" />
+    <Compile Include="Modulos\Facturas.cs" />
+    <Compile Include="Processors\EncryptProcessor.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AntaresSoft.Inventarios\AntaresSoft.Inventarios.csproj">
+      <Project>{9c2f4830-109a-453d-a864-e0542d11c0c8}</Project>
+      <Name>AntaresSoft.Inventarios</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

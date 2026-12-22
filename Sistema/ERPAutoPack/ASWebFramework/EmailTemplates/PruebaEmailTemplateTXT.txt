@@ -1,0 +1,10 @@
+﻿Correo de prueba:
+
+Parametro: {TextoPrueba}
+
+Repetir seccion:
+--INICIO--
+{{Repetir:INICIO}}
+Parametro repetido: {TextoPruebaRepetir}
+{{Repetir:FIN}}
+--FIN--

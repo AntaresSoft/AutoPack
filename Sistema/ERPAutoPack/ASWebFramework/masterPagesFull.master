@@ -1,0 +1,25 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/masterPages.master" AutoEventWireup="true" CodeBehind="masterPagesFull.master.cs" Inherits="ASWebFramework.masterPagesFull" %>
+<asp:Content ID="HeadSection" ContentPlaceHolderID="cphHeadSection" runat="server">
+    <asp:ContentPlaceHolder ID="cphHeadSection" runat="server" />
+</asp:Content>
+<asp:Content ID="TitlePageIcon" ContentPlaceHolderID="cphTitlePageIcon" runat="server">
+    <asp:ContentPlaceHolder ID="cphTitlePageIcon" runat="server" />
+</asp:Content>
+<asp:Content ID="TitlePageName" ContentPlaceHolderID="cphTitlePageName" runat="server">
+    <asp:ContentPlaceHolder ID="cphTitlePageName" runat="server" />
+</asp:Content>
+<asp:Content ID="PopupWindows" ContentPlaceHolderID="cphPopupWindows" runat="server">
+    <asp:ContentPlaceHolder ID="cphPopupWindows" runat="server" />
+</asp:Content>
+<asp:Content ID="Actions" ContentPlaceHolderID="cphActions" runat="server">
+    <asp:ContentPlaceHolder ID="cphActions" runat="server" />
+</asp:Content>
+<asp:Content ID="Content" ContentPlaceHolderID="chhContent" runat="server">
+    <asp:ContentPlaceHolder ID="chhContent" runat="server" />
+</asp:Content>
+<asp:Content ID="Scripts" ContentPlaceHolderID="cphScripts" runat="server">
+    <script>
+        onLoad = function () { closeMenu(); }
+    </script>
+    <asp:ContentPlaceHolder ID="cphScripts" runat="server" />
+</asp:Content>

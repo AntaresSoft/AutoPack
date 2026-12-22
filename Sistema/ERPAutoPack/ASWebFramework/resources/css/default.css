@@ -1,0 +1,2588 @@
+﻿/********************************************************
+ * AntaresSoft Web Framework - Default Application CSS
+ * v1.0.0
+ * Developed by AntaresSoft
+ * https://antaressoft.com
+ * 
+ * Date:        2022-09-02
+ * Modified:    2022-10-16
+ *******************************************************/
+
+/* Import css files */
+@import "antaressoft.css?v=1.1";
+@import "as_usercontrols.css?v=1";
+@import "as_framework_panels.css?v=1.2";
+@import "menu.css?v=1";
+
+/* Fonts */
+
+/* Global */
+body {
+}
+
+/***** Custom Styles *****/
+/* Menu */
+.as-menu-section {
+    color: #fff;
+    background-color: #173f70;
+}
+/*.as-menu-panel-options .as-menu-section {
+    color: 
+    background-color: 
+}
+.as-menu-option {
+    color: 
+    border-color: 
+}
+.as-menu-end {
+    background-color: 
+}*/
+
+/* Theme */
+#Header {
+    /*background-image: linear-gradient(#ffffff, #ffffff);*/
+    /*background-color: #ffffff;*/
+    /*box-shadow: 0 5px 18px #fbcc6e;*/
+}
+    #Header .as-title {
+        /*color: #f6891e;*/
+    }
+#Footer {
+    /*background-image: linear-gradient(#000000, #ffffff, #ffffff);*/
+    /*background-color: #ffffff;*/
+    /*border-top: solid 1px #fbcc6e;*/
+}
+.as-content-section-title-bar {
+    /*background-color: #fab381;*/
+    /*color: #fff;*/
+}
+
+/* Header */
+#Header .header-empresa {
+    padding-left: 10px;
+    color: #3476a1;
+}
+    #Header .header-empresa .link {
+        margin-left: 5px;
+        font-size: 0.7em;
+    }
+
+.titulo-numero-folios {
+    color: #f00;
+}
+
+/* Data fields */
+.as-data-area .numerico input[type=text] {
+    width: 60px;
+}
+.as-data-area .cantidad input[type=text] {
+    width: 80px;
+}
+.as-data-area .fecha input[type=date] {
+    width: 110px;
+}
+.as-data-area .importe input[type=text] {
+    width: 100px;
+}
+.as-data-area .icon-button img, .as-data-area .icon-button input[type=image] {
+    vertical-align: text-bottom;
+    height: 18px;
+}
+    .as-data-area .icon-button img:disabled, .as-data-area .icon-button input[type=image]:disabled {
+        opacity: 0.5;
+    }
+.as-data-area .nombre-empresa input[type=text] {
+    width: 200px;
+}
+.as-data-area .rfc input[type=text] {
+    width: 140px;
+}
+.as-data-area .nombre-fiscal input[type=text] {
+    width: 300px;
+}
+.as-data-area .direccion input[type=text] {
+    width: 250px;
+}
+.as-data-area .ciudad input[type=text] {
+    width: 120px;
+}
+.as-data-area .estado input[type=text] {
+    width: 120px;
+}
+.as-data-area .pais input[type=text] {
+    width: 120px;
+}
+.as-data-area .cp input[type=text] {
+    width: 50px;
+}
+.as-data-area .telefono input[type=text] {
+    width: 100px;
+}
+.as-data-area .correo input[type=text] {
+    width: 180px;
+}
+.as-data-area .contacto input[type=text] {
+    width: 200px;
+}
+.as-data-area .nombre-fiscal input[type=text] {
+    width: 300px;
+}
+.as-data-area .tipo-cambio input[type=text] {
+    width: 60px;
+}
+.as-data-area .porcentaje input[type=text] {
+    width: 50px;
+}
+.as-data-area .regimen select {
+    width: 350px;
+}
+.as-data-area .usocfdi select {
+    width: 350px;
+}
+
+.as-data-area .icon-button img, .as-data-area .icon-button input[type=image] {
+    vertical-align: text-bottom;
+    height: 18px;
+}
+
+/* Grid columns */
+.as-data-grid a.link {
+    font-weight: bold;
+}
+.as-data-grid .order-asc a:after {
+    content: " ▼";
+    font-size: 0.8em;
+}
+.as-data-grid .order-desc a:after {
+    content: " ▲";
+    font-size: 0.8em;
+}
+/* Column size */
+.as-data-grid .as-grid-row .icon {
+    min-width: 50px;
+    width: 50px;
+}
+.as-data-grid .as-grid-row .numerico {
+    min-width: 80px;
+    width: 80px;
+}
+.as-data-grid .as-grid-row .cantidad {
+    min-width: 100px;
+    width: 100px;
+}
+.as-data-grid .as-grid-row .fecha {
+    min-width: 100px;
+    width: 100px;
+}
+.as-data-grid .as-grid-row .fecha-hora {
+    min-width: 120px;
+    width: 120px;
+}
+.as-data-grid .as-grid-row .importe {
+    min-width: 120px;
+    width: 120px;
+}
+.as-data-grid .as-grid-row .nombre-fiscal {
+    min-width: 350px;
+    width: 350px;
+}
+.as-data-grid .as-grid-row .moneda {
+    min-width: 30px;
+    width: 30px;
+}
+.as-data-grid .as-grid-row .tipo-cambio {
+    min-width: 50px;
+    width: 50px;
+}
+.as-data-grid .as-grid-row .unidad-medida {
+    min-width: 60px;
+    width: 60px;
+}
+.as-data-grid .as-grid-row .telefono {
+    width: 120px;
+}
+.as-data-grid .as-grid-row .correo {
+    width: 220px;
+}
+.as-data-grid .as-grid-row .porcentaje {
+    width: 50px;
+}
+
+.as-data-grid .text-green {
+    color: #0a0;
+}
+.as-data-grid .text-red {
+    color: #f00;
+}
+.as-data-grid .text-orange {
+    color: #ffa400;
+}
+.as-data-grid .text-yellow {
+    color: #cbcb09;
+}
+    .as-data-grid .text-yellow:hover {
+        color: #aa0;
+    }
+/* Column header alignment */
+
+/* Column detail alignment */
+.as-data-grid .as-grid-detail .nombre {
+    text-align: left;
+}
+.as-data-grid .as-grid-detail .descripcion {
+    text-align: left;
+}
+
+/* Custom windows fields */
+.as-popup-windows .as-data-area .numero-control .as-value {
+    position: absolute;
+    right: 20px;
+    color: #f00;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: right;
+}
+
+/* Override framework styles */
+.as-actions-panel div.separator {
+    display: inline-block;
+    border-right: solid 1px #ccc;
+    width: 5px;
+    margin-right: 5px;
+    height: 30px;
+    vertical-align: middle;
+}
+.as-filters-panel-as-fields .as-filter-row {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Pages style definitions */
+
+/* General */
+.mensaje-notificaciones {
+    width: 300px;
+}
+    .mensaje-notificaciones .as-app-message-header-bar {
+        color: #fff;
+        background-color: #f00;
+    }
+.mensaje-avisos {
+}
+    .mensaje-avisos .as-app-message-header-bar {
+        color: #fff;
+        background-color: #4599d1;
+    }
+
+.hidden-panel {
+    display: none;
+}
+
+.scroll-panel {
+    width: 100%;
+    min-height: 200px;
+    overflow-x: auto;
+}
+    .scroll-panel .as-data-grid {
+        width: auto;
+    }
+
+/* User Log */
+.page-user-log {
+}
+    .page-user-log .as-data-grid .as-grid-row .fecha {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-user-log .as-data-grid .as-grid-row .descripcion {
+        min-width: 300px;
+        width: 200px;
+    }
+    .page-user-log .as-data-grid .as-grid-row .tipo {
+        min-width: 150px;
+        width: 150px;
+    }
+    .page-user-log .as-data-grid .as-grid-row .referencia {
+        min-width: 100px;
+        width: 100px;
+    }
+
+/* Encabezado especial */
+.page-header-detail {
+}
+    .page-header-detail .as-data-header {
+        position: relative;
+    }
+        .page-header-detail .as-data-header .as-header-row {
+        }
+            .page-header-detail .as-data-header .as-header-row .as-field {
+                display: inline-table;
+            }
+                .page-header-detail .as-data-header .as-header-row .as-field .as-label,
+                .page-header-detail .as-data-header .as-header-row .as-field .as-value {
+                    display: block;
+                    min-height: 20px;
+                }
+        .page-header-detail .as-data-header .fechas {
+            float: right;
+            text-align: right;
+            font-size: 1.1em;
+        }
+        .page-header-detail .as-data-header .estatus {
+            display: inline-table;
+            margin-bottom: 10px;
+        }
+            .page-header-detail .as-data-header .estatus .as-label, .page-header-detail .as-data-header .estatus .as-value {
+                display: block;
+            }
+            .page-header-detail .as-data-header .estatus .as-value {
+                font-size: 1.4em;
+            }
+            .page-header-detail .as-data-header .estatus .as-label {
+                width: 250px;
+            }
+            .page-header-detail .as-data-header .estatus .as-value img {
+                width: 20px;
+            }
+        .page-header-detail .as-data-header .nombre-empresa {
+            margin-bottom: 0;
+        }
+            .page-header-detail .as-data-header .nombre-empresa .as-label, .page-header-detail .as-data-header .nombre-empresa .as-value {
+                display: block;
+            }
+            .page-header-detail .as-data-header .nombre-empresa .as-value {
+                font-size: 1.5em;
+            }
+        .page-header-detail .as-data-header .descripcion, .page-header-detail .as-data-header .nota {
+            width: 500px;
+            padding-bottom: 3px;
+        }
+            .page-header-detail .as-data-header .descripcion .as-label, .page-header-detail .as-data-header .descripcion .as-value,
+            .page-header-detail .as-data-header .nota .as-label, .page-header-detail .as-data-header .nota .as-value {
+                display: block;
+            }
+        .page-header-detail .as-data-header .totales {
+            position: absolute;
+            right: 0;
+            bottom: 10px;
+            text-align: right;
+        }
+            .page-header-detail .as-data-header .totales .as-columna {
+                display: table-cell;
+            }
+            .page-header-detail .as-data-header .totales .as-field {
+                width: 400px;
+                margin: 0 0 0 auto;
+            }
+                .page-header-detail .as-data-header .totales .as-field .as-label, .page-header-detail .as-data-header .totales .as-field .as-value {
+                    width: 50%;
+                    display: table-cell;
+                }
+        .page-header-detail .as-data-header .as-data-area .descripcion input[type=text] {
+            width: 500px;
+        }
+        .page-header-detail .as-data-header .as-data-area .orden-compra input[type=text] {
+            width: 100px;
+        }
+        .page-header-detail .as-data-header .as-data-area .contacto input[type=text],
+        .page-header-detail .as-data-header .as-data-area .contacto select {
+            width: 250px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .page-header-detail .as-data-header .as-data-area .direccion-envio {
+        }
+            .page-header-detail .as-data-header .as-data-area .direccion-envio .as-value select,
+            .page-header-detail .as-data-header .as-data-area .direccion-envio .as-value input {
+                display: inline-table;
+            }
+        .page-header-detail .as-data-header .as-data-area .vigencia input[type=text] {
+            width: 150px;
+        }
+        .page-header-detail .as-data-header .as-data-area .tiempo-entrega input[type=text] {
+            width: 150px;
+        }
+        .page-header-detail .as-data-header .as-data-area .terminos-pago input[type=text] {
+            width: 150px;
+        }
+        .page-header-detail .as-data-header .as-data-area .condiciones-entrega input[type=text] {
+            width: 150px;
+        }
+        .page-header-detail .as-data-header .as-data-area .condiciones-pago {
+        }
+            .page-header-detail .as-data-header .as-data-area .condiciones-pago input[type=text] {
+                width: 180px;
+                display: block;
+                margin-bottom: 3px;
+            }
+        .page-header-detail .as-data-header .as-data-area .nota textarea {
+            width: 500px;
+            height: 100px;
+        }
+    .page-header-detail .as-data-content .as-data-area .buscar-producto {
+        display: block;
+    }
+        .page-header-detail .as-data-content .as-data-area .buscar-producto input[type=text] {
+            width: 200px;
+        }
+    .page-header-detail .as-data-content .as-data-area .producto-codigo {
+        display: block;
+    }
+        .page-header-detail .as-data-content .as-data-area .producto-codigo input[type=text] {
+            width: 150px;
+        }
+    .page-header-detail .as-data-content .as-data-area .descripcion textarea {
+        width: 500px;
+        height: 100px;
+    }
+    .page-header-detail .as-data-content .as-data-area .unidad-medida input[type=text] {
+        width: 50px;
+    }
+    .page-header-detail .as-data-content .as-data-area .orden-compra input[type=text] {
+        width: 100px;
+    }
+    .page-header-detail .as-data-grid {
+        width: 100%;
+    }
+        .page-header-detail .as-data-grid .as-grid-row .codigo {
+            min-width: 150px;
+            width: 150px;
+        }
+        .page-header-detail .as-data-grid .as-grid-row .descripcion {
+            width: auto;
+        }
+        .page-header-detail .as-data-grid .as-grid-row .sort {
+            padding-left: 20px;
+            width: 40px;
+        }
+            .page-header-detail .as-data-grid .as-grid-row .sort input[type=image] {
+                width: 15px;
+                margin: 0 2px;
+            }
+    .page-header-detail .as-container-panel .panel-comentarios {
+        margin-top: 10px;
+    }
+        .page-header-detail .as-container-panel .panel-comentarios .control-panel-comentarios .as-data-area .comentario,
+        .page-header-detail .as-container-panel .panel-comentarios .control-panel-comentarios .as-data-area .comentario .as-label,
+        .page-header-detail .as-container-panel .panel-comentarios .control-panel-comentarios .as-data-area .comentario .as-value {
+            max-width: none;
+        }
+        .page-header-detail .as-container-panel .panel-comentarios .control-panel-comentarios .as-data-content .comentario-row {
+            width: 100%;
+        }
+    .page-header-detail .as-container-panel#detail {
+        width: 100%;
+        display: table;
+    }
+        .page-header-detail .as-container-panel#detail .as-container-panel {
+            width: auto;
+            display: table-cell;
+            vertical-align: top;
+        }
+        .page-header-detail .as-container-panel#detail .panel-comentarios {
+            width: 300px;
+            padding-left: 5px;
+            margin-top: 0;
+        }
+    .page-header-detail .as-data-area .as-data-grid {
+        width: auto;
+    }
+
+/* Paginas */
+
+/* Seleccionar Empresa */
+.page-seleccionar-empresa {
+    width: 100%;
+}
+    .page-seleccionar-empresa a {
+        color: #444;
+        text-decoration: none;
+    }
+    .page-seleccionar-empresa .empresa {
+        width: 400px;
+        height: 150px;
+        margin: 0 auto 10px auto;
+        padding: 20px;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 5px 5px 18px #555;
+        background: #fafafa;
+        text-align: left;
+        overflow: hidden;
+        cursor: pointer;
+    }
+        .page-seleccionar-empresa .empresa:hover {
+            background: #fff;
+        }
+        .page-seleccionar-empresa .empresa .as-title {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            padding: 5px 0 10px 0;
+            border-bottom: solid 1px #3a96e3;
+        }
+        .page-seleccionar-empresa .empresa .as-subtitle {
+            font-size: 1.2em;
+        }
+
+/* Catálogos */
+/* Unidades de Medida */
+.page-unidadesmedida {
+}
+    .page-unidadesmedida .as-data-grid .as-grid-row .nombre {
+        min-width: 200px;
+        width: 200px;
+    }
+    .page-unidadesmedida .as-data-grid .as-grid-row .clave {
+        min-width: 120px;
+        width: 120px;
+    }
+
+/* Productos */
+.page-productos {
+}
+    .page-productos .as-data-grid .as-grid-row .codigo {
+        min-width: 150px;
+        width: 150px;
+    }
+    .page-productos .as-data-grid .as-grid-row .nombre {
+        min-width: 300px;
+        width: 300px;
+    }
+    .page-productos .as-data-grid .as-grid-row .inventario {
+        min-width: 60px;
+        width: 60px;
+    }
+
+/* Clientes */
+.page-clientes {
+}
+    .page-clientes .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-clientes .as-data-grid .as-grid-row .nombre {
+        min-width: 350px;
+        width: 350px;
+    }
+
+/* Proveedores */
+.page-proveedores {
+}
+    .page-proveedores .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-proveedores .as-data-grid .as-grid-row .nombre {
+        min-width: 350px;
+        width: 350px;
+    }
+
+/* Vendedores */
+.page-vendedores {
+}
+    .page-vendedores .as-data-area .nombre input[type=text] {
+        width: 200px;
+    }
+    .page-vendedores .as-data-grid .as-grid-row .nombre {
+        min-width: 350px;
+        width: 350px;
+    }
+
+/* Allmacenes */
+.page-almacenes {
+}
+    .page-almacenes .as-data-grid .as-grid-row .nombre {
+        min-width: 250px;
+        width: 250px;
+    }
+    .page-almacenes .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-almacenes .as-data-grid .as-grid-row .codigo {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-almacenes .as-data-area .nombre input[type=text] {
+        width: 150px;
+    }
+    .page-almacenes .as-data-area .codigo input[type=text] {
+        width: 100px;
+    }
+
+/* Operaciones */
+/* Cotizaciones */
+.page-cotizaciones {
+}
+    .page-cotizaciones .as-filters-panel-as-fields .cliente select {
+        width: 300px;
+    }
+    .page-cotizaciones .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-cotizaciones .as-data-grid .as-grid-row .nombre {
+        min-width: 220px;
+        width: 220px;
+    }
+    .page-cotizaciones .as-data-grid .as-grid-row .descripcion {
+        min-width: 250px;
+        width: 250px;
+    }
+    .page-cotizaciones .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+.page-cotizacion {
+}
+    .page-cotizacion .archivos {
+        display: inline-block;
+        margin-top: 10px;
+    }
+        .page-cotizacion .archivos .add .as-buttons-area {
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        .page-cotizacion .archivos .as-data-grid {
+            width: auto;
+        }
+            .page-cotizacion .archivos .as-data-grid .as-grid-row .nombre {
+                min-width: 220px;
+                width: 220px;
+            }
+            .page-cotizacion .archivos .as-data-grid .as-grid-row .descripcion {
+                min-width: 250px;
+                width: 250px;
+            }
+            .page-cotizacion .archivos .as-data-grid .as-grid-row .estatus {
+                min-width: 100px;
+                width: 100px;
+            }
+
+/* Ordenes de Compra */
+.page-ordenes-compra {
+}
+    .page-ordenes-compra .as-filters-panel-as-fields .proveedor select {
+        width: 300px;
+    }
+    .page-ordenes-compra .as-filters-panel-as-fields .cliente select {
+        width: 300px;
+    }
+    .page-ordenes-compra .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-ordenes-compra .as-data-grid .as-grid-row .nombre {
+        min-width: 220px;
+        width: 220px;
+    }
+    .page-ordenes-compra .as-data-grid .as-grid-row .descripcion {
+        min-width: 250px;
+        width: 250px;
+    }
+    .page-ordenes-compra .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+.page-orden-compra {
+}
+    .page-orden-compra .facturas-proveedor {
+        display: inline-block;
+        margin-top: 10px;
+        width: auto;
+    }
+        .page-orden-compra .facturas-proveedor .as-content-section-title-bar {
+            width: auto;
+        }
+        .page-orden-compra .facturas-proveedor .as-data-grid {
+            width: auto;
+        }
+    .page-orden-compra .recibir-oc {
+        width: 600px;
+    }
+        .page-orden-compra .recibir-oc .as-data-grid {
+            width: 100%;
+        }
+    .page-orden-compra .archivos {
+        display: inline-block;
+        margin-top: 10px;
+    }
+        .page-orden-compra .archivos .add .as-buttons-area {
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        .page-orden-compra .archivos .as-data-grid {
+            width: auto;
+        }
+            .page-orden-compra .archivos .as-data-grid .as-grid-row .nombre {
+                min-width: 220px;
+                width: 220px;
+            }
+            .page-orden-compra .archivos .as-data-grid .as-grid-row .descripcion {
+                min-width: 250px;
+                width: 250px;
+            }
+            .page-orden-compra .archivos .as-data-grid .as-grid-row .estatus {
+                min-width: 100px;
+                width: 100px;
+            }
+
+/* Remisiones */
+.page-remisiones {
+}
+    .page-remisiones .as-filters-panel-as-fields .cliente select {
+        width: 300px;
+    }
+    .page-remisiones .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-remisiones .as-data-grid .as-grid-row .nombre {
+        min-width: 220px;
+        width: 220px;
+    }
+    .page-remisiones .as-data-grid .as-grid-row .descripcion {
+        min-width: 250px;
+        width: 250px;
+    }
+    .page-remisiones .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+.page-remision {
+}
+    .page-remision .as-data-area .estatus-entrega {
+    }
+    .page-remision .as-data-grid .inventario {
+        margin-top: 5px;
+        margin-left: 30px;
+    }
+        .page-remision .as-data-grid .inventario .estatus {
+            text-align: left;
+        }
+
+/* Gastos */
+.page-gastos {
+}
+    .page-gastos .as-filters-panel-as-fields .cliente select {
+        width: 300px;
+    }
+    .page-gastos .as-filters-panel-as-fields .folio input[type=text] {
+        width: 100px;
+    }
+    .page-gastos .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-gastos .as-data-grid .as-grid-row .concepto {
+        min-width: 250px;
+        width: 250px;
+    }
+    .page-gastos .as-data-grid .as-grid-row .cliente {
+        min-width: 220px;
+        width: 220px;
+    }
+
+/* Oportunidades */
+.page-oportunidades {
+}
+    .page-oportunidades .as-filters-panel-as-fields .planta select {
+        width: 300px;
+    }
+    .page-oportunidades .as-filters-panel-as-fields .cliente select {
+        width: 300px;
+    }
+    .page-oportunidades .as-filters-panel-as-fields .vendedor select {
+        width: 300px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .icon {
+        min-width: 50px;
+        width: 50px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .tipo-proyecto {
+        min-width: 80px;
+        width: 80px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .planta {
+        min-width: 200px;
+        width: 200px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .cliente {
+        min-width: 150px;
+        width: 150px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .proyecto {
+        min-width: 300px;
+        width: 300px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .prioridad {
+        min-width: 60px;
+        width: 60px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .responsable {
+        min-width: 150px;
+        width: 150px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .estatus {
+        min-width: 70px;
+        width: 70px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .porcentaje {
+        min-width: 65px;
+        width: 65px;
+    }
+    .page-oportunidades .as-data-grid .as-grid-row .porcentaje .as-value {
+        font-size: 1.2em;
+        font-weight: bold;
+    }
+    .page-oportunidades .as-data-header .as-data-area {
+    }
+        .page-oportunidades .as-data-header .as-data-area .as-container-panel-horizontal .as-label,
+        .page-oportunidades .as-data-header .as-data-area .as-container-panel-horizontal .as-value {
+            min-width: 0;
+            width: auto;
+        }
+        .page-oportunidades .as-data-header .as-data-area .cliente {
+            margin-bottom: 0;
+        }
+            .page-oportunidades .as-data-header .as-data-area .cliente .as-label,
+            .page-oportunidades .as-data-header .as-data-area .cliente .as-value {
+                display: block;
+            }
+        .page-oportunidades .as-data-header .as-data-area .cliente .as-value {
+            font-size: 1.5em;
+        }
+        .page-oportunidades .as-data-header .as-data-area .tipo-proyecto .as-value label {
+            font-size: 1.3em;
+        }
+        .page-oportunidades .as-data-header .as-data-area .planta input[type=text] {
+            width: 237px;
+        }
+        .page-oportunidades .as-data-header .as-data-area .proyecto input[type=text] {
+            width: 400px;
+        }
+        .page-oportunidades .as-data-header .as-data-area .responsables .as-value {
+            border: solid 1px #ccc;
+            height: 100px;
+            overflow-y: scroll;
+        }
+        .page-oportunidades .as-data-header .as-data-area .importe {
+            margin-right: 5px;
+        }
+        .page-oportunidades .as-data-header .as-data-area .panel-seccion {
+            display: table-cell;
+            padding-right: 20px;
+        }
+        .page-oportunidades .as-data-header .as-data-area .seccion-estatus {
+        }
+            .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus-label .as-value {
+                font-size: 1.2em;
+                font-weight: bold;
+            }
+                .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus-label .as-value .as-buttons-area {
+                    display: block;
+                }
+                    .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus-label .as-value .as-buttons-area input[type=submit] {
+                        font-size: 0.6em;
+                    }
+            .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus {
+                display: block;
+            }
+                .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus .as-label,
+                .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus .as-value {
+                    display: block;
+                }
+                .page-oportunidades .as-data-header .as-data-area .seccion-estatus .estatus .as-value {
+                    padding-left: 20px;
+                }
+    .page-oportunidades .archivos {
+        display: inline-block;
+        margin-top: 10px;
+    }
+        .page-oportunidades .archivos .add .as-buttons-area {
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        .page-oportunidades .archivos .as-data-grid {
+            width: auto;
+        }
+            .page-oportunidades .archivos .as-data-grid .as-grid-row .nombre {
+                min-width: 220px;
+                width: 220px;
+            }
+            .page-oportunidades .archivos .as-data-grid .as-grid-row .descripcion {
+                min-width: 250px;
+                width: 250px;
+            }
+            .page-oportunidades .archivos .as-data-grid .as-grid-row .estatus {
+                min-width: 100px;
+                width: 100px;
+            }
+
+/* Inventarios */
+.page-inventarios {
+}
+    .page-inventarios .as-data-grid .as-grid-row .codigo {
+        min-width: 150px;
+        width: 150px;
+    }
+    .page-inventarios .as-data-grid .as-grid-row .nombre {
+        min-width: 250px;
+        width: 250px;
+    }
+    .page-inventarios .as-data-grid .as-grid-row .almacen {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-inventarios .as-data-grid .as-grid-row .localidad {
+        min-width: 100px;
+        width: 100px;
+    }
+
+/* Inventario */
+.page-inventario {
+}
+    .page-inventario .as-filters-panel .consultar-por, .page-inventario .as-filters-panel .consultar-por label {
+        margin-bottom: 10px;
+        font-size: 1.2em;
+    }
+        .page-inventario .as-filters-panel .consultar-por label {
+            font-size: 1.2em;
+        }
+    .page-inventario .as-filters-panel .info-producto {
+        margin-top: 5px;
+    }
+        .page-inventario .as-filters-panel .info-producto .unidad-medida {
+            width: 50px;
+        }
+        .page-inventario .as-filters-panel .info-producto .numerico {
+            width: 80px;
+        }
+.page-inventario .as-data-area .codigo input[type=text] {
+    width: 150px;
+}
+
+/* Conteo Ciclico */
+.page-conteo-ciclico {
+}
+    .page-conteo-ciclico .as-data-grid .as-grid-row .numero {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-conteo-ciclico .as-data-grid .as-grid-row .localidad {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-conteo-ciclico .as-data-area .localidad input[type=text] {
+        width: 100px;
+    }
+    .page-conteo-ciclico .as-data-area .localidad select {
+        width: 120px;
+        height: 120px;
+    }
+
+/* Entradas/Salidas */
+.page-entradas-salidas {
+}
+    .page-entradas-salidas .as-data-grid .as-grid-row .numero {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-grid .as-grid-row .referencia {
+        min-width: 150px;
+        width: 150px;
+    }
+    .page-entradas-salidas .as-data-grid .as-grid-row .origen {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-grid .as-grid-row .codigo {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-grid .as-grid-row .almacen {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-grid .as-grid-row .localidad {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-header .as-data-area .folio {
+    }
+    .page-entradas-salidas .as-data-header .as-data-area .fecha {
+    }
+    .page-entradas-salidas .as-data-header .as-data-area .usuario {
+    }
+    .page-entradas-salidas .as-data-header .as-data-area .referencia {
+    }
+    .page-entradas-salidas .as-data-content .as-data-area .buscar-producto {
+        display: block;
+    }
+        .page-entradas-salidas .as-data-content .as-data-area .buscar-producto input[type=text] {
+            width: 200px;
+        }
+    .page-entradas-salidas .as-data-content .as-data-area .codigo input[type=text] {
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-content .as-data-area .unidad-medida {
+        width: 40px;
+    }
+    .page-entradas-salidas .as-data-content .as-data-area .almacen {
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-content .as-data-area .localidad input[type=text] {
+        width: 100px;
+    }
+    .page-entradas-salidas .as-data-content .as-data-area .info-producto {
+        display: block;
+    }
+
+/* Mover entre Localidades */
+.page-mover-localidades {
+}
+    .page-mover-localidades .as-data-area .localidad input[type=text] {
+        width: 100px;
+    }
+
+.page-movimientos {
+}
+    .page-movimientos .as-data-grid .as-grid-row .tipo {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-movimientos .as-data-grid .as-grid-row .almacen {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-movimientos .as-data-grid .as-grid-row .localidad {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-movimientos .as-data-grid .as-grid-row .origen {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-movimientos .as-data-grid .as-grid-row .referencia {
+        min-width: 150px;
+        width: 150px;
+    }
+
+/* Página Generica Comprobantes CFDI */
+.page-comprobantes {
+}
+    .page-comprobantes .comprobanteEncabezado .as-data-area {
+        position: relative;
+    }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .as-label,
+        .page-comprobantes .comprobanteEncabezado .as-data-area .as-value {
+            display: block;
+            min-height: 20px;
+            vertical-align: top;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .emisor {
+            display: inline-block;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .fecha-folio {
+            position: absolute;
+            right: 0;
+            display: inline-block;
+        }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .fecha-folio .fecha,
+            .page-comprobantes .comprobanteEncabezado .as-data-area .fecha-folio .folio {
+                display: block;
+            }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .folio .as-value {
+                font-size: 1.4em;
+                font-weight: bold;
+                color: #f00;
+            }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .uuid {
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .cliente {
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .porc {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .orden-compra {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .moneda {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .tipo-cambio {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .metodo-pago {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .forma-pago {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .condiciones-pago {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .lugar-expedicion {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .usocfdi {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .vendedor {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .info-global .as-field {
+            display: inline-table;
+        }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .info-global .as-field .año {
+                width: 50px;
+            }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .info-global .as-label-titulo {
+            display: block;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .comp-estatus {
+            display: inline-table;
+        }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .comp-estatus img {
+                margin-left: 10px;
+                vertical-align: bottom;
+            }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .datos-cancelacion {
+            display: inline-table;
+        }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .datos-cancelacion .fecha {
+                position: relative;
+                right: auto;
+                display: inline-table;
+            }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .datos-cancelacion .nota {
+                display: inline-table;
+            }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .datos-usuarios .as-field {
+            display: inline-table;
+        }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .totales {
+            position: absolute;
+            right: 0;
+            bottom: 10px;
+            text-align: right;
+        }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .totales .columna {
+                display: table-cell;
+            }
+            .page-comprobantes .comprobanteEncabezado .as-data-area .totales .as-field {
+                width: 400px;
+                margin: 0 0 0 auto;
+            }
+                .page-comprobantes .comprobanteEncabezado .as-data-area .totales .as-field .as-label,
+                .page-comprobantes .comprobanteEncabezado .totales .as-field .as-value {
+                    width: 50%;
+                    display: table-cell;
+                }
+        .page-comprobantes .comprobanteEncabezado .as-data-area .sustituye-a {
+            display: block;
+            margin-bottom: 5px;
+        }
+    .page-comprobantes .comprobanteEncabezado .comprobantes-relacionados .as-label,
+    .page-comprobantes .comprobanteEncabezado .comprobantes-relacionados .as-value {
+        display: inline-table !important;
+    }
+    .page-comprobantes .comprobanteEncabezado .comprobantes-relacionados .as-value {
+        vertical-align: middle;
+    }
+    .page-comprobantes .comprobanteEncabezado .comprobantes-relacionados .area-botones {
+        margin-left: 20px;
+        vertical-align: bottom;
+    }
+    .page-comprobantes .as-data-area .producto .datos-sat {
+        text-align: left;
+    }
+        .page-comprobantes .as-data-area .datos-sat .as-field {
+            display: block;
+            padding: 0px;
+        }
+            .page-comprobantes .as-data-area .datos-sat .as-field .as-label,
+            .page-comprobantes .as-data-area .datos-sat .as-field .as-value {
+                display: inline-table;
+                text-align: left;
+                font-size: .9em;
+            }
+            .page-comprobantes .as-data-area .datos-sat .as-field .as-label {
+                width: 100px;
+            }
+            .page-comprobantes .as-data-area .datos-sat .as-field .as-value {
+                width: 70px;
+            }
+    .page-comprobantes .datos-timbrado {
+        font-size: .8em;
+    }
+        .page-comprobantes .datos-timbrado .sello-digital .as-label,
+        .page-comprobantes .datos-timbrado .sello-digital .as-value {
+            display: block;
+            width: 550px;
+        }
+        .page-comprobantes .datos-timbrado .sello-digital .as-value {
+            border: solid 1px;
+            font-size: .8em;
+            background: #ccc;
+        }
+        .page-comprobantes .datos-timbrado .codigobarras {
+            margin: 10px 0px;
+            float: right;
+            background: #fff;
+        }
+            .page-comprobantes .datos-timbrado .codigobarras img {
+                width: 150px;
+            }
+    .page-comprobantes .as-data-grid {
+        width: 100%;
+    }
+        .page-comprobantes .as-data-grid .as-grid-row .descripcion {
+            width: auto;
+        }
+        .page-comprobantes .as-data-grid .datos-sat {
+            font-size: .8em;
+            margin-top: 5px;
+            margin-left: 30px;
+        }
+            .page-comprobantes .as-data-grid .datos-sat .nombre {
+                width: 200px;
+            }
+            .page-comprobantes .as-data-grid .datos-sat .as-grid-column {
+                display: block;
+                text-align: left;
+            }
+                .page-comprobantes .as-data-grid .datos-sat .as-grid-column .as-title {
+                    width: 100px;
+                    display: inline-table;
+                }
+        .page-comprobantes .as-data-grid .inventario {
+            margin-top: 5px;
+            margin-left: 30px;
+        }
+            .page-comprobantes .as-data-grid .inventario .estatus {
+                text-align: left;
+            }
+
+/* Facturación */
+.page-facturacion {
+}
+    .page-facturacion .as-filters-panel-as-fields .orden-compra input[type=text] {
+        width: 100px;
+    }
+    .page-facturacion .panel-totales {
+        display: inline-block;
+        width: auto;
+        float: right;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .numero {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .nombre {
+        min-width: 220px;
+        width: 220px;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .rfc {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .estatus-inv {
+        min-width: 50px;
+        width: 50px;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .timbrado-por {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-facturacion .as-data-grid .as-grid-row .porcentaje {
+        min-width: 50px;
+        width: 50px;
+    }
+
+/* Factura */
+.page-factura {
+}
+
+/* Comprobante de Pago */
+.page-comprobante-pago {
+}
+    .page-comprobante-pago .as-data-header .totales-desglozados {
+        border-bottom: solid 1px;
+        margin-bottom: 10px;
+    }
+    .page-comprobante-pago .as-data-grid {
+        margin-top: 10px;
+    }
+        .page-comprobante-pago .as-data-grid .as-grid-row .forma-pago {
+            width: 200px;
+        }
+        .page-comprobante-pago .as-data-grid .as-grid-row .factura-pago {
+            width: 200px;
+        }
+        .page-comprobante-pago .as-data-grid .as-grid-row .parcialidad {
+            width: 65px;
+        }
+        .page-comprobante-pago .as-data-grid .as-grid-row .importe {
+            width: 120px;
+        }
+        .page-comprobante-pago .as-data-grid .as-grid-row .total {
+            border-top: solid 1px;
+            font-weight: bold;
+        }
+        .page-comprobante-pago .as-data-grid .as-grid-row .pago-facturas {
+            width: 385px;
+        }
+        .page-comprobante-pago .as-data-grid .as-grid-row .datos-ordben {
+            width: 220px;
+            text-align: left;
+            font-size: 0.9em;
+        }
+
+/* Reporte de Facturas Pendientes de Pago */
+.page-facturas-pago-pendiente {
+}
+    .page-facturas-pago-pendiente .as-filters-panel-as-fields .cliente select {
+        width: 300px;
+    }
+    .page-facturas-pago-pendiente .as-filters-panel-as-fields .orden-compra input[type=text] {
+        width: 100px;
+    }
+    .page-facturas-pago-pendiente .as-data-area .descripcion input[type=text] {
+        width: 300px;
+    }
+    .page-facturas-pago-pendiente .as-data-area .vendedor input[type=text] {
+        width: 150px;
+    }
+    .page-facturas-pago-pendiente .as-data-area .vendedor select {
+        width: 200px;
+    }
+    .page-facturas-pago-pendiente .as-data-area .orden-compra input[type=text] {
+        width: 100px;
+    }
+    .page-facturas-pago-pendiente .as-data-grid .as-grid-row .numero {
+        width: 80px;
+        min-width: 80px;
+    }
+    .page-facturas-pago-pendiente .as-data-grid .as-grid-row .vendedor {
+        width: 120px;
+        min-width: 120px;
+    }
+    .page-facturas-pago-pendiente .as-data-grid .as-grid-row .cliente {
+        width: 150px;
+        min-width: 150px;
+        text-align: left;
+    }
+    .page-facturas-pago-pendiente .as-data-grid .as-grid-row .descripcion {
+        width: 150px;
+        min-width: 150px;
+        text-align: center;
+    }
+    .page-facturas-pago-pendiente .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-facturas-pago-pendiente .as-data-grid .as-grid-row .importe {
+        width: 100px;
+        min-width: 100px;
+        text-align: center;
+    }
+
+/* Cuentas por Pagar */
+.page-cuentas-pagar {
+}
+    .page-cuentas-pagar .as-filters-panel .proveedor select {
+        width: 300px;
+    }
+    .page-cuentas-pagar .panel-totales {
+        display: inline-block;
+        width: auto;
+        margin-bottom: 10px;
+        float: right;
+    }
+        .page-cuentas-pagar .panel-totales .as-label,
+        .page-cuentas-pagar .panel-totales .as-value {
+            vertical-align: bottom;
+        }
+    .page-cuentas-pagar .as-data-grid .as-grid-row .nombre {
+        min-width: 220px;
+        width: 220px;
+    }
+    .page-cuentas-pagar .as-data-grid .as-grid-row .numero {
+        min-width: 200px;
+        width: 200px;
+    }
+    .page-cuentas-pagar .as-data-grid .as-grid-row .estatus {
+        min-width: 100px;
+        width: 100px;
+    }
+    .page-cuentas-pagar .as-data-grid .as-grid-row .descripcion {
+        min-width: 150px;
+        width: 150px;
+    }
+
+/* Reportes */
+.page-reportes {
+}
+/* Reporte de Historial de Ventas*/
+.page-rep-hist-ventas {
+}
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .numero {
+        width: 80px;
+        min-width: 80px;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .folio {
+        width: 120px;
+        min-width: 120px;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .descripcion {
+        width: 250px;
+        min-width: 250px;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .cliente {
+        width: 200px;
+        min-width: 200px;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .producto-row .as-grid-column {
+        vertical-align: top;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .producto-row .costos-unitarios {
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .total-row .total {
+        border-top: solid 1px #aaa;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .costos-unitarios {
+        border-top: dashed 1px #aaa;
+        border-bottom: none;
+    }
+    .page-rep-hist-ventas .as-data-grid .as-grid-row .borde-bottom {
+        border-bottom: dashed 1px #aaa;
+    }
+
+/* Reporte Ordenes de Compra */
+.page-rep-ordenes-compra {
+}
+    .page-rep-ordenes-compra .as-data-content {
+        overflow-x: auto;
+    }
+    .page-rep-ordenes-compra .as-data-grid .as-grid-row .cliente {
+        width: 200px;
+        min-width: 200px;
+    }
+    .page-rep-ordenes-compra .as-data-grid .as-grid-row .direccion {
+        width: 80px;
+        min-width: 80px;
+    }
+    .page-rep-ordenes-compra .as-data-grid .as-grid-row .terminos {
+        width: 100px;
+        min-width: 100px;
+    }
+    .page-rep-ordenes-compra .as-data-grid .as-grid-row .folio {
+        width: 140px;
+        min-width: 140px;
+    }
+    .page-rep-ordenes-compra .as-data-grid .as-grid-row .moneda {
+        width: 50px;
+        min-width: 50px;
+    }
+
+/* Configuracion */
+/* Configuracion Inicial */
+.page-configuracion-inicial {
+}
+    .page-configuracion-inicial .as-data-area .as-subtitle {
+        text-align: center;
+    }
+
+/* Configuracion de la Empresa */
+.page-config-empresas {
+}
+    .page-config-empresas .btn-nueva-empresa {
+        float: right;
+    }
+    .page-config-empresas .as-data-area .imagen img {
+        width: 400px;
+    }
+    .page-config-empresas .as-data-area .contrasena input[type=password] {
+        width: 120px;
+    }
+    .page-config-empresas .as-data-area .numerico input[type=text] {
+        width: 50px;
+    }
+    .page-config-empresas .direccion img {
+        vertical-align: bottom;
+    }
+
+/* Monedas */
+.page-monedas {
+}
+    .page-monedas .as-data-grid .as-grid-row .moneda {
+        min-width: 120px;
+        width: 120px;
+    }
+    .page-monedas .as-data-grid .as-grid-row .nombre {
+        min-width: 220px;
+        width: 220px;
+    }
+    .page-monedas .as-data-area .clave select {
+        width: 150px;
+    }
+    .page-monedas .as-data-area .nombre input[type=text] {
+        width: 150px;
+    }
+
+/* Control de Folios */
+.page-config-controlfolios {
+}
+    .page-config-controlfolios .panel-configuraciones {
+        width: 600px;
+    }
+    .page-config-controlfolios .as-data-area .as-data-instructions {
+        font-size: 1.05em;
+        margin-top: 20px;
+        margin-bottom: 15px;
+        padding-left: 10px;
+        padding-bottom: 10px;
+        font-style: italic;
+    }
+    .page-config-controlfolios .as-data-area .folios-serie input[type=text] {
+        width: 100px;
+        text-align: right;
+    }
+    .page-config-controlfolios .as-data-area .folios-numero input[type=text] {
+        width: 100px;
+        text-align: right;
+    }
+    .page-config-controlfolios .as-data-area .folio-serie .folios-serie,
+    .page-config-controlfolios .as-data-area .folio-serie .folios-numero {
+        display: inline-table;
+    }
+
+/* Términos y Condiciones */
+.page-terminos-condiciones {
+}
+    .page-terminos-condiciones .as-data-grid .as-grid-row .termino-condicion {
+        min-width: 450px;
+        width: 450px;
+    }
+    .page-terminos-condiciones .as-data-grid .as-grid-detail .termino-condicion {
+        text-align: left;
+    }
+    .page-terminos-condiciones .as-data-area .area {
+        display: block;
+        font-size: 1.2em;
+    }
+        .page-terminos-condiciones .as-data-area .area select {
+            font-size: 1em;
+        }
+        .page-terminos-condiciones .as-data-area .area .as-label {
+            width: auto;
+            min-width: 0;
+            margin-right: 5px;
+        }
+    .page-terminos-condiciones .as-data-area .area-label {
+        width: 120px;
+    }
+    .page-terminos-condiciones .as-data-area .termino-condicion input[type=text] {
+        width: 400px;
+    }
+
+/* User Controls */
+/* Control Unidad Medida */
+.control-unidad-medida {
+}
+    .control-unidad-medida .as-data-area .nombre input[type=text] {
+        width: 120px;
+    }
+    .control-unidad-medida .as-data-area .clave input[type=text] {
+        width: 50px;
+    }
+
+/* Control Direccion */
+.control-direccion {
+}
+
+/* Control Producto*/
+.control-producto {
+}
+    .control-produco .as-data-area .codigo input[type=text] {
+        width: 150px;
+    }
+    .control-producto .as-data-area .nombre input[type=text] {
+        width: 200px;
+    }
+    .control-producto .as-data-area .nombre textarea {
+        width: 300px;
+        height: 100px;
+    }
+    .control-producto .as-data-area .cuenta input[type=text] {
+        width: 150px;
+    }
+    .control-producto .historial-costos {
+        margin-top: 60px;
+    }
+
+/* Control Cliente */
+.control-cliente {
+}
+    .control-cliente .as-data-area .numero input[type=text] {
+        width: 100px;
+    }
+    .control-cliente .as-data-area .nombre input[type=text] {
+        width: 200px;
+    }
+    .control-cliente .as-data-area .nombre textarea {
+        width: 300px;
+        height: 100px;
+    }
+    .control-cliente .as-data-area .cuenta input[type=text] {
+        width: 150px;
+    }
+    .control-cliente .as-data-area .periodo-pago input[type=text] {
+        width: 50px;
+    }
+    .control-cliente .as-data-area .lista-direcciones {
+        min-width: 500px;
+    }
+        .control-cliente .as-data-area .lista-direcciones .as-data-grid {
+            width: 100%;
+        }
+            .control-cliente .as-data-area .lista-direcciones .as-data-grid .direccion {
+                width: 100%;
+                min-width: 100%;
+            }
+            .control-cliente .as-data-area .lista-direcciones .as-data-grid .as-grid-row .direccion {
+                text-align: left;
+            }
+    .control-cliente .as-data-area .contacto input[type=text],
+    .control-cliente .as-data-area .contacto select {
+        width: 200px;
+    }
+
+/* Control Proveedor */
+.control-proveedor {
+}
+    .control-proveedor .as-data-area .numero input[type=text] {
+        width: 100px;
+    }
+    .control-proveedor .as-data-area .nombre input[type=text] {
+        width: 200px;
+    }
+    .control-proveedor .as-data-area .nombre textarea {
+        width: 300px;
+        height: 100px;
+    }
+    .control-proveedor .as-data-area .cuenta input[type=text] {
+        width: 150px;
+    }
+    .control-proveedor .as-data-area .periodo-pago input[type=text] {
+        width: 50px;
+    }
+    .control-proveedor .as-data-area .contacto input[type=text],
+    .control-proveedor .as-data-area .contacto select {
+        width: 200px;
+    }
+
+/* Control Cotización */
+.control-cotizacion {
+}
+    .control-cotizacion .buscar-cliente input[type=text] {
+        width: 330px;
+    }
+    .control-cotizacion .as-data-area .contacto input[type=text],
+    .control-cotizacion .as-data-area .contacto select {
+        width: 220px;
+    }
+    .control-cotizacion .as-data-area .descripcion input[type=text] {
+        width: 330px;
+    }
+    .control-cotizacion .as-data-area .vendedor select {
+        width: 250px;
+    }
+    .control-cotizacion .as-data-area .vigencia input[type=text] {
+        width: 150px;
+    }
+    .control-cotizacion .as-data-area .tiempo-entrega input[type=text] {
+        width: 150px;
+    }
+    .control-cotizacion .as-data-area .terminos-pago input[type=text] {
+        width: 150px;
+    }
+    .control-cotizacion .as-data-area .condiciones-entrega input[type=text] {
+        width: 150px;
+    }
+
+/* Control Orden Compra */
+.control-orden-compra {
+}
+    .control-orden-compra .buscar-proveedor input[type=text] {
+        width: 330px;
+    }
+    .control-orden-compra .buscador-panel-seleccionado-textbox input[type=text],
+    .control-orden-compra .campo-buscar input[type=text] {
+        width: 250px;
+    }
+    .control-orden-compra .as-data-area .numero input[type=text] {
+        width: 100px;
+    }
+    .control-orden-compra .as-data-area .contacto input[type=text],
+    .control-orden-compra .as-data-area .contacto select {
+        width: 220px;
+    }
+    .control-orden-compra .as-data-area .descripcion input[type=text] {
+        width: 330px;
+    }
+    .control-orden-compra .as-data-area .terminos-pago input[type=text] {
+        width: 150px;
+    }
+    .control-orden-compra .as-data-area .orden-compra input[type=text] {
+        width: 100px;
+    }
+
+/* Control Remisión */
+.control-remision {
+}
+    .control-remision .buscar-cliente input[type=text] {
+        width: 330px;
+    }
+    .control-remision .as-data-area .contacto input[type=text],
+    .control-remision .as-data-area .contacto select {
+        width: 220px;
+        display: block;
+        margin-bottom: 3px;
+    }
+    .control-remision .as-data-area .descripcion input[type=text] {
+        width: 330px;
+    }
+    .control-remision .as-data-area .vendedor select {
+        width: 250px;
+    }
+    .control-remision .as-data-area .orden-compra input[type=text] {
+        width: 100px;
+    }
+
+/* Control Cuenta por Pagar */
+.control-cuenta-pagar {
+}
+    .control-cuenta-pagar .as-data-area .nombre input[type=text] {
+        width: 200px;
+    }
+    .control-cuenta-pagar .as-data-area .numero input[type=text] {
+        width: 100px;
+    }
+    .control-cuenta-pagar .as-data-area .descripcion input[type=text] {
+        width: 300px;
+    }
+    .control-cuenta-pagar .as-data-area .estatus {
+        
+    }
+    .control-cuenta-pagar .as-data-area .referencia input[type=text] {
+        width: 200px;
+    }
+    .control-cuenta-pagar .as-data-area .panel-pagos {
+        margin-top: 10px;
+    }
+        .control-cuenta-pagar .as-data-area .panel-pagos .as-data-grid {
+            width: 100%;
+        }
+            .control-cuenta-pagar .as-data-area .panel-pagos .as-data-grid .referencia {
+                width: 150px;
+            }
+            .control-cuenta-pagar .as-data-area .panel-pagos .as-data-grid .as-buttons-area {
+                width: auto;
+            }
+
+/* Control Gastos */
+.control-gasto {
+}
+    .control-gasto .as-data-area .concepto input[type=text] {
+        width: 300px;
+    }
+    .control-gasto .as-data-area .cliente input[type=text] {
+        width: 200px;
+    }
+    .control-gasto .as-data-area .folio input[type=text] {
+        width: 80px;
+    }
+    .control-gasto .as-data-area .num-parte input[type=text] {
+        width: 150px;
+    }
+    .control-gasto .as-data-area .cliente input[type=text],
+    .control-gasto .as-data-area .cliente select {
+        width: 300px;
+    }
+
+/* Control Oportunidad */
+.control-oportunidad {
+}
+    .control-oportunidad .buscar-cliente input[type=text] {
+        width: 330px;
+    }
+    .control-oportunidad .as-data-area {
+        width: 650px;
+    }
+        .control-oportunidad .as-data-area .as-container-panel-horizontal .as-label,
+        .control-oportunidad .as-data-area .as-container-panel-horizontal .as-value {
+            min-width: 0;
+            width: auto;
+        }
+        .control-oportunidad .as-data-area .tipo-proyecto .as-value label {
+            font-size: 1.3em;
+        }
+        .control-oportunidad .as-data-area .planta input[type=text] {
+            width: 237px;
+        }
+        .control-oportunidad .as-data-area .cliente input[type=text] {
+            width: 160px;
+        }
+        .control-oportunidad .as-data-area .proyecto input[type=text] {
+            width: 400px;
+        }
+        .control-oportunidad .as-data-area .responsables .as-value {
+            border: solid 1px #ccc;
+            height: 100px;
+            overflow-y: scroll;
+        }
+        .control-oportunidad .as-data-area .importe {
+            margin-right: 5px;
+        }
+        .control-oportunidad .as-data-area .seccion-estatus {
+        }
+            .control-oportunidad .as-data-area .seccion-estatus .estatus-label .as-value {
+                font-size: 1.2em;
+                font-weight: bold;
+            }
+                .control-oportunidad .as-data-area .seccion-estatus .estatus-label .as-value .as-buttons-area {
+                    display: block;
+                }
+                    .control-oportunidad .as-data-area .seccion-estatus .estatus-label .as-value .as-buttons-area input[type=submit] {
+                        font-size: 0.6em;
+                    }
+            .control-oportunidad .as-data-area .seccion-estatus .estatus {
+                display: block;
+            }
+                .control-oportunidad .as-data-area .seccion-estatus .estatus .as-label,
+                .control-oportunidad .as-data-area .seccion-estatus .estatus .as-value {
+                    display: block;
+                }
+                .control-oportunidad .as-data-area .seccion-estatus .estatus .as-value {
+                    padding-left: 20px;
+                }
+        .control-oportunidad .as-data-area .archivos {
+        }
+            .control-oportunidad .as-data-area .archivos .add .as-buttons-area {
+                margin: 5px 0;
+            }
+            .control-oportunidad .as-data-area .archivos .as-data-content {
+                max-height: 200px;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+        .control-oportunidad .as-data-area .comentarios {
+        }
+            .control-oportunidad .as-data-area .comentarios .comentario {
+                width: 100%;
+            }
+                .control-oportunidad .as-data-area .comentarios .comentario textarea {
+                    width: 100%;
+                    height: 50px;
+                }
+            .control-oportunidad .as-data-area .comentarios .as-data-content {
+                border: solid 1px #ccc;
+                width: 100%;
+                height: 200px;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+                .control-oportunidad .as-data-area .comentarios .as-data-content .comentario-row {
+                    width: 100%;
+                }
+
+/* Control Comprobante CFDI */
+.control-comprobantecfdi {
+}
+    .control-comprobantecfdi .buscar-cliente input[type=text] {
+        width: 330px;
+    }
+    .control-comprobantecfdi .as-data-area .info-global {
+    }
+        .control-comprobantecfdi .as-data-area .info-global .año {
+            width: 50px;
+        }
+    .control-comprobantecfdi .as-data-area .descripcion input[type=text] {
+        width: 500px;
+    }
+    .control-comprobantecfdi .as-data-area .vendedor select {
+        width: 250px;
+    }
+    .control-comprobantecfdi .as-data-area .orden-compra input[type=text] {
+        width: 100px;
+    }
+
+/* Control Agregar Comprobante CFDI Relacionado */
+.control-comprobante-relacionado {
+}
+    .control-comprobante-relacionado .as-data-area .uuid input[type=text] {
+        width: 300px;
+    }
+
+/* Control Cancelar Comprobante CFDI */
+.control-cancelar-comprobante-cfdi {
+}
+    .control-cancelar-comprobante-cfdi .as-data-area .uuid input[type=text] {
+        width: 300px;
+    }
+    .control-cancelar-comprobante-cfdi .as-data-area .nota textarea {
+        width: 500px;
+        height: 100px;
+    }
+
+/* Control Agregar Pagos a Factura */
+.control-agregar-pagofactura {
+}
+    .control-agregar-pagofactura .as-data-area .controles {
+        display: block;
+    }
+        .control-agregar-pagofactura .as-data-area .controles .botones {
+            width: 70%;
+        }
+            .control-agregar-pagofactura .as-data-area .controles .botones .as-buttons-area {
+            }
+        .control-agregar-pagofactura .as-data-area .controles .total {
+            width: 25%;
+            text-align: right;
+        }
+    .control-agregar-pagofactura .as-data-area .info-factura {
+        display: block;
+        font-size: 0.9em;
+    }
+        .control-agregar-pagofactura .as-data-area .info-factura .field {
+            display: inline-table;
+            margin: 0;
+            padding: 0;
+            width: auto;
+            min-width: 100px;
+        }
+        .control-agregar-pagofactura .as-data-area .info-factura .as-label, .control-agregar-pagofactura .as-data-area .info-factura .as-value {
+            display: block;
+        }
+        .control-agregar-pagofactura .as-data-area .info-factura .as-value {
+            min-height: 18px;
+        }
+        .control-agregar-pagofactura .as-data-area .info-factura .datos-ord-ben {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+/* Control Terminos y Condiciones */
+.control-terminos-condiciones {
+}
+    .control-terminos-condiciones .as-data-area .termino-condicion input[type=text] {
+        width: 400px;
+    }
+    .control-terminos-condiciones .as-data-area .as-data-grid {
+        width: 100%;
+    }
+
+/* Control Panel Comentarios */
+.control-panel-comentarios {
+}
+    .control-panel-comentarios .as-data-area .add .as-buttons-area {
+        margin: 0;
+    }
+    .control-panel-comentarios .as-data-area .comentario,
+    .control-panel-comentarios .as-data-area .comentario .as-label,
+    .control-panel-comentarios .as-data-area .comentario .as-value {
+        width: 100%;
+        max-width: 400px;
+    }
+        .control-panel-comentarios .as-data-area .comentario input[type=text] {
+            width: 100%;
+        }
+        .control-panel-comentarios .as-data-area .comentario textarea {
+            width: 100%;
+            height: 50px;
+        }
+    .control-panel-comentarios .as-data-content {
+        width: 100%;
+    }
+        .control-panel-comentarios .as-data-content .fecha {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #666;
+        }
+        .control-panel-comentarios .as-data-content .comentario-row {
+            display: block;
+            position: relative;
+            padding: 4px 2px;
+            border-bottom: solid 1px #ccc;
+            overflow-wrap: break-word;
+            width: 300px;
+        }
+            .control-panel-comentarios .as-data-content .comentario-row:hover {
+                /*background-color: #f5f5f5;*/
+            }
+            .control-panel-comentarios .as-data-content .comentario-row .as-buttons-area {
+                display: inline-block;
+                margin: 0;
+                float: right;
+            }
+                .control-panel-comentarios .as-data-content .comentario-row .as-buttons-area .as-btn-delete {
+                    float: none;
+                    padding: 5px 10px;
+                    font-size: 0.7em;
+                }
+@media only screen and (max-width:700px) {
+    .control-panel-comentarios .as-data-area .comentario,
+    .control-panel-comentarios .as-data-area .comentario .as-label,
+    .control-panel-comentarios .as-data-area .comentario .as-value {
+        max-width: none;
+    }
+}
+
+/* Control Producto Unidades Medida*/
+.control-producto-unidades-medida {
+}
+    .control-producto-unidades-medida .as-data-area {
+        margin-top: 60px;
+        width: auto;
+    }
+        .control-producto-unidades-medida .as-data-area .as-container-panel-horizontal .as-field {
+            margin-right: 2px;
+            display: inline-table;
+            text-align: center;
+        }
+        .control-producto-unidades-medida .as-data-area .as-container-panel-horizontal .as-label,
+        .control-producto-unidades-medida .as-data-area .as-container-panel-horizontal .as-value {
+            min-width: 0;
+            width: auto;
+            vertical-align: top;
+        }
+        .control-producto-unidades-medida .as-data-area .factor1 {
+            width: 40px;
+        }
+        .control-producto-unidades-medida .as-data-area .unidad-medida {
+            width: 100px;
+        }
+        .control-producto-unidades-medida .as-data-area .factor {
+            width: 90px;
+        }
+            .control-producto-unidades-medida .as-data-area .factor input[type=text] {
+                width: 80px;
+                text-align: center;
+            }
+        .control-producto-unidades-medida .as-data-area .unidad-medida {
+            width: 70px;
+        }
+        .control-producto-unidades-medida .as-data-area .igual {
+            width: 85px;
+        }
+            .control-producto-unidades-medida .as-data-area .igual .signo {
+                font-size: 1.5em;
+            }
+        .control-producto-unidades-medida .as-data-area .display input[type=text] {
+            width: 140px;
+        }
+    .control-producto-unidades-medida .as-data-grid {
+        width: 100%;
+    }
+        .control-producto-unidades-medida .as-data-grid .as-grid-row .unidad-medida {
+            min-width: 100px;
+            width: 100px;
+        }
+        .control-producto-unidades-medida .as-data-grid .as-grid-row .descripcion {
+            width: auto;
+        }
+        .control-producto-unidades-medida .as-data-grid .as-grid-detail .descripcion {
+            text-align: center;
+        }
+
+/* Control Generador de Reportes */
+.control-generador-reportes {
+}
+    .control-generador-reportes .as-data-area {
+        min-width: 500px;
+        max-width: 800px;
+    }
+        .control-generador-reportes .as-data-area .lista-columnas select,
+        .control-generador-reportes .as-data-area .lista-columnas input[type=text] {
+            width: 200px;
+        }
+        .control-generador-reportes .as-data-area .lista-columnas .as-label, .control-generador-reportes .as-data-area .lista-columnas .as-value {
+            width: 100%;
+        }
+
+/* Control Seleccionar Cliente */
+.control-seleccionar-cliente {
+}
+    .control-seleccionar-cliente .buscar-cliente input[type=text] {
+        width: 330px;
+    }
+
+/* Control Seleccionar Proveedor */
+.control-seleccionar-proveedor {
+}
+    .control-seleccionar-proveedor .buscar-proveedor input[type=text] {
+        width: 330px;
+    }
+
+/* Control Seleccionar Producto */
+.control-seleccionar-producto {
+}
+    .control-seleccionar-producto .buscar-producto input[type=text] {
+        width: 250px;
+    }
+
+/* Control Procesar Inventario */
+.control-procesar-inventario {
+}
+    .control-procesar-inventario .almacen select {
+        width: 250px;
+    }
+
+/* Control Recibir OC con Factura */
+.control-recibir-oc-factura {
+}
+    .control-recibir-oc-factura .numero input[type=text] {
+        width: 200px;
+    }
+
+/* Control Barra Progreso */
+.control-barra-progreso {
+    display: table;
+    position: relative;
+    height: 80px;
+}
+    .control-barra-progreso .bar-etapa {
+        display: table-cell;
+        position: relative;
+    }
+    .control-barra-progreso .bar-label {
+        display: table-cell;
+        position: absolute;
+        bottom: 30px;
+        left: -30px;
+        width: 80px;
+        text-wrap: normal;
+        text-align: center;
+        font-size: 0.95em;
+    }
+    .control-barra-progreso .bar-image {
+        position: relative;
+        padding-top: 60px;
+    }
+    .control-barra-progreso .as-buttons-area {
+        padding-left: 10px;
+        vertical-align: bottom;
+    }
+
+/* Control Adjuntar Archivos */
+.control-adjuntar-archivos {
+}
+
+/* Control Messagebox Sendmail */
+.as-control-messagebox-sendemail {
+}
+    .as-control-messagebox-sendemail .correo-to select {
+        width: 90%;
+    }
+
+/* Control Messagebox ClavePrivada */
+.control-messagebox-claveprivadacsd {
+}
+    .control-messagebox-claveprivadacsd .as-messagebox-window {
+        width: 400px;
+    }
+    .control-messagebox-claveprivadacsd .clave-privada {
+        font-size: 1.2em;
+    }
+        .control-messagebox-claveprivadacsd .clave-privada .as-label, .control-messagebox-claveprivadacsd .clave-privada .as-value {
+            margin: 10px 0;
+        }
+        .control-messagebox-claveprivadacsd .clave-privada input {
+            border: solid 1px #3a96e3;
+            border-radius: 8px;
+            width: 200px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+@media only screen and (max-width:700px) {
+    .control-messagebox-claveprivadacsd .as-messagebox-window {
+        top: 20px;
+        transform: translate(-50%, 0);
+        border-radius: 0;
+        box-shadow: 0 5px 10px #555;
+        width: 80%;
+    }
+    .control-messagebox-claveprivadacsd .clave-privada input {
+        width: 90%;
+    }
+    .control-messagebox-claveprivadacsd .area-botones input {
+        min-width: 60%;
+    }
+}
+
+/* Control Buscador en Textbox */
+.control-buscador {
+    position: relative;
+}
+    .control-buscador .boton-search {
+        position: relative;
+        display: inline-block;
+    }
+        .control-buscador .boton-search .area-input {
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            width: 220px;
+            padding: 3px;
+            background-color: #fff;
+            box-shadow: 0px 5px 10px #555;
+            border: solid 1px #ccc;
+        }
+            .control-buscador .boton-search .area-input div {
+                vertical-align: middle;
+            }
+    .control-buscador .buscador-panel-seleccionado {
+    }
+        .control-buscador .buscador-panel-seleccionado .buscador-panel-seleccionado-item {
+            display: inline-table;
+            vertical-align: middle;
+        }
+        .control-buscador .buscador-panel-seleccionado .buscador-panel-seleccionado-textbox {
+        }
+        .control-buscador .buscador-panel-seleccionado .buscador-panel-seleccionado-controles {
+        }
+    .control-buscador .area-input {
+        width: 100%;
+    }
+        .control-buscador .area-input .campo-buscar, .control-buscador .area-input .as-buttons-area {
+            display: inline-block !important;
+        }
+    .control-buscador .campo-buscar input {
+        width: 120px;
+    }
+    .control-buscador .as-buttons-area {
+        margin: 0 !important;
+    }
+        .control-buscador .as-buttons-area input {
+            padding: 3px 15px;
+            font-size: 0.7em;
+        }
+    .control-buscador .busqueda {
+        position: absolute;
+        height: 150px;
+        width: 500px;
+        margin-top: 2px;
+        padding: 3px;
+        padding-bottom: 40px;
+        background-color: #fff;
+        box-shadow: 0px 5px 10px #555;
+        border: solid 1px #ccc;
+        color: #4599d1;
+        font-size: 0.8em;
+        z-index: 1;
+        overflow: hidden;
+    }
+        .control-buscador .busqueda a {
+            color: #444;
+            text-decoration: none;
+        }
+            .control-buscador .busqueda a:hover {
+                color: #fff;
+            }
+        .control-buscador .busqueda select {
+            width: 100%;
+        }
+        .control-buscador .busqueda .as-scroll-panel {
+            display: block !important;
+            height: 100%;
+            overflow-y: auto;
+        }
+        .control-buscador .busqueda .buscador-seccion {
+            display: block;
+            height: 18px;
+            cursor: default;
+            font-weight: bold;
+        }
+        .control-buscador .busqueda .buscador-resultado {
+            display: block;
+            height: 18px;
+            cursor: pointer;
+        }
+            .control-buscador .busqueda .buscador-resultado:hover {
+                background-color: #4599d1;
+            }
+            .control-buscador .busqueda .buscador-resultado .resultado-columna {
+                float: left;
+                height: 18px;
+                overflow: hidden;
+            }
+        .control-buscador .busqueda .no-encontrado {
+            width: 100%;
+            height: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #f00;
+        }
+        .control-buscador .busqueda .buscador-panel {
+            display: block;
+            width: 100%;
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+            border-bottom: solid 1px #eee;
+        }
+            .control-buscador .busqueda .buscador-panel div {
+                display: inline-block;
+                margin-right: 5px;
+            }
+            .control-buscador .busqueda .buscador-panel input {
+                vertical-align: middle;
+            }
+        .control-buscador .busqueda .buscador-opciones {
+            margin-bottom: 3px;
+        }
+        .control-buscador .busqueda .top-opciones {
+            width: 50px;
+            height: 18px;
+            position: absolute;
+            top: -5px;
+            right: 20px;
+            padding: 5px 0;
+            background-color: #fff;
+        }
+        .control-buscador .busqueda .opciones-extra {
+            width: 100%;
+            height: 18px;
+            position: absolute;
+            bottom: 0px;
+            left: 0;
+            padding: 5px 0;
+            background-color: #eee;
+        }
+            .control-buscador .busqueda .opciones-extra a {
+                margin-left: 10px;
+                color: #55c;
+                text-decoration: underline;
+            }
+                .control-buscador .busqueda .opciones-extra a:hover {
+                    color: #7aafd3;
+                }
+        .control-buscador .busqueda .opciones-extra-top {
+            width: 100%;
+            height: auto;
+            position: relative;
+            display: table;
+            padding: 5px 0;
+            background-color: #eee;
+        }
+            .control-buscador .busqueda .opciones-extra-top .column {
+                display: table-cell;
+                width: auto;
+            }
+        .control-buscador .busqueda .btn-cerrar {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+        }
+            .control-buscador .busqueda .btn-cerrar a {
+                color: #f00;
+                text-decoration: none;
+            }
+            .control-buscador .busqueda .btn-cerrar a:hover {
+                color: #ff8787;
+            }
+.buscador-on-top .control-buscador .busqueda {
+    top: auto;
+    bottom: 5px;
+}
+
+/* Controles buscadores en textbox */
+.control-buscador .busqueda .buscador-resultado {
+    border-bottom: solid 1px #ccc;
+}
+
+/* Buscador unidades medida */
+.control-buscador-claveunidad {
+}
+    .control-buscador-claveunidad .busqueda .no-encontrado {
+        height: 20px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    .control-buscador-claveunidad .busqueda .buscador-resultado .resultado-clave {
+        text-align: center;
+        width: 15%;
+    }
+    .control-buscador-claveunidad .busqueda .buscador-resultado .resultado-descripcion {
+        width: 85%;
+    }
+
+/* Buscador clientes */
+.control-buscador-clientes {
+}
+    .control-buscador-clientes .busqueda {
+        width: 610px;
+    }
+        .control-buscador-clientes .busqueda .buscador-resultado .resultado-numero {
+            width: 15%;
+            text-align: center;
+        }
+        .control-buscador-clientes .busqueda .buscador-resultado .resultado-nombre {
+        width: 85%;
+    }
+
+/* Buscador proveedores */
+.control-buscador-proveedores {
+}
+    .control-buscador-proveedores .busqueda {
+        width: 610px;
+    }
+        .control-buscador-proveedores .busqueda .buscador-resultado .resultado-numero {
+            width: 15%;
+            text-align: center;
+        }
+        .control-buscador-proveedores .busqueda .buscador-resultado .resultado-nombre {
+            width: 85%;
+        }
+
+/* Buscador productos */
+.control-buscador-productos {
+}
+    .control-buscador-productos .busqueda {
+        min-height: 150px;
+        height: auto;
+        width: auto;
+        min-width: 500px;
+        max-width: 800px;
+        font-size: 14px;
+    }
+        .control-buscador-productos .busqueda .no-encontrado {
+            height: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .control-buscador-productos .busqueda .buscador-resultado .resultado-codigo {
+            width: 100px;
+            text-align: center;
+        }
+        .control-buscador-productos .busqueda .buscador-resultado .resultado-nombre {
+            width: auto;
+            max-width: 700px;
+        }
+        .control-buscador-productos .busqueda .buscador-resultado .resultado-importe {
+            width: 15%;
+            text-align: right;
+        }
+        .control-buscador-productos .busqueda .opciones-extra-top .as-label {
+            width: 100px;
+            text-align: center;
+        }
+        .control-buscador-productos .busqueda .opciones-extra-top .list select {
+            width: auto;
+        }
+
+/* Buscador productos SAT */
+.control-buscador-productos-sat {
+}
+    .control-buscador-productos-sat .busqueda {
+        /*top: 50%;
+        left: 50%;
+        transform: translate(-50%, 0%);*/
+        min-height: 150px;
+        height: auto;
+        width: 500px;
+        font-size: 14px;
+    }
+        .control-buscador-productos-sat .busqueda .no-encontrado {
+            height: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .control-buscador-productos-sat .busqueda .buscador-resultado .resultado-codigo {
+            width: 20%;
+            text-align: center;
+        }
+        .control-buscador-productos-sat .busqueda .buscador-resultado .resultado-nombre {
+            width: 80%;
+        }
+
+/* Buscador facturas */
+.control-buscador-facturas {
+}
+    .control-buscador-facturas .busqueda {
+    }
+        .control-buscador-facturas .busqueda .no-encontrado {
+            height: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .control-buscador-facturas .busqueda .buscador-resultado .resultado-folio {
+            text-align: center;
+            width: 20%;
+        }
+        .control-buscador-facturas .busqueda .buscador-resultado .resultado-importe {
+        width: 40%;
+    }
+
+/* Buscador cliente (inline) */
+.control-buscador-cliente-inline {
+}
+    .control-buscador-cliente-inline .busqueda {
+        width: 610px;
+    }
+        .control-buscador-cliente-inline .busqueda .buscador-resultado .resultado-numero {
+            width: 15%;
+            text-align: center;
+        }
+        .control-buscador-cliente-inline .busqueda .buscador-resultado .resultado-nombre {
+            width: 85%;
+        }
+
+/* Buscador cliente contactos */
+.control-buscador-cliente-contactos {
+}
+    .control-buscador-cliente-contactos .busqueda {
+        width: 350px;
+    }
+        .control-buscador-cliente-contactos .busqueda .buscador-resultado .resultado-contacto {
+            width: 100%;
+        }
+
+/* Buscador proveedor contactos */
+.control-buscador-proveedor-contactos {
+}
+    .control-buscador-proveedor-contactos .busqueda {
+        width: 350px;
+    }
+        .control-buscador-proveedor-contactos .busqueda .buscador-resultado .resultado-contacto {
+            width: 100%;
+        }
+
+/***** Custom Styles para Mobile *****/
+@media only screen and (max-width:700px) {
+    .page-header-detail .as-container-panel#detail {
+        display: block;
+    }
+        .page-header-detail .as-container-panel#detail .as-container-panel {
+            width: 100%;
+            display: block;
+        }
+        .page-header-detail .as-container-panel#detail .panel-comentarios {
+            width: 100%;
+        }
+
+    .page-oportunidades .as-data-header .as-data-area .panel-seccion {
+        display: block;
+        padding: 0;
+    }
+}

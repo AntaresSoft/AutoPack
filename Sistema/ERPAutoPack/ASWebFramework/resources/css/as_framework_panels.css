@@ -1,0 +1,448 @@
+﻿/********************************************************
+ * AntaresSoft Web Framework - Framework Panels Styles
+* v1.0.4
+ * Developed by AntaresSoft
+ * https://antaressoft.com
+ * 
+ * Date:        2022-09-02
+ * Modified:    2024-12-17
+ *******************************************************/
+
+/*----------------------------------------*/
+/*---------------- Global ----------------*/
+/*----------------------------------------*/
+
+/* Fonts */
+@font-face {
+    font-family: 'pt_sans_narrowregular';
+    src: url('../fonts/pt_sans-narrow-web-regular-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Global */
+body {
+    font-family: 'pt_sans_narrowregular', Lucida grande, Verdana, Helvica, Arial, Sans-Serif;
+    margin: 0;
+    padding: 0;
+    color: #444;
+    font-size: 100%;
+}
+a {
+    color: #55c;
+    text-decoration: none;
+}
+    a:hover {
+        text-decoration: none;
+    }
+input {
+    outline: none;
+}
+    input:disabled {
+    }
+a.link {
+    color: #3a96e3;
+    font-weight: normal;
+    text-decoration: underline;
+}
+    a:hover.link{
+        color: #3884c4;
+        text-decoration: underline;
+    }
+a.link-disabled, a.link-disabled:hover {
+    color: #444;
+    text-decoration: none;
+    cursor: default;
+}
+
+/*----------------------------------------*/
+/*--------- Defined Data Fields ----------*/
+/*----------------------------------------*/
+.user {
+}
+    .user input[type=text] {
+        width: 150px;
+    }
+.role {
+}
+.name {
+}
+    .name input[type=text] {
+        width: 200px;
+    }
+.email {
+}
+    .email input[type=text] {
+        width: 300px;
+    }
+.password {
+}
+.description {
+}
+    .description input[type=text] {
+        width: 500px;
+    }
+    .description textarea {
+        width: 500px;
+        height: 100px;
+    }
+.url {
+}
+    .url input[type=text] {
+        width: 300px;
+    }
+.image {
+}
+.file {
+}
+
+
+/*----------------------------------------*/
+/*---------- Data Grid Columns -----------*/
+/*----------------------------------------*/
+/* Column size */
+.as-data-grid .as-grid-row .select {
+    width: 25px;
+}
+.as-data-grid .as-grid-row .date {
+    width: 100px;
+}
+.as-data-grid .as-grid-row .user {
+    width: 120px;
+}
+.as-data-grid .as-grid-row .role {
+    width: 120px;
+}
+.as-data-grid .as-grid-row .email {
+    width: 220px;
+}
+.as-data-grid .as-grid-row .name {
+    width: 220px;
+}
+.as-data-grid .as-grid-row .icon {
+    width: auto;
+}
+    .as-data-grid .as-grid-row .icon img {
+        width: 20px;
+    }
+/* Column header alignment */
+
+/* Column detail alignment */
+.as-data-grid .as-grid-detail .icon {
+    text-align: center;
+}
+
+/*----------------------------------------*/
+/*---------- Framework Modules -----------*/
+/*----------------------------------------*/
+
+/* Error page */
+.error-page {
+    font-size: 24px;
+    color: #f00;
+    text-align: center;
+}
+    .error-page div {
+        margin: 50px 0;
+    }
+    .error-page img {
+        width: 100px;
+    }
+
+/* Homepage */
+.homepage {
+}
+
+/* Installation */
+.system-install {
+}
+    .system-install .install-menu {
+        position: relative;
+        border: solid 1px #ccc;
+        border-radius: 15px;
+        box-shadow: 5px 5px 18px #555;
+        margin: 100px auto 0 auto;
+        padding: 20px 0;
+        width: 600px;
+        height: auto;
+        text-align: center;
+        font-size: 1em;
+    }
+        .system-install .install-menu .as-field {
+            padding: 10px 0;
+        }
+            .system-install .install-menu .as-field .as-label {
+                width: auto;
+            }
+            .system-install .install-menu .as-field input[type=submit] {
+                font-size: 1.2em;
+            }
+
+/* User Setup */
+.user-setup {
+}
+
+/* User profile */
+.user-profile {
+}
+
+/* Security */
+.security-page {
+}
+
+/* Options */
+.options-page {
+}
+
+/* Configuration */
+.configuration-page {
+}
+
+/* -- SYSTEM ADMINISTRATION -- */
+.admin-panel {
+}
+
+/* Users administration */
+.admin-users {
+}
+
+/* Menu management */
+.admin-menu {
+}
+    .admin-menu .as-data-area .image {
+        text-align: left;
+    }
+        .admin-menu .as-data-area .image img {
+            width: 50px;
+        }
+    .admin-menu .menu-sections {
+    }
+        .admin-menu .menu-sections a {
+            color: #444;
+            text-decoration: none;
+        }
+        .admin-menu .menu-sections .as-buttons-area {
+            display: inline-block;
+            height: 10px;
+            margin: 0 0 0 20px;
+        }
+            .admin-menu .menu-sections .as-buttons-area input {
+                width: 12px;
+                vertical-align: middle;
+                margin-right: 10px;
+            }
+    .admin-menu .menu-options {
+        margin-left: 0px;
+        width: 100%;
+    }
+        .admin-menu .menu-options .as-buttons-area {
+            margin-right: 20px;
+        }
+        .admin-menu .menu-options .menu-sub-sections {
+            margin-left: 0px;
+            width: 100%;
+        }
+            .admin-menu .menu-options .menu-sub-sections .as-buttons-area {
+                margin-right: 40px;
+            }
+    .admin-menu .menu-script textarea {
+        width: 800px;
+        height: 400px;
+    }
+
+/* System configuration */
+.admin-system-configuration {
+}
+    .admin-system-configuration .config-options {
+        width: 600px;
+    }
+        .admin-system-configuration .config-options .as-label {
+            width: 350px;
+        }
+        .admin-system-configuration .config-options .as-value {
+            min-width: unset;
+        }
+            .admin-system-configuration .config-options .as-value input[type=text] {
+                width: 100%;
+            }
+        .admin-system-configuration .config-options .as-options-header {
+            border-bottom: solid 1px #ccc;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+    .admin-system-configuration .sys-message-title {
+    }
+        .admin-system-configuration .sys-message-title .as-label, .admin-system-configuration .sys-message-title .as-value {
+            display: block;
+            width: 80%;
+        }
+        .admin-system-configuration .sys-message-title input[type=text] {
+            width: 100%;
+        }
+    .admin-system-configuration .sys-message {
+    }
+        .admin-system-configuration .sys-message .as-label, .admin-system-configuration .sys-message .as-value {
+            display: block;
+            width: 80%;
+        }
+        .admin-system-configuration .sys-message textarea {
+            width: 100%;
+            height: 200px;
+        }
+
+/* System Log */
+.page-system-log {
+}
+    .page-system-log .as-data-header .as-data-area .as-field {
+        margin-bottom: 5px;
+    }
+    .page-system-log .as-data-header .as-data-area .search input[type=text] {
+        width: 400px;
+    }
+    .page-system-log .as-data-grid .as-grid-detail {
+        background-color: #fff;
+        cursor: default;
+    }
+    .page-system-log .as-data-grid .as-grid-row .date {
+        min-width: 120px;
+        width: 120px;
+        vertical-align: top;
+    }
+    .page-system-log .as-data-grid .as-grid-row .message {
+        min-width: 1000px;
+        width: 1000px;
+        text-align: left;
+    }
+        .page-system-log .as-data-grid .as-grid-row .message textarea {
+            width: 100%;
+            height: 100px;
+        }
+@media only screen and (max-width:700px) {
+    .page-system-log .as-data-grid {
+    }
+        .page-system-log .as-data-grid .as-grid-detail {
+            padding: 10px 0;
+        }
+        .page-system-log .as-data-grid .as-label,
+        .page-system-log .as-data-grid .as-value {
+            float: none;
+            width: 100%;
+            text-align: left;
+        }
+        .page-system-log .as-data-grid .as-grid-row .date,
+        .page-system-log .as-data-grid .as-grid-row .message {
+            min-width: 0;
+        }
+}
+/* --------------------------- */
+
+/* Security Pages*/
+.security-pages {
+}
+
+/* Roles Panel */
+.roles-panel {
+}
+    .roles-panel .as-data-grid .as-grid-row .icon {
+        width: 35px;
+    }
+    .roles-panel .as-data-grid .as-grid-row .role-list {
+        width: 300px;
+    }
+    .roles-panel .as-data-grid .as-grid-detail .role-list {
+        text-align: left;
+    }
+
+/* Users Panel */
+.users-panel {
+}
+    .users-panel .as-data-grid .as-grid-row .icon {
+        width: 35px;
+    }
+    .users-panel .password-reset .new-password {
+        width: 300px;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 1.2em;
+    }
+        .users-panel .password-reset .new-password .password {
+            font-size: 1.5em;
+            color: #444;
+        }
+
+/* Permissions Panel */
+.permissions-panel {
+}
+    .permissions-panel .permissions-panel-list {
+        display: table;
+        border: solid 1px #ccc;
+    }
+    .permissions-panel .as-data-area {
+    }
+    .permissions-panel .permissions-panel-header {
+        font-weight: bold;
+    }
+    .permissions-panel .permissions-panel-options {
+        display: block;
+        border-top: solid 1px #ccc;
+        width: 100%;
+        height: 500px;
+        overflow-y: scroll;
+        background-color: #fcfcfc;
+    }
+    .permissions-panel .permission-row {
+        display: block;
+        padding: 0 10px;
+        height: 30px;
+    }
+        .permissions-panel .permission-row .permission-name, .permissions-panel .permission-row .permission-access,
+        .permissions-panel .permission-row .permission-role-access {
+            display: inline-table;
+            vertical-align: middle;
+        }
+        .permissions-panel .permission-row .permission-name {
+            width: 300px;
+            text-align: left;
+        }
+        .permissions-panel .permission-row .permission-access {
+            width: 120px;
+            text-align: center;
+        }
+        .permissions-panel .permission-row .permission-role-access {
+            width: 80px;
+            text-align: center;
+        }
+    .permissions-panel .permissions-panel-options .permission-label {
+        border-top: solid 1px #ccc;
+        border-bottom: solid 1px #ccc;
+    }
+        .permissions-panel .permissions-panel-options .permission-label .permission-name {
+            font-weight: bold;
+        }
+    .permissions-panel .permissions-panel-options .menu-section .permission-name {
+        font-weight: bold;
+    }
+    .permissions-panel .permissions-panel-options .permission-row:hover {
+        background-color: #eee;
+    }
+@media only screen and (max-width:700px) {
+    .permissions-panel {
+    }
+        .permissions-panel .permissions-panel-list {
+            width: 100%;
+        }
+        .permissions-panel .permissions-panel-header {
+            height: 45px;
+        }
+        .permissions-panel .permission-row {
+        }
+            .permissions-panel .permission-row .permission-name {
+                width: 50%;
+            }
+            .permissions-panel .permission-row .permission-access {
+                width: 30%;
+            }
+            .permissions-panel .permission-row .permission-role-access {
+                width: 18%;
+            }
+}

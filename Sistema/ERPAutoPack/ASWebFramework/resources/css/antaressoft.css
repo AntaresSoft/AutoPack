@@ -1,0 +1,1442 @@
+﻿/********************************************************
+ * AntaresSoft Web Framework - AntaresSoft CSS
+ * v1.0.4
+ * Developed by AntaresSoft
+ * https://antaressoft.com
+ * 
+ * Date:        2022-09-02
+ * Modified:    2024-12-17
+ *******************************************************/
+
+/* Main layout sections */
+#MainPage {
+}
+
+#Header, #HeaderSpacer {
+    height: 120px;
+    width: 100%;
+}
+#Header {
+    position: fixed;
+    border: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: 0 5px 18px #aaa;
+    background-color: #fff;
+    z-index: 100;
+    transition: 0.3s;
+}
+    #Header .as-header-title {
+        position: absolute;
+        margin: 0px;
+        top: 10px;
+        left: 10px;
+        color: #444;
+        font-weight: normal;
+        font-size: 2em;
+    }
+        #Header .as-header-title h2 {
+            margin: 0;
+            font-size: 0.6em;
+            font-weight: normal;
+        }
+    #Header .as-logo {
+        color: #003350;
+        text-align: left;
+        height: 100%;
+        position: relative;
+        text-align: center;
+    }
+        #Header .as-logo img {
+            border: none;
+            height: 100%;
+        }
+    #Header .as-logo2 {
+        display: none;
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        margin-top: 60px;
+        text-align: center;
+    }
+        #Header .as-logo2 img {
+            border: none;
+            height: 60px;
+        }
+    #Header .as-user-bar {
+        position: absolute;
+        width: 120px;
+        right: 10px;
+        bottom: 0;
+        text-align: center;
+    }
+        #Header .as-user-bar .as-login {
+            width: 100%;
+            margin-bottom: 5px;
+            margin-right: 10px;
+            font-size: 1em;
+        }
+            #Header .as-user-bar .as-login a {
+                color: #444;
+                text-decoration: none;
+            }
+                #Header .as-user-bar .as-login a:hover {
+                    text-decoration: underline;
+                }
+            #Header .as-user-bar .as-login .as-user-name {
+                display: inline-table;
+                width: auto;
+                padding: 0 5px;
+                cursor: pointer;
+            }
+            #Header .as-user-bar .as-login .as-button {
+                display: inline-table;
+                width: 10px;
+                cursor: pointer;
+            }
+        #Header .as-user-bar .as-user-menu {
+            position: absolute;
+            top: auto;
+            right: 0;
+            padding: 0 10px;
+            margin-top: 3px;
+            width: 150px;
+            background-color: #fff;
+            border-bottom-left-radius: 3px;
+            border-bottom-right-radius: 3px;
+            box-shadow: 3px 3px 10px #444;
+            font-size: 1em;
+            overflow: hidden;
+            height: auto;
+            max-height: 0;
+            transition: 0.2s;
+            z-index: 10;
+        }
+            #Header .as-user-bar .as-user-menu ul {
+                margin: 0;
+                padding: 5px 0;
+                list-style-type: none;
+            }
+                #Header .as-user-bar .as-user-menu ul li {
+                    display: block;
+                    border-top: solid 1px #ccc;
+                    padding: 5px 5px;
+                    text-align: right;
+                    cursor: pointer;
+                    vertical-align: middle;
+                }
+                    #Header .as-user-bar .as-user-menu ul li div.as-user-menu-option {
+                        position: relative;
+                        width: 100%;
+                    }
+                    #Header .as-user-bar .as-user-menu ul li a {
+                        width: 100%;
+                        color: #444;
+                        text-decoration: none;
+                    }
+                    #Header .as-user-bar .as-user-menu ul li:hover {
+                        background-color: #444;
+                    }
+                        #Header .as-user-bar .as-user-menu ul li:hover a {
+                            color: #fff;
+                        }
+                    #Header .as-user-bar .as-user-menu ul li.as-logout-button {
+                        border-bottom: solid 1px #ccc;
+                    }
+        #Header .as-user-bar .as-user-profile {
+            border: none;
+            position: absolute;
+            bottom: 35px;
+            right: 25px;
+            border-radius: 60px;
+            box-shadow: 5px 5px 15px #000;
+            width: 70px;
+            height: 70px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+            #Header .as-user-bar .as-user-profile img, #Header .as-user-bar .as-user-profile input[type="image"] {
+                width: 100%;
+                height: 100%;
+                cursor: pointer;
+            }
+
+#MainContainer {
+}
+    #MainContainer .as-login-box {
+        border: solid 1px #ccc;
+        border-radius: 15px;
+        box-shadow: 5px 5px 18px #555;
+        margin: 100px auto 0 auto;
+        padding: 20px 0;
+        width: 390px;
+        height: 120px;
+        text-align: center;
+        font-size: 0.9em;
+    }
+        #MainContainer .as-login-box input {
+            border: 2px;
+            border-style: groove;
+            border-radius: 5px;
+            background-color: #fff;
+            text-align: center;
+            outline: none;
+        }
+        #MainContainer .as-login-box .as-login-username, #MainContainer .as-login-box .as-login-password {
+            text-align: right;
+            padding: 5px;
+            padding-right: 90px;
+        }
+            #MainContainer .as-login-box .as-login-username input, #MainContainer .as-login-box .as-login-password input {
+                width: 150px;
+            }
+        #MainContainer .as-login-box .as-buttons-area, #MainContainer .as-login-box .as-input-notes {
+            margin-top: 0px;
+        }
+        #MainContainer .as-login-box .as-buttons-area {
+            margin: 0px;
+            margin-top: 5px;
+            padding: 0px;
+        }
+            #MainContainer .as-login-box .as-buttons-area input {
+                font-size: 1em;
+                color: #fff;
+                border: none;
+                padding: 8px 25px;
+                background-color: #018ccf;
+                margin-right: 0px;
+            }
+                #MainContainer .as-login-box .as-buttons-area input:hover {
+                    border: none;
+                    background-color: #4090c6;
+                }
+        #MainContainer .as-login-box .as-input-notes {
+            margin-top: -5px;
+            margin-bottom: 5px;
+        }
+        #MainContainer .as-login-box .as-waiting-box {
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+            border: none;
+            background-color: #fff;
+            z-index: 1;
+        }
+            #MainContainer .as-login-box .as-waiting-box img {
+                width: 30px;
+            }
+
+#Content {
+    height: auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 220px;
+    padding: 0 10px;
+    float: none;
+}
+
+#Footer, #FooterSpacer {
+    height: 50px;
+    width: 100%;
+}
+#FooterSpacer {
+    clear: both;
+}
+#Footer {
+    position: fixed;
+    bottom: 0;
+    border-top: solid 1px #ccc;
+    background-color: #fff;
+    z-index: 100;
+}
+#Footer .as-footer-text {
+    color: #444;
+    margin-top: 5px;
+    margin-left: 10px;
+    font-size: 0.7em;
+    text-align: left;
+    float: left;
+}
+    #Footer .as-footer-text a {
+        color: #444;
+        text-decoration: none;
+    }
+        #Footer .as-footer-text a:hover {
+            text-decoration: underline;
+        }
+#Footer .as-logo {
+    width: auto;
+    float: right;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+    #Footer .as-logo #antaressoft-img {
+        height: 40px;
+        margin-left: 10px;
+        vertical-align: middle;
+    }
+
+#TopMenuShow, #TopMenuHide {
+    display: none;
+    position: absolute;
+    bottom: 5px;
+    left: 20px;
+    text-align: center;
+}
+    #TopMenuShow .as-btn-menu, #TopMenuHide .as-btn-menu {
+        cursor: pointer;
+    }
+        #TopMenuShow .as-btn-menu .as-menu-label, #TopMenuHide .as-btn-menu .as-menu-label {
+            margin-top: -5px;
+            display: block;
+            color: #444;
+            font-size: 0.7em;
+        }
+        
+#TitleArea {
+    position: relative;
+    height: 60px;
+}
+    #TitleArea .as-page-icon {
+        border: none;
+        width: 60px;
+        height: 60px;
+        float: left;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+        #TitleArea .as-page-icon img {
+            width: 100%;
+            height: 100%;
+        }
+    #TitleArea .as-page-name {
+        border: none;
+        float: left;
+        font-size: 1.8em;
+        font-weight: bold;
+        margin-top: 12px;
+    }
+
+#ContentArea {
+    position: relative;
+    margin-top: 20px;
+}   
+
+#LeftBar {
+    position:fixed;
+    display: block;
+    border: none;
+    /*height: auto;*/
+    height: 80%;
+    width: 212px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 0;
+    float: left;
+    clear: both;
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+    #LeftBar #Scroll {
+        overflow-x: hidden;
+        overflow-y: scroll;
+        height: 100%;
+        width: 230px;
+    }
+    #LeftBar a {
+        text-decoration: none;
+        color: #000;
+    }
+    #LeftBar .as-left-panel {
+        position: relative;
+        border: solid 1px #ccc;
+        height: auto;
+        width: 100%;
+        width: 200px;
+        margin-bottom: 10px;
+        padding-top: 5px;
+        padding-left: 10px;
+    }
+        #LeftBar .as-left-panel img {
+            border: none;
+            width: 30px;
+        }
+        #LeftBar .as-left-panel .as-title {
+            font-weight: bold;
+        }
+.as-menu-close {
+    position:absolute;
+    top: 0;
+    right: 5px;
+    font-size: 1em;
+    color: #000;
+    cursor: pointer;
+    z-index: 1;
+}
+    .as-menu-close:hover {
+        text-decoration: underline;
+    }
+
+.as-login-box {
+    position: relative;
+}
+    .as-login-box .as-buttons-area, .as-login-box .as-input-notes, .as-login-box .as-error-message {
+        text-align: center;
+    }
+    .as-login-box .as-input-notes {
+        color: #545454;
+    }
+        .as-login-box .as-input-notes a {
+            color: #545454;
+        }
+
+.password-recovery {
+    position: relative;
+}
+    .password-recovery .as-login-box {
+        color: #fff;
+        background-image: url(/resources/images/aswg_images/password-recovery.png) !important;
+    }
+        .password-recovery .as-login-box .as-login-username {
+            margin-top: 5px;
+        }
+        .password-recovery .as-login-box .as-login-password input {
+            width: 100px;
+        }
+    .password-recovery .as-message-box {
+        height: 150px;
+    }
+
+/* Defined areas */
+.as-title {
+    font-weight: bold;
+}
+.as-input-notes {
+    font-size: 0.8em;
+    color: #999;
+}
+.required-fields-note {
+    font-size: 0.8em;
+    color: #999;
+}
+    .required-fields-note .indicator {
+        color: #f00;
+    }
+.as-error-message {
+    color: #f00;
+    font-size: 0.8em;
+    font-weight: normal;
+}
+.as-message {
+    margin: 20px 0;
+    padding: 10px 0;
+    border-top: solid 1px #ccc;
+    font-size: 1.2em;
+    color: #388cd1;
+}
+.as-scroll-panel {
+    max-height: 200px;
+    overflow-y: auto;
+}
+.as-align-left {
+    text-align: left;
+}
+.as-align-right {
+    text-align: right;
+}
+.as-align-center {
+    text-align: center;
+}
+.as-clearfix {
+    overflow: visible !important;
+    zoom: 1;                        /* IE < 8 */
+}
+    .as-clearfix:before, .as-clearfix:after {
+        content: ".";
+        display: block;
+        height: 0;
+        overflow: hidden;
+    }
+    .as-clearfix:after {
+        clear: both;
+    }
+.as-newitem-notification {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: solid 1px #f00;
+    border-radius: 20px;
+    background-color: #f00;
+    min-width : 15px;
+    height: 15px;
+    line-height: 15px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+}
+.as-menu-option .as-newitem-notification {
+    left: auto;
+    right: 0;
+}
+.as-newitem-notification-green {
+    background-color: #0f0;
+}
+
+.as-buttons-area {
+    position: relative;
+    margin-top: 10px;
+}
+    .as-buttons-area input[type=button], .as-buttons-area input[type=submit] {
+        border-radius: 10px;
+        padding: 10px 20px;
+        cursor: pointer;
+        background-color: #fff;
+        border: solid 1px #ccc;
+        outline: none;
+        color: #4599d1;
+        font-size: 0.8em;
+    }
+        .as-buttons-area input[type=button]:hover, .as-buttons-area input[type=submit]:hover {
+            border: solid 1px #4599d1;
+        }
+        .as-buttons-area input[type=button]:active, .as-buttons-area input[type=submit]:active {
+            box-shadow: inset 2px 2px 5px #555;
+        }
+        .as-buttons-area input[type=button]:disabled, .as-buttons-area input[type=submit]:disabled {
+            color: #cbd6dd;
+            cursor: auto;
+        }
+            .as-buttons-area input[type=button]:disabled:hover, .as-buttons-area input[type=submit]:disabled:hover {
+                border: solid 1px #ccc;
+            }
+            .as-buttons-area input[type=button]:disabled:active, .as-buttons-area input[type=submit]:disabled:active {
+                box-shadow: none;
+            }
+    .as-buttons-area .as-link-buttons {
+        display: block;
+        width: 100%;
+        padding: 2px 0;
+    }
+        .as-buttons-area .as-link-buttons a:before {
+            content: "[ ";
+        }
+        .as-buttons-area .as-link-buttons a:after {
+            content: " ]";
+        }
+    .as-buttons-area a {
+        color: #3a96e3;
+        text-decoration: underline;
+    }
+        .as-buttons-area a:hover {
+            text-decoration: none;
+        }
+        .as-buttons-area a.aspNetDisabled {
+            color: #b6d2e9;
+            text-decoration: underline;
+        }
+    .as-buttons-area .as-btn-save {
+        color: #6eb656 !important;
+    }
+        .as-buttons-area .as-btn-save:disabled {
+            color: #cbd6dd !important;
+        }
+    .as-buttons-area .as-btn-cancel {
+        color: #f00 !important;
+    }
+        .as-buttons-area .as-btn-cancel:disabled {
+            color: #cbd6dd !important;
+        }
+    .as-buttons-area .as-btn-delete {
+        background-color: #c80000 !important;
+        color: #fff !important;
+        float: right;
+    }
+        .as-buttons-area .as-btn-delete:disabled {
+            background-color: #fff !important;
+            color: #cbd6dd !important;
+        }
+    .as-buttons-area .as-error-message {
+        width: 100%;
+    }
+
+/* Notifications windows */
+.as-app-message {
+    background-color: #fff;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px #555;
+    width: 80%;
+    margin: 0 auto 15px auto;
+    padding-bottom: 10px;
+    text-align: center;
+    font-size: 0.8em;
+    color: #444;
+    overflow: hidden;
+}
+    .as-app-message .as-app-message-header-bar {
+        box-shadow: 0 5px 10px #aaa;
+        padding: 10px 0;
+        margin-bottom: 10px;
+        font-weight: bold;
+        background-color: #ccc;
+        color: #444;
+    }
+    .as-app-message .as-app-message-body {
+    }
+.as-sys-message .as-app-message-header-bar {
+    background-color: #bd0505;
+    color: #fff;
+}
+
+.as-data-area {
+    width: 100%;
+    font-size: 1em;
+}
+    .as-data-area .as-title {
+        font-size: 1.2em;
+        color: #3a96e3;
+    }
+    .as-data-area .as-subtitle {
+        margin-bottom: 5px;
+        font-size: 1.1em;
+        font-weight: bold;
+        color: #3a96e3;
+    }
+    .as-data-area div.as-data-section {
+        display: block;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-bottom: solid 1px #ccc;
+    }
+        .as-data-area div.as-data-section .as-title {
+            font-size: 1.1em;
+        }
+        .as-data-area div.as-data-section .as-buttons-area {
+            margin-bottom: 5px;
+        }
+        .as-data-area div.as-data-section div.as-data-section-inline {
+            display: inline-table;
+            width: auto;
+            padding: 5px;
+        }
+    .as-data-area .as-field {
+        padding: 2px 0;
+    }
+        .as-data-area .as-field .as-label, .as-data-area .as-field .as-value {
+            display: inline-block;
+            vertical-align: top;
+        }
+        .as-data-area .as-field .as-label {
+            width: 200px;
+            font-weight: bold;
+        }
+        .as-data-area .as-field .as-value {
+            min-width: 200px;
+        }
+            .as-data-area .as-field .as-value .as-buttons-area {
+                display: inline-block;
+            }
+        .as-data-area .as-field .as-image {
+            text-align: left;
+        }
+            .as-data-area .as-field .as-image img {
+                display: inline-block;
+                max-width: 80%;
+                max-height: 100px;
+            }
+        .as-data-area .as-field .as-input-notes {
+            display: block;
+        }
+        .as-data-area .as-field .as-buttons-area {
+        }
+            .as-data-area .as-field .as-buttons-area input {
+                padding: 5px 20px;
+                font-size: 0.7em;
+            }
+    .as-data-area .as-field-italic {
+        font-style: italic;
+    }
+    .as-data-area .as-required .as-label {
+        
+    }
+        .as-data-area .as-required .as-label:after {
+            content: " *";
+            color: red;
+            font-size: 0.9em;
+        }
+    .as-data-area .as-data-instructions {
+        font-size: 1.1em;
+        color: #388cd1;
+        padding-bottom: 3px;
+        border-bottom: solid 1px #ccc;
+    }
+    .as-data-area .as-data-notifications {
+        font-size: 1.1em;
+        text-align: left;
+    }
+    .as-data-area .as-data-spacer {
+        height: 20px;
+    }
+    .as-data-area .as-buttons-area {
+        display: block;
+    }
+        .as-data-area .as-buttons-area .as-message {
+            display: block;
+            margin: 0;
+            border: none;
+            font-size: 1.1em;
+            text-align: center;
+        }
+    .as-data-area span.as-error-message[style*="inline"] {
+        display: block !important;
+    }
+
+    .as-data-area .as-container-panel {
+        vertical-align: top;
+    }
+    .as-data-area .as-container-panel-border {
+        border: solid 1px #ccc;
+        padding: 3px;
+        margin-bottom: 5px;
+    }
+    .as-data-area .as-container-panel-horizontal {
+    }
+        .as-data-area .as-container-panel-horizontal .as-container-panel {
+            display: inline-block;
+        }
+        .as-data-area .as-container-panel-horizontal .as-field {
+            display: inline-block;
+        }
+            .as-data-area .as-container-panel-horizontal .as-field .as-label, .as-data-area .as-container-panel-horizontal .as-field .as-value {
+                display: block;
+            }
+    .as-data-area .as-container-panel-vertical {
+    }
+        .as-data-area .as-container-panel-vertical .as-container-panel {
+            display: block;
+        }
+        .as-data-area .as-container-panel-vertical .as-field {
+            display: block;
+        }
+            .as-data-area .as-container-panel-vertical .as-field .as-label, .as-data-area .as-container-panel-vertical .as-field .as-value {
+                display: inline-block;
+            }
+
+.as-data-header {
+    border-bottom: solid 1px #bbb;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+    .as-data-header .as-data-area {
+    }
+        .as-data-header .as-data-area .as-field {
+            padding: 0;
+        }
+            .as-data-header .as-data-area .as-field .as-buttons-area {
+                display: inline-block;
+                margin: 0;
+            }
+                .as-data-header .as-data-area .as-field .as-buttons-area input {
+                    width: auto;
+                }
+        .as-data-header .as-data-area .as-buttons-area {
+        }
+            .as-data-header .as-data-area .as-buttons-area input {
+                padding: 5px 15px;
+            }
+
+.as-actions-panel {
+    margin: 10px 0;
+    padding-bottom: 10px;
+    border-bottom: solid 1px #aaa;
+}
+    .as-actions-panel img, .as-actions-panel input {
+        vertical-align: middle;
+    }
+        .as-actions-panel img, .as-actions-panel input[type=image] {
+            height: 40px;
+        }
+
+.as-filters-panel {
+    margin: 10px 0;
+    padding-bottom: 10px;
+}
+    .as-filters-panel .as-filters-panel-tabs {
+    }
+        .as-filters-panel .as-filters-panel-tabs .as-filters-panel-tab {
+            display: inline-table;
+        }
+    .as-filters-panel .as-filters-panel-btn-open {
+        font-size: 1.2em;
+    }
+        .as-filters-panel .as-filters-panel-btn-open a {
+            border: solid 1px #ccc;
+            border-bottom: none;
+            width: auto;
+            padding: 5px 20px 0 20px;
+            text-decoration: none;
+        }
+    .as-filters-panel .as-filters-panel-tags {
+        font-size: 0.9em;
+    }
+        .as-filters-panel .as-filters-panel-tags .as-value {
+            display: inline-table;
+            padding: 0 5px;
+            border: solid 1px #ccc;
+        }
+    .as-filters-panel .as-filters-panel-as-fields {
+        border: solid 1px #ccc;
+        border-top: none;
+    }
+    .as-filters-panel .as-filter-row {
+        display: table;
+        padding: 5px;
+    }
+    .as-filters-panel .as-filter-column {
+        display: table-cell;
+        padding: 2px;
+        padding-right: 20px;
+    }
+    .as-filters-panel .as-filter {
+    }
+    .as-filters-panel .as-field {
+        padding: 2px 0;
+    }
+        .as-filters-panel .as-field .as-label, .as-filters-panel .as-field .as-value {
+            display: inline-block;
+            vertical-align: top;
+        }
+        .as-filters-panel .as-field .as-label {
+            margin-right: 10px;
+            width: 150px;
+            font-weight: bold;
+        }
+        .as-filters-panel .as-field .as-value {
+        }
+    .as-filters-panel .as-filter-buttons {
+        padding: 5px;
+    }
+    .as-filters-panel #SearchFilters {
+        height: 0;
+        vertical-align: top;
+        transition: 0.5s;
+        overflow: hidden;
+    }
+
+.as-popup-windows {
+}
+    .as-popup-windows .as-data-area {
+        position: fixed;
+        top: 15%;
+        left: 50%;
+        transform: translate(-50%, 0);
+        height: auto;
+        max-height: 76%;
+        width: auto;
+        padding: 10px;
+        border: none;
+        border-radius: 12px;
+        background-color: #fff;
+        box-shadow: 5px 5px 18px #555;
+        overflow-y: auto;
+        z-index: 9000;
+    }
+        .as-popup-windows .as-data-area .as-title {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 5px 0 10px 0;
+            border-bottom: solid 1px #3a96e3;
+        }
+        .as-popup-windows .as-data-area .as-subtitle {
+            text-align: left;
+        }
+        .as-popup-windows .as-data-area .as-data-instructions {
+            text-align: center;
+        }
+        .as-popup-windows .as-data-area .as-field .as-image {
+            text-align: center;
+        }
+        .as-popup-windows .as-data-area .as-data-text-area {
+            border-bottom: solid 1px #ccc;
+            width: 500px;
+            font-size: 1.1em;
+            text-align: center;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .as-popup-windows .as-data-area .as-data-attention {
+            color: #F00;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .as-popup-windows .as-data-area .as-buttons-area {
+            margin: 20px 0 0 0;
+        }
+            .as-popup-windows .as-data-area .as-buttons-area .as-error-message {
+                margin-top: 10px;
+                text-align: center;
+            }
+        .as-popup-windows .as-data-area .as-field .as-buttons-area {
+            margin: 0;
+        }
+        .as-popup-windows .as-data-area .as-data-section .as-title {
+            text-align: left;
+            margin-bottom: 5px;
+            padding: 0 0 0 10px;
+        }
+
+.as-data-content {
+}
+    .as-data-content .as-data-area {
+        padding: 10px;
+    }
+        .as-data-content .as-data-area .as-title {
+            display: block;
+            text-align: left;
+            padding: 5px 0 10px 0;
+        }
+        .as-data-content .as-data-area .as-field {
+            display: inline-table;
+        }
+            .as-data-content .as-data-area .as-field .as-label, .as-data-content .as-data-area .as-field .as-value {
+                display: block;
+            }
+        .as-data-content .as-data-area .as-label {
+            width: auto;
+            margin-right: 10px;
+        }
+        .as-data-content .as-data-area .as-field .as-value, .as-data-detail .as-data-area .as-field .as-field-italic {
+            min-width: 0;
+            margin-right: 10px;
+        }
+            .as-data-content .as-data-area .as-field .as-value .as-buttons-area {
+                margin: 0;
+            }
+        .as-data-content .as-data-area .as-field .as-field-italic {
+            font-style: italic;
+        }
+        .as-data-content .as-data-area .as-buttons-area {
+            display: block;
+            text-align: left;
+            margin: 5px 0;
+        }
+
+.as-content-section-title-bar {
+    display: block;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    background-color: #4599d1;
+    box-shadow: 0 5px 18px #aaa;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.as-data-grid {
+    width: auto;
+    border-top: solid 2px #aaa;
+    font-size: 0.9em;
+}
+    .as-data-grid a {
+        color: #444;
+        text-decoration: none;
+    }
+        .as-data-grid a:hover {
+            text-decoration: none;
+        }
+        .as-data-grid a.link {
+            color: #3a96e3;
+            text-decoration: underline;
+        }
+    .as-data-grid .as-grid-header {
+        border-top: solid 1px #aaa;
+        border-bottom: solid 1px #aaa;
+        padding: 10px 0;
+        background-color: #e5e5e5;
+        font-weight: bold;
+    }
+        .as-data-grid .as-grid-header .as-grid-column {
+            min-height: 1px;
+            text-align: center;
+        }
+        .as-data-grid .as-grid-header a.link {
+            color: #3984c3;
+        }
+    .as-data-grid .as-grid-detail {
+        padding: 5px 0;
+        border-bottom: solid 1px #aaa;
+    }
+        .as-data-grid .as-grid-detail .as-grid-column {
+            min-height: 1px;
+            text-align: center;
+        }
+        .as-data-grid .as-grid-detail:hover {
+            background-color: #ddd;
+            cursor: pointer;
+        }
+        .as-data-grid .as-grid-detail input.as-inline-delete {
+            position: absolute;
+            width: 18px !important;
+        }
+    .as-data-grid .as-grid-row {
+        display: table;
+        position: relative;
+        padding: 0 1%;
+        width: 98%;
+        clear: both;
+    }
+        .as-data-grid .as-grid-row .as-grid-column {
+            display: table-cell;
+            width: 100px;
+            vertical-align: middle;
+            overflow: hidden;
+        }
+    .as-data-grid .as-grid-row-normal {
+        background-color: #f8f8f8;
+    }
+    .as-data-grid .as-grid-row-alternate {
+        background-color: #fdfdfd;
+    }
+    .as-data-grid .as-grid-row-selected {
+        background-color: #00f;
+    }
+    .as-data-grid .as-grid-row-actions {
+        display: block;
+        width: 100%;
+        text-align: left !important;
+        padding-top: 10px;
+        clear: both;
+    }
+    .as-data-grid .as-label {
+        display: none;
+        font-weight: bold;
+    }
+    .as-data-grid .as-value {
+        display: block;
+        width: 100%;
+    }
+    .as-data-grid .as-buttons-area {
+        margin: 0 !important;
+    }
+        .as-data-grid .as-buttons-area input {
+            padding: 5px 15px;
+        }
+    .as-data-grid .as-error-message {
+        font-size: 0.9em;
+    }
+    .as-data-grid .as-grid-sticky-header {
+        z-index: 1;
+    }
+.as-inline-grid {
+}
+    .as-inline-grid .as-data-grid {
+        float: right;
+        width: auto;
+        /*margin-left: 50px;*/
+        background-color: #fff;
+        border-top: none;
+    }
+        .as-inline-grid .as-data-grid .as-grid-header {
+            padding: 0;
+            min-height: 0;
+            background-color: transparent;
+        }
+            .as-inline-grid .as-data-grid .as-grid-header .as-grid-column {
+                min-height: 0;
+            }
+        .as-inline-grid .as-data-grid .as-grid-row {
+            padding: 0;
+            width: 100%;
+        }
+.as-fullscreen-grid {
+}
+    .as-fullscreen-grid .as-data-grid {
+        width: 100%;
+    }
+    .as-fullscreen-grid .as-grid-sticky-header {
+        width: 99%;
+    }
+
+/***** Styles for Mobile *****/
+@media only screen and (max-width:700px) {
+    body {
+    }
+    #Header {
+    }
+        #Header .as-header-title {
+            position: absolute;
+            font-size: 1.5em;
+        }
+        #Header .as-logo {
+            display: none;
+        }
+        #Header .as-logo2 {
+            display: block;
+        }
+        #Header .as-user-bar {
+            /*width: 100%;
+            text-align: right;*/
+        }
+            #Header .as-user-bar .as-user-menu {
+                font-size: 1.3em;
+                width: 200px;
+            }
+            #Header .as-user-bar .as-user-profile {
+                display: none;
+            }
+
+    #Footer {
+        position: relative;
+    }
+
+    #TopMenuShow {
+        display: block;
+    }
+    #TopMenuHide {
+        display: none;
+    }
+
+    #LeftBar {
+        position: fixed;
+        top: 0;
+        margin: 0;
+        width: 0;
+        height: 100%;
+        overflow: hidden;
+        border: none;
+        display: block;
+        background: #fff;
+        font-size: 1.5em !important;
+        box-shadow: 5px 5px 18px #555;
+        z-index: 150;
+    }
+        #LeftBar #Scroll {
+            overflow-x: hidden;
+            overflow-y: scroll;
+            height: 100%;
+            width: 110%;
+        }
+        #LeftBar .as-left-panel {
+            border: none;
+            padding-left: 0px;
+        }
+            #LeftBar .as-left-panel img {
+                width: 40px;
+                height: 40px;
+                vertical-align: middle;
+            }
+        #LeftBar .as-menu-section {
+            margin-left: 10px;
+            height: auto;
+            font-size: 0.9em !important;
+        }
+        #LeftBar .as-menu-panel-options {
+            margin-left: 15px;
+        }
+        #LeftBar .as-menu-option {
+            vertical-align: middle;
+            font-size: 0.8em !important;
+        }
+        #LeftBar .as-menu-option-icon {
+            border: none;
+            width: 40px;
+            height: 40px;
+            margin: 0px 2px -10px 0px;
+            display: inline;
+        }
+
+    .as-menu-close {
+        display: none;
+    }
+
+    #Content {
+        margin-left: 0px;
+        overflow: hidden;
+    }
+
+    .as-login-box .as-title {
+        font-weight: bold;
+        font-size: 1em;
+    }
+
+    .password-recovery .as-login-box {
+        color: #444;
+        background: none !important;
+    }
+
+    .as-btn-login {
+        padding: 10px !important;
+    }
+
+    #MainContainer .as-login-box {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0 auto;
+        margin-top: 30px;
+        padding: 0;
+        width: 90%;
+        max-width: 500px;
+        height: auto;
+        font-size: 1em;
+    }
+        #MainContainer .as-login-box input {
+            background-color: #fff;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        #MainContainer .as-login-box .as-login-username, #MainContainer .as-login-box .as-login-password {
+            text-align: center;
+            padding: 5px 0;
+        }
+            #MainContainer .as-login-box .as-login-username input, #MainContainer .as-login-box .as-login-password input {
+                width: 100%;
+            }
+        #MainContainer .as-login-box .as-buttons-area, #MainContainer .as-login-box .as-input-notes {
+            float: none;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8em;
+        }
+            #MainContainer .as-login-box .as-buttons-area input {
+                width: 100%;
+                margin-top: 20px;
+                font-size: 1.5em;
+            }
+        #MainContainer .as-login-box .as-error-message {
+            margin-top: 10px;
+            display: inline-block;
+            float: none;
+        }
+        #MainContainer .as-login-box .as-waiting-box {
+            left: 0;
+            top: 0;
+            width: 101%;
+            height: 200px;
+            padding: 0;
+            padding-top: 70px;
+            opacity: 0.8;
+        }
+            #MainContainer .as-login-box .as-waiting-box img {
+                width: 30px;
+            }
+    #TitleArea {
+        width: 100%;
+        height: 50px;
+    }
+        #TitleArea .as-page-icon {
+            float: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50px;
+            height: 50px;
+        }
+        #TitleArea .as-page-name {
+            position: absolute;
+            top: 0;
+            left: 70px;
+            font-size: 1.4em;
+        }
+
+    #ContentArea {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .as-error-message {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 1em;
+    }
+
+    .as-data-area {
+        margin: 0 auto;
+        font-size: 1.1em;
+    }
+        .as-data-area .as-data-instructions {
+            text-align: center;
+        }
+        .as-data-area .as-field {
+            border-bottom: solid 1px #ccc;
+            padding: 10px 0;
+            display: block !important;
+        }
+            .as-data-area .as-field .as-label, .as-data-area .as-field .as-value {
+                display: block;
+                width: 100%;
+            }
+            .as-data-area .as-field .as-label {
+                text-align: left;
+            }
+            .as-data-area .as-field .as-value {
+                text-align: right;
+            }
+                .as-data-area .as-field .as-value input[type=text], .as-data-area .as-field .as-value input[type=password], .as-data-area .as-field .as-value select, .as-data-area .as-field .as-value textarea {
+                    width: 100% !important;
+                    text-align: left;
+                    font-size: 1.1em;
+                }
+            .as-data-area .as-field .as-image {
+                text-align: center;
+            }
+            .as-data-area .as-field .as-buttons-area input {
+                font-size: 1em;
+            }
+            .as-data-area .as-field .as-buttons-area .as-btn-delete {
+                display: block;
+                margin: 20px auto 0 auto;
+                float: none;
+            }
+        .as-data-area .as-data-horizontal .as-field {
+            display: block;
+        }
+        .as-data-area .as-buttons-area {
+            text-align: center;
+        }
+            .as-data-area .as-buttons-area input[type=button],
+            .as-data-area .as-buttons-area input[type=submit] {
+                min-width: 40%;
+                font-size: 1.1em;
+            }
+            .as-data-area .as-buttons-area .as-btn-delete {
+                display: block;
+                float: none;
+                margin: 30px 0 0 auto;
+            }
+
+    .as-popup-windows .as-data-area {
+        top: 5%;
+        max-height: 90%;
+        width: 90%;
+        border-radius: 0;
+        box-shadow: 0px 5px 10px #555;
+    }
+        .as-popup-windows .as-data-area .as-title {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 5px 0 10px 0;
+            border-bottom: solid 1px #3a96e3;
+        }
+        .as-popup-windows .as-data-area .as-subtitle {
+            text-align: center;
+        }
+        .as-popup-windows .as-data-area .as-buttons-area {
+            text-align: center;
+            margin: 20px 0 0 0;
+        }
+            .as-popup-windows .as-data-area .as-buttons-area .as-error-message {
+                text-align: center;
+            }
+
+    .as-data-content .as-data-area {
+        padding: 0;
+        width: 90%;
+        margin: 0 5%;
+    }
+        .as-data-content .as-data-area .as-title {
+            font-size: 1.3em;
+            padding: 10px 0;
+            border-bottom: solid 1px #3a96e3;
+        }
+        .as-data-content .as-data-area .as-field {
+            display: block;
+        }
+        .as-data-content .as-data-area .as-label {
+            margin-right: 0;
+        }
+        .as-data-content .as-data-area .as-field .as-value, .as-data-detail .as-data-area .as-field .as-field-2 {
+            margin-right: 0;
+        }
+        .as-data-content .as-data-area .as-buttons-area {
+            text-align: center;
+        }
+
+    .as-data-grid {
+        width: 100%;
+        font-size: 1em;
+    }
+        .as-data-grid .as-grid-row-normal, .as-data-grid .as-grid-row-alternate {
+            background-color: #fff;
+        }
+        .as-data-grid .as-grid-header {
+            display: none;
+        }
+        .as-data-grid .as-grid-detail {
+            padding: 10px 20px;
+            border-top: solid 1px #aaa;
+        }
+        .as-data-grid .as-grid-row {
+            display: block;
+            margin-bottom: 15px;
+        }
+            .as-data-grid .as-grid-row .as-grid-column {
+                display: block;
+                float: none;
+                width: 100% !important;
+                margin-bottom: 5px;
+                text-align: left;
+            }
+        .as-data-grid .as-label, .as-data-grid .as-value {
+            float: left;
+            width: 50%;
+        }
+        .as-data-grid .as-label {
+            display: block;
+            text-align: left;
+        }
+        .as-data-grid .as-value {
+            text-align: right;
+        }
+        .as-data-grid .as-buttons-area {
+            text-align: center !important;
+        }
+            .as-data-grid .as-buttons-area input {
+                font-size: 0.9em;
+                padding: 10px 20px;
+            }
+
+    .as-inline-grid .as-data-grid {
+        width: 50%;
+    }
+
+    .as-clearfix {
+        overflow: auto !important;
+        zoom: normal;
+    }
+
+    .new-password {
+        width: 100%;
+    }
+
+    .as-actions-panel {
+        width: 100%;
+    }
+        .as-actions-panel .as-buttons-area {
+            text-align: center;
+        }
+            .as-actions-panel .as-buttons-area input {
+                min-width: 40%;
+                font-size: 1.05em;
+                margin: 2px;
+            }
+                .as-actions-panel .as-buttons-area input[type=image] {
+                    min-width: 0;
+                }
+    .as-buttons-area .as-btn-delete {
+        float: none;
+    }
+
+    .as-data-area .as-buttons-area input[type=submit],
+    .as-data-area .as-buttons-area input[type=button] {
+        min-width: 0;
+    }
+    .as-data-grid .as-buttons-area input {
+        margin: 1px 0;
+    }
+}

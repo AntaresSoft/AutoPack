@@ -1,0 +1,59 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="masterDefault.master.cs" Inherits="ASWebFramework.masterDefault" %>
+<% @ Register Src="~/UserControls/FrameworkControls/UserMenuControl.ascx" TagPrefix="AntaresSoft" TagName="UserMenuControl" %>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="description" content="ERP AutoPack" />
+    <meta name="author" content="AntaresSoft" />
+    <link rel="shortcut icon" href="/resources/images/aswf_images/favicon-autopack.ico" />
+    <link rel="Stylesheet" type="text/css" href="/resources/css/default.css?v=1.00" />
+    <link rel="stylesheet" href="/resources/css/jquery-ui.css" />  <!-- jquery -->
+    <title>ERP AutoPack - AntaresSoft</title>
+    <asp:ContentPlaceHolder ID="cphHeadSection" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <header id="Header">
+            <div id="logo" class="as-logo">
+                <asp:Image ID="imgLogo" runat="server" ImageUrl="~/resources/images/autopack_logo.png" />
+            </div>
+            <div id="logo2" class="as-logo2">
+                <asp:Image ID="imgLogo2" runat="server" ImageUrl="~/resources/images/autopack_logo.png" />
+            </div>
+            <div class="as-header-title">
+                ERP AutoPack
+                <h2 id="hEmpresaSeleccionada" runat="server" visible="false" class="header-empresa">
+                    <asp:Label ID="lblEmpresaSeleccionada" runat="server"></asp:Label>
+                    <asp:LinkButton ID="lbtnCambiarEmpresa" runat="server" Text="Cambiar" CssClass="link" OnClick="lbtnCambiarEmpresa_Click"></asp:LinkButton>
+                </h2>
+            </div>
+            <AntaresSoft:UserMenuControl runat="server" ID="UserMenuControl" />
+            <asp:ContentPlaceHolder ID="cphHeader" runat="server" />
+        </header>
+        <div id="HeaderSpacer"></div>
+        <div id="MainContainer">
+            <asp:ContentPlaceHolder ID="cphMain" runat="server" />
+        </div>
+        <div id="FooterSpacer"></div>
+        <footer id="Footer">
+            <div class="as-footer-text">
+                Developed by AntaresSoft | 2026<br />
+                <a href="https://antaressoft.com/">https://antaressoft.com</a>
+            </div>
+            <div class="as-logo">
+                <a href="https://antaressoft.com/"><img id="antaressoft-img" src="../resources/images/aswf_images/as-logo-banner.png" alt="AntaresSoft" /></a>
+            </div>
+        </footer>
+    </form>
+
+    <!-- Scripts -->
+    <script src="/resources/scripts/jquery.js"></script>
+    <script src="/resources/scripts/jquery-ui.js"></script>
+    <script src="/resources/scripts/antaressoft-js.js"></script>
+    <asp:ContentPlaceHolder ID="cphScripts" runat="server" />
+</body>
+</html>

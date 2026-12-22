@@ -1,0 +1,501 @@
+﻿/********************************************************
+ * AntaresSoft Web Framework - User Controls Styles
+ * v1.0.0
+ * Developed by AntaresSoft
+ * https://antaressoft.com
+ * 
+ * Date:        2022-09-02
+ * Modified:    2022-10-16
+ *******************************************************/
+
+/***************************/
+/****** USER CONTROLS ******/
+/***************************/
+
+/* General */
+.as-usercontrol-display {
+    border: outset 1px #fff;
+    width: 100px;
+    height: 20px;
+    padding: 5px 5px;
+    color: #000;
+    font-weight: bold;
+    background: #eee;
+    font-size: 11px;
+    font-family: Arial Unicode MS;
+    opacity: .5;
+}
+.as-screen-disable {
+    background-color: #dcdcdc;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    opacity: 0.65;
+    filter: alpha(opacity=65);
+    z-index: 9001;
+}
+
+/* Messageboxes */
+.as-control-messagebox {
+    font-size: 1em;
+}
+    .as-control-messagebox .as-messagebox-window {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -100%);
+        z-index: 9002;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 5px 5px 10px #555;
+        background-color: #fff;
+        height: auto;
+        color: #444;
+        text-align: center;
+        overflow: hidden;
+    }
+    .as-control-messagebox .as-messagebox-message-section {
+        height: auto;
+    }
+    .as-control-messagebox .as-buttons-area {
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
+        margin: 0;
+    }
+    .as-control-messagebox .as-title {
+        font-weight: bold;
+    }
+    .as-control-messagebox .as-label {
+    }
+    .as-control-messagebox .as-value {
+    }
+    .as-control-messagebox .as-error-message {
+        font-size: 0.8em;
+    }
+    .as-control-messagebox .mensaje-loading {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        border: none;
+        background: #fff;
+        width: 100%;
+        height: 100%;
+        padding: 30px 0;
+        opacity: .9;
+        color: #4599d1;
+        text-align: center;
+        font-size: .8em;
+        font-weight: normal;
+        text-align: center;
+    }
+        .as-control-messagebox .mensaje-loading div {
+            display: block;
+        }
+@media only screen and (max-width:700px) {
+    .as-control-messagebox .as-buttons-area input {
+        min-width: 40%;
+        margin: 5px 0;
+        font-size: 1.2em;
+    }
+    .as-control-messagebox .mensaje-loading {
+        padding: 60px 0;
+    }
+}
+/* Messagebox general */
+.as-control-messagebox-general {
+}
+    .as-control-messagebox-general .as-messagebox-window {
+        min-width: 200px;
+        max-width: 400px;
+        width: auto;
+    }
+    .as-control-messagebox-general .as-messagebox-row {
+        display: table;
+        width: 100%;
+    }
+        .as-control-messagebox-general .as-messagebox-row .as-messagebox-spacer, as-control-messagebox-general .as-messagebox-row .as-messagebox-content {
+            display: table-cell;
+        }
+        .as-control-messagebox-general .as-messagebox-row .as-messagebox-spacer {
+            width: 20px;
+        }
+        .as-control-messagebox-general .as-messagebox-row .as-messagebox-content {
+            width: auto;
+        }
+            .as-control-messagebox-general .as-messagebox-row .as-messagebox-content div {
+                display: table-cell;
+            }
+    .as-control-messagebox-general .as-messagebox-message-section {
+        padding: 20px 0 10px 0;
+    }
+        .as-control-messagebox-general .as-messagebox-message-section .as-messagebox-icon {
+            width: 70px;
+            vertical-align: middle;
+        }
+            .as-control-messagebox-general .as-messagebox-message-section .as-messagebox-icon img {
+                width: 60px;
+                height: 60px;
+            }
+        .as-control-messagebox-general .as-messagebox-message-section .as-messagebox-message {
+            width: 100%;
+            padding: 0 10px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #4599d1;
+            vertical-align: middle;
+        }
+@media only screen and (max-width:700px) {
+    .as-control-messagebox-general .as-messagebox-window {
+        min-width: 0;
+        max-width: none;
+        width: 80%;
+    }
+    .as-control-messagebox-general .as-messagebox-row .as-messagebox-content .as-messagebox-icon, .as-control-messagebox-general .as-messagebox-row .as-messagebox-content .as-messagebox-message {
+        display: block;
+        width: 100%;
+    }
+    .as-control-messagebox-general .as-messagebox-message-section .as-messagebox-icon img {
+        width: 45px;
+        height: 45px;
+    }
+    .as-control-messagebox-general .as-messagebox-message-section .as-messagebox-message {
+        padding-top: 10px;
+        font-size: 1em;
+    }
+}
+
+/* Page Control */
+.as-control-pagecontrol {
+    border: none;
+    height: 30px;
+    width: 100%;
+    margin-bottom: 5px;
+    border-collapse: separate;
+}
+    .as-control-pagecontrol .as-navigation-buttons {
+        display: inline;
+        font-size: 0.8em;
+    }
+        .as-control-pagecontrol .as-navigation-buttons div {
+            display: inline-table;
+            margin-top: 5px;
+        }
+        .as-control-pagecontrol .as-navigation-buttons input, .as-control-pagecontrol .as-pages-display input[type=submit] {
+            font-size: 0.85em;
+        }
+        .as-control-pagecontrol .as-navigation-buttons input {
+            font-weight: bold;
+        }
+    .as-control-pagecontrol .as-pages-display {
+        display: inline-table;
+        border-left: solid 1px;
+        border-color: #aaa;
+        margin-left: 10px;
+        padding-left: 10px;
+        font-size: 0.8em;
+        color: #00f;
+    }
+        .as-control-pagecontrol .as-pages-display .as-page-number {
+            color: #f00;
+        }
+        .as-control-pagecontrol .as-pages-display input.as-page-goto {
+            width: 30px !important;
+            font-size: 0.7em;
+        }
+@media only screen and (max-width:700px) {
+    .as-control-pagecontrol .as-page-label {
+        display: none;
+    }
+}
+
+/* Tabs */
+.as-control-tabs {
+    position:relative;
+    width: 100%;
+}
+    .as-control-tabs a {
+        color: #444;
+        text-decoration: none;
+    }
+    .as-control-tabs .as-control-tabs-btn {
+        position: relative;
+        display: inline-table;
+    }
+        .as-control-tabs .as-control-tabs-btn .as-newitem-notification {
+            top: -5px;
+        }
+    .as-control-tabs .as-control-tabs-tab, .as-control-tabs .as-control-tabs-tab-select {
+        border: solid 1px;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        border-bottom: solid 1px #bbb;
+        display: inline-table;
+        padding: 10px 15px 10px 15px;
+    }
+    .as-control-tabs .as-control-tabs-tab {
+        background-color: #fff;
+        cursor: pointer;
+    }
+        .as-control-tabs .as-control-tabs-tab:hover {
+            background-color: #88bfec;
+        }
+    .as-control-tabs .as-control-tabs-tab-select {
+        background-color: #bbb;
+        font-weight: bold;
+        cursor: default;
+    }
+    .as-control-tabs .as-control-tabs-icon {
+    }
+        .as-control-tabs .as-control-tabs-icon img {
+            width: 15px;
+        }
+
+/*****************************/
+/*** Add here new controls ***/
+/*****************************/
+
+/* Loading */
+.as-control-loading {
+}
+    .as-control-loading .message-loading {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        z-index: 9010;
+
+        border: none;
+        background: #fff;
+
+        width: 300px;
+        height: 80px;
+        margin-top: -50px;
+        margin-left: -150px;
+        padding: 20px 0;
+        opacity: .9;
+
+        color: #000;
+        text-align: center;
+        font-size: 1em;
+        font-weight: 100;
+        text-align: center;
+    }
+        .as-control-loading .message-loading div {
+            display: block;
+        }
+
+/* Messagebox SendEmail */
+.as-control-messagebox-sendemail {
+}
+    .as-control-messagebox-sendemail .as-messagebox-window {
+        width: 600px;
+    }
+    .as-control-messagebox-sendemail .as-title {
+        margin: 5px 0 10px 0;
+        font-size: 1.1em;
+    }
+    .as-control-messagebox-sendemail .as-field {
+        display: table;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    .as-control-messagebox-sendemail .as-label, .as-control-messagebox-sendemail .as-value {
+        display: table-cell;
+        margin: 5px 0;
+        text-align: left;
+    }
+    .as-control-messagebox-sendemail .as-label {
+        font-size: 0.9em;
+        width: 140px;
+        padding-left: 40px;
+    }
+    .as-control-messagebox-sendemail .as-input-notes {
+        text-align: left;
+    }
+    .as-control-messagebox-sendemail input[type=text], .as-control-messagebox-sendemail textarea {
+        border: solid 1px #3a96e3;
+        border-radius: 5px;
+        width: 90%;
+        padding: 3px 2px;
+        font-size: 0.8em;
+    }
+    .as-control-messagebox-sendemail .mensaje-correo {
+    }
+        .as-control-messagebox-sendemail .mensaje-correo .as-label, .as-control-messagebox-sendemail .mensaje-correo .as-value {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0;
+        }
+        .as-control-messagebox-sendemail .mensaje-correo textarea {
+            height: 100px;
+            text-align: justify;
+            padding: 3px;
+            font-size: 1em;
+        }
+        .as-control-messagebox-sendemail .info-message {
+            padding: 20px 0 20px 0;
+            font-size: 1.2em;
+            color: #3a96e3;
+        }
+        .as-control-messagebox-sendemail .info-message img {
+            width: 50px;
+            margin-top: 10px;
+        }
+@media only screen and (max-width:700px) {
+    .as-control-messagebox-sendemail .as-messagebox-window {
+        top: 20px;
+        transform: translate(-50%, 0);
+        border-radius: 0;
+        box-shadow: 0 5px 10px #555;
+        width: 80%;
+    }
+    .as-control-messagebox-sendemail .as-buttons-area input {
+        min-width: 60%;
+    }
+}
+
+/* HoraTextBox */
+.as-control-horatextbox {
+    display: table;
+}
+    .as-control-horatextbox .as-control-horatextbox-field {
+        display: table-cell;
+        min-width: 10px;
+        text-align: center;
+    }
+
+/* PanelAbrirBuscar */
+.as-control-panelabrirbuscar {
+    font-size: 0.8em;
+}
+    .as-control-panelabrirbuscar input {
+        border-radius: 10px;
+        background-color: #fff;
+        border: solid 1px #ccc;
+        outline: none;
+    }
+        .as-control-panelabrirbuscar input[type=submit] {
+            font-size: 0.8em;
+            padding: 3px 15px;
+            color: #169816;
+        }
+        .as-control-panelabrirbuscar input[type=text] {
+            padding-left: 5px;
+            padding-right: 5px;
+            text-align: center;
+            color: #777;
+        }
+    .as-control-panelabrirbuscar .as-panel {
+        display: inline-table;
+    }
+    .as-control-panelabrirbuscar .as-panel-abrir input[type=text] {
+        width: 150px;
+    }
+    .as-control-panelabrirbuscar .as-panel-buscar input[type=text] {
+        width: 300px;
+    }
+@media only screen and (max-width:700px) {
+    .as-control-panelabrirbuscar {
+        width: 100%;
+        font-size: 1em;
+        text-align: center;
+    }
+        .as-control-panelabrirbuscar .as-panel {
+            width: 100%;
+        }
+        .as-control-panelabrirbuscar input {
+            font-size: 1em !important;
+        }
+            .as-control-panelabrirbuscar input[type=submit] {
+                width: 30%;
+                margin-top: 5px;
+                padding: 10px 20px;
+            }
+            .as-control-panelabrirbuscar input[type=text] {
+                width: 80% !important;
+            }
+}
+
+/* FiltroFechas */
+.as-control-filtrofechas {
+    border: none;
+    position: relative;
+    display: inline-block;
+    height: auto;
+    width: 250px;
+    text-align: center;
+    padding: 5px;
+    font-size: 14px;
+}
+    .as-control-filtrofechas .seleccionar-mes {
+    }
+        .as-control-filtrofechas .seleccionar-mes .calendario-icon {
+            width: 15px;
+            vertical-align: bottom;
+        }
+    .as-control-filtrofechas .seleccionar-año {
+    }
+    .as-control-filtrofechas .seleccionar-fechas {
+    }
+    .as-control-filtrofechas .seleccionar-mes, .as-control-filtrofechas .seleccionar-año, .as-control-filtrofechas .seleccionar-fechas {
+        width: 100%;
+    }
+    .as-control-filtrofechas .filtrofechas-panel {
+        display: table;
+        width: 100%;
+    }
+        .as-control-filtrofechas .filtrofechas-panel .filtrofechas-item {
+            display: table-cell;
+        }
+        .as-control-filtrofechas .filtrofechas-panel .item-icon {
+            width: 10%;
+        }
+    .as-control-filtrofechas .panel-mes {
+    }
+    .as-control-filtrofechas .panel-año {
+    }
+    .as-control-filtrofechas .panel-rango {
+    }
+    .as-control-filtrofechas .titulo {
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .as-control-filtrofechas .dia {
+        font-size: 20px;
+        font-weight: bold;
+    }
+    .as-control-filtrofechas .mes {
+        font-size: 24px;
+        font-weight: bold;
+    }
+    .as-control-filtrofechas .año {
+        font-size: 20px;
+    }
+    .as-control-filtrofechas .as-buttons-area {
+        margin: 0;
+        font-size: 12px;
+    }
+    .as-control-filtrofechas div.seleccionar-fecha {
+        position: relative;
+        display: inline-table;
+        margin: 0px 5px;
+    }
+    .as-control-filtrofechas .calendario {
+        position: absolute;
+        left: 0;
+        top: 45px;
+        border: none;
+        padding: 0;
+        background-color: #fff;
+        font-size: 0.8em;
+        z-index: 200;
+    }
+@media only screen and (max-width:700px) {
+    .as-control-filtrofechas {
+        width: 100%;
+    }
+}

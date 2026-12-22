@@ -1,0 +1,11 @@
+﻿Prueba de Envío de Correos
+
+Este es un correo de prueba para validar la configuración del envío de correos.
+
+Configuración:
+Usuario: {EmailUser}
+Servidor SMTP: {EmailHost}
+Puerto SMTP: {EmailSmtpPort}
+Enable SSL: {EmailEnableSsl}
+
+Este correo fue enviado desde: {IPAddress}
