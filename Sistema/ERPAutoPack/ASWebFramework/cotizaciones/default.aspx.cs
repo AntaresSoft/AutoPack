@@ -98,7 +98,6 @@ namespace ASWebFramework.cotizaciones
         protected void lbtnCancelarFiltros_Click(object sender, EventArgs e)
         {
             ddlFiltroClientes.SelectedIndex = 0;
-            ddlFiltroVendedor.SelectedIndex = 0;
             ReadList();
         }
 
@@ -149,9 +148,6 @@ namespace ASWebFramework.cotizaciones
             {
                 ddlFiltroClientes.DataSource = Cliente.GetList(EmpresaID, addEmpty: true).OrderBy(cte => cte.Nombre);
                 ddlFiltroClientes.DataBind();
-
-                ddlFiltroVendedor.DataSource = Vendedor.GetList(EmpresaID, addEmpty: true).OrderBy(vnd => vnd.Nombre);
-                ddlFiltroVendedor.DataBind();
             }
             catch (Exception e)
             {
@@ -180,8 +176,6 @@ namespace ASWebFramework.cotizaciones
                 FrameworkUtilities.SetPageSearchFilter(page, "pag", ASPageControl.CurrentPage.ToString());
             if (ddlFiltroClientes.SelectedIndex > 0)
                 FrameworkUtilities.SetPageSearchFilter(page, "cliente", ddlFiltroClientes.SelectedValue);
-            if (ddlFiltroVendedor.SelectedIndex > 0)
-                FrameworkUtilities.SetPageSearchFilter(page, "vendedor", ddlFiltroVendedor.SelectedValue);
         }
 
         private void GetPageSearchFilters()
@@ -216,10 +210,6 @@ namespace ASWebFramework.cotizaciones
                     case "cliente":
                         verFiltros = true;
                         ddlFiltroClientes.SelectedValue = filter.Value;
-                        break;
-                    case "vendedor":
-                        verFiltros = true;
-                        ddlFiltroVendedor.SelectedValue = filter.Value;
                         break;
                 }
             }
@@ -270,8 +260,6 @@ namespace ASWebFramework.cotizaciones
                 // Aplicar filtros
                 if (ddlFiltroClientes.SelectedValue != "-1")
                     cotizaciones = cotizaciones.Where(c => c.ClienteID == Convert.ToInt32(ddlFiltroClientes.SelectedValue)).ToList();
-                if (ddlFiltroVendedor.SelectedValue != "-1")
-                    cotizaciones = cotizaciones.Where(c => c.VendedorID == Convert.ToInt32(ddlFiltroVendedor.SelectedValue)).ToList();
 
                 ASPageControl.SetDataSource(Views.CotizacionVistas.GetCotizacionesVista(EmpresaID, cotizaciones), refresh);
                 dlstCotizaciones.DataSource = ASPageControl.DataSource;

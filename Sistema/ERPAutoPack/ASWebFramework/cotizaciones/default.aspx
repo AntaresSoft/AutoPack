@@ -38,7 +38,7 @@
                 <AntaresSoft:ASPanelAbrirBuscar runat="server" ID="ASPanelAbrirBuscar" TipoPanel="AbrirBuscador" BotonTodos="true"
                     OnAbrir="ASPanelAbrirBuscar_Abrir" OnBuscar="ASPanelAbrirBuscar_Buscar" OnTodos="ASPanelAbrirBuscar_Todos"/>
                 <asp:Panel ID="pnlFiltros" runat="server" CssClass="as-filters-panel" DefaultButton="lbtnAplicarFiltros">
-                    <AntaresSoft:ASPanelBotonFiltros runat="server" ID="ASPanelBotonFiltros" TamañoPanel="100" />
+                    <AntaresSoft:ASPanelBotonFiltros runat="server" ID="ASPanelBotonFiltros" TamañoPanel="80" />
                     <div id="SearchFilters" class="as-filters-panel-as-fields">
                         <div class="as-filter-row">
                             <div class="as-filter-column">
@@ -46,16 +46,6 @@
                                     <div class="as-label">Cliente:</div>
                                     <div class="as-value">
                                         <asp:DropDownList ID="ddlFiltroClientes" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as-filter-row">
-                            <div class="as-filter-column">
-                                <div class="as-field as-filter cliente">
-                                    <div class="as-label">Vendedor:</div>
-                                    <div class="as-value">
-                                        <asp:DropDownList ID="ddlFiltroVendedor" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList>
                                     </div>
                                 </div>
                             </div>
@@ -83,8 +73,6 @@
                                 <div class="as-grid-column numero">Número</div>
                                 <div class="as-grid-column fecha">Fecha</div>
                                 <div class="as-grid-column nombre">Cliente</div>
-                                <div class="as-grid-column nombre">Vendedor</div>
-                                <div class="as-grid-column descripcion">Descripción</div>
                                 <div class="as-grid-column importe">Total</div>
                                 <div class="as-grid-column moneda">&nbsp;</div>
                                 <div class="as-grid-column estatus">Estatus</div>
@@ -112,14 +100,6 @@
                                     <div class="as-grid-column nombre">
                                         <div class="as-label">Cliente:</div>
                                         <div class="as-value"><asp:Label ID="lblCliente" runat="server" Text='<%# Eval("ClienteNombre") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column nombre">
-                                        <div class="as-label">Vendedor:</div>
-                                        <div class="as-value"><asp:Label ID="lblVendedor" runat="server" Text='<%# Eval("VendedorNombre") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column descripcion">
-                                        <div class="as-label">Descripción:</div>
-                                        <div class="as-value"><asp:Label ID="lblDescripcion" runat="server" Text='<%# Eval("Descripcion") %>'></asp:Label></div>
                                     </div>
                                     <div class="as-grid-column importe">
                                         <div class="as-label">Total:</div>

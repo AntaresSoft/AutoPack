@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.cotizaciones {
-    
-    
-    public partial class _default1 {
-        
+namespace ASWebFramework.cotizaciones
+{
+
+
+    public partial class _default1
+    {
+
         /// <summary>
         /// upActions control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upActions;
-        
+
         /// <summary>
         /// btnBack control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBack;
-        
+
         /// <summary>
         /// btnAdd control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAdd;
-        
+
         /// <summary>
         /// btnCanceladas control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCanceladas;
-        
+
         /// <summary>
         /// btnActualizar control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnActualizar;
-        
+
         /// <summary>
         /// btnReporte control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnReporte;
-        
+
         /// <summary>
         /// upContent control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upContent;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// GeneradorReportesControl control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.GeneradorReportesControl GeneradorReportesControl;
-        
+
         /// <summary>
         /// CotizacionControl control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.CotizacionControl CotizacionControl;
-        
+
         /// <summary>
         /// ASPanelAbrirBuscar control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPanelAbrirBuscar ASPanelAbrirBuscar;
-        
+
         /// <summary>
         /// pnlFiltros control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlFiltros;
-        
+
         /// <summary>
         /// ASPanelBotonFiltros control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPanelBotonFiltros ASPanelBotonFiltros;
-        
+
         /// <summary>
         /// ddlFiltroClientes control.
         /// </summary>
@@ -137,16 +139,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroClientes;
-        
-        /// <summary>
-        /// ddlFiltroVendedor control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlFiltroVendedor;
-        
+
         /// <summary>
         /// lbtnAplicarFiltros control.
         /// </summary>
@@ -155,7 +148,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnAplicarFiltros;
-        
+
         /// <summary>
         /// lbtnResetFiltros control.
         /// </summary>
@@ -164,7 +157,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnResetFiltros;
-        
+
         /// <summary>
         /// lbtnCancelarFiltros control.
         /// </summary>
@@ -173,7 +166,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnCancelarFiltros;
-        
+
         /// <summary>
         /// ASFiltroFechas control.
         /// </summary>
@@ -182,7 +175,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASFiltroFechas ASFiltroFechas;
-        
+
         /// <summary>
         /// ASPageControl control.
         /// </summary>
@@ -191,7 +184,7 @@ namespace ASWebFramework.cotizaciones {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPageControl ASPageControl;
-        
+
         /// <summary>
         /// dlstCotizaciones control.
         /// </summary>

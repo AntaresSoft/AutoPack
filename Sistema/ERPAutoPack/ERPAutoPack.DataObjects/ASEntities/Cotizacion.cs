@@ -19,8 +19,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private string _tiempo_entrega;
         private string _vigencia;
         private string _terminos_pago;
-        private string _condiciones_entrega;
-        private string _representante_ventas;
         private string _nota;
         private double _subtotal;
         private double _descuento_porc;
@@ -32,7 +30,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private bool _desglosar_impuesto;
         private int _moneda_id;
         private double _tipo_cambio;
-        private int _vendedor_id;
         private bool _guardado;
         private bool _aprobado;
         private bool _pagado;
@@ -50,7 +47,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private Cliente _cliente;
         private ClienteContacto _clienteContacto;
         private Moneda _moneda;
-        private Vendedor _vendedor;
         private AppUser _aprobadoPor;
         private AppUser _canceladoPor;
         private Folder _folder;
@@ -117,16 +113,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _terminos_pago;
             set => _terminos_pago = value;
         }
-        public string CondicionesEntrega
-        {
-            get => _condiciones_entrega;
-            set => _condiciones_entrega = value;
-        }
-        public string RepresentanteVentas
-        {
-            get => _representante_ventas;
-            set => _representante_ventas = value;
-        }
         public double Subtotal
         {
             get => _subtotal;
@@ -179,11 +165,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         {
             get => _nota;
             set => _nota = string.IsNullOrEmpty(value) ? null : value.Trim().Trim('\n');
-        }
-        public int VendedorID
-        {
-            get => _vendedor_id;
-            set => _vendedor_id = value;
         }
         public bool Guardado
         {
@@ -297,17 +278,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 return _moneda;
             }
         }
-        public Vendedor Vendedor
-        {
-            get
-            {
-                if (_vendedor == null)
-                    _vendedor = new Vendedor();
-                if (_vendedor_id != -1 && _vendedor.NotSet)
-                    _vendedor.Read(_vendedor_id);
-                return _vendedor;
-            }
-        }
         public AppUser AprobadoPor
         {
             get
@@ -352,7 +322,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
         }
 
         // Implement from ASRegistryHeaderObject
-        public override string RegistryHeaderObjRef => PrefijoNumero == null ? Numero.ToString() : string.Format("{0}-{1}", PrefijoNumero, Numero);
+        public override string RegistryHeaderObjRef => Folio;
         #endregion
 
         #region Constructors
@@ -368,19 +338,19 @@ namespace ERPAutoPack.DataObjects.ASEntities
             objName = "Cotización";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE id=@id";
             sqlInsert = "INSERT INTO " + tblName + @"(registry_header_id, empresa_id, cliente_id, cliente_contacto_id, fecha, prefijo_numero, numero, descripcion,
-                    tiempo_entrega, vigencia, terminos_pago, condiciones_entrega, representante_ventas, nota,
-                    descuento_porc, impuesto_porc, desglosar_impuesto, moneda_id, tipo_cambio, folder_id, vendedor_id)
+                    tiempo_entrega, vigencia, terminos_pago, nota,
+                    descuento_porc, impuesto_porc, desglosar_impuesto, moneda_id, tipo_cambio, folder_id)
                 VALUES (@registry_header_id, @empresa_id, @cliente_id, @cliente_contacto_id, @fecha, @prefijo_numero, @numero, @descripcion,
-                    @tiempo_entrega, @vigencia, @terminos_pago, @condiciones_entrega, @representante_ventas, @nota,
-                    @descuento_porc, @impuesto_porc, @desglosar_impuesto, @moneda_id, @tipo_cambio, @folder_id, @vendedor_id)";
+                    @tiempo_entrega, @vigencia, @terminos_pago, @nota,
+                    @descuento_porc, @impuesto_porc, @desglosar_impuesto, @moneda_id, @tipo_cambio, @folder_id)";
             sqlUpdate = "UPDATE " + tblName + @" SET 
                     cliente_id=@cliente_id, cliente_contacto_id=@cliente_contacto_id, fecha=@fecha, descripcion=@descripcion,
-                    tiempo_entrega=@tiempo_entrega, vigencia=@vigencia, terminos_pago=@terminos_pago, condiciones_entrega=@condiciones_entrega, representante_ventas=@representante_ventas, nota=@nota,
+                    tiempo_entrega=@tiempo_entrega, vigencia=@vigencia, terminos_pago=@terminos_pago, nota=@nota,
                     subtotal=@subtotal, descuento_porc=@descuento_porc, descuento=@descuento, impuesto_porc=@impuesto_porc, desglosar_impuesto=@desglosar_impuesto,
                     moneda_id=@moneda_id, tipo_cambio=@tipo_cambio,
                     guardado=@guardado, aprobado=@aprobado, pagado=@pagado, cancelado=@cancelado, fecha_aprobado=@fecha_aprobado, fecha_pagado=@fecha_pagado, fecha_cancelado=@fecha_cancelado,
                     aprobado_por=@aprobado_por, aprobado_por_id=@aprobado_por_id, cancelado_por_id=@cancelado_por_id,
-                    folder_id=@folder_id, vendedor_id=@vendedor_id, incluir_imagenes_ids=@incluir_imagenes_ids
+                    folder_id=@folder_id, incluir_imagenes_ids=@incluir_imagenes_ids
                 WHERE id=@id";
             base.Init();
         }
@@ -399,8 +369,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _tiempo_entrega = null;
             _vigencia = null;
             _terminos_pago = null;
-            _condiciones_entrega = null;
-            _representante_ventas = null;
             _nota = null;
             _subtotal = 0;
             _descuento_porc = 0;
@@ -412,7 +380,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _desglosar_impuesto = true;
             _moneda_id = -1;
             _tipo_cambio = 1;
-            _vendedor_id = -1;
             _aprobado = false;
             _pagado = false;
             _cancelado = false;
@@ -429,7 +396,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _cliente = null;
             _clienteContacto = null;
             _moneda = null;
-            _vendedor = null;
             _aprobadoPor = null;
             _canceladoPor = null;
             _folder = null;
@@ -449,7 +415,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             if (IsNew)
             {
                 agregando = true;
-                GetSigFolio(EmpresaID, out _prefijo_numero, out _numero);
+                _numero = GetSigFolio(EmpresaID);
             }
 
             record.AddColumn("empresa_id", _empresa_id);
@@ -462,8 +428,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("tiempo_entrega", _tiempo_entrega);
             record.AddColumn("vigencia", _vigencia);
             record.AddColumn("terminos_pago", _terminos_pago);
-            record.AddColumn("condiciones_entrega", _condiciones_entrega);
-            record.AddColumn("representante_ventas", _representante_ventas);
             record.AddColumn("nota", _nota);
             record.AddColumn("subtotal", _subtotal);
             record.AddColumn("descuento", _descuento_porc == 0 ? _descuento : _subtotal * _descuento_porc);
@@ -472,7 +436,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("desglosar_impuesto", _desglosar_impuesto);
             record.AddColumn("moneda_id", _moneda_id);
             record.AddColumn("tipo_cambio", _tipo_cambio);
-            record.AddColumn("vendedor_id", _vendedor_id, -1);
             record.AddColumn("guardado", _guardado);
             record.AddColumn("aprobado", _aprobado);
             record.AddColumn("pagado", _pagado);
@@ -505,8 +468,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "tiempo_entrega": _tiempo_entrega = field.ValueString(); break;
                     case "vigencia": _vigencia = field.ValueString(); break;
                     case "terminos_pago": _terminos_pago = field.ValueString(); break;
-                    case "condiciones_entrega": _condiciones_entrega = field.ValueString(); break;
-                    case "representante_ventas": _representante_ventas = field.ValueString(); break;
                     case "nota": _nota = field.ValueString(); break;
                     case "subtotal": _subtotal = field.ValueDouble(); break;
                     case "descuento_porc": _descuento_porc = field.ValueDouble(); break;
@@ -518,7 +479,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "desglosar_impuesto": _desglosar_impuesto = field.ValueBoolean(); break;
                     case "moneda_id": _moneda_id = field.ValueInt32(); break;
                     case "tipo_cambio": _tipo_cambio = field.ValueDouble(); break;
-                    case "vendedor_id": _vendedor_id = field.ValueInt32(-1); break;
                     case "guardado": _guardado = field.ValueBoolean(); break;
                     case "aprobado": _aprobado = field.ValueBoolean(); break;
                     case "pagado": _pagado = field.ValueBoolean(); break;
@@ -547,8 +507,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
         #region Private Methods
         internal static string TblName => new Cotizacion().tblName;
-        private static void GetSigFolio(int empresaId, out int? prefijoNumero, out int numero) =>
-            ControlFolio.GetSigFolioCustom(empresaId, TblName, true, true, true, out prefijoNumero, out numero);
+        private static int GetSigFolio(int empresaId) => ControlFolio.GetSigFolio(empresaId, ControlFolio.TipoFolio.Cotizaciones, singleSerie: true);
         private void GetDetalle()
         {
             if (!_detalleLoaded)
@@ -835,8 +794,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     clientes.ContainsKey(c.ClienteID) &&
                         (clientes[c.ClienteID].Nombre.ToLower().Contains(textoBuscar) ||
                         (clientes[c.ClienteID].RFC ?? "").ToLower().Contains(textoBuscar) ||
-                        (clientes[c.ClienteID].NombreFiscal ?? "").ToLower().Contains(textoBuscar)) ||
-                    (c.RepresentanteVentas ?? "").ToLower().Contains(textoBuscar));
+                        (clientes[c.ClienteID].NombreFiscal ?? "").ToLower().Contains(textoBuscar)));
 
             return lista;
         }

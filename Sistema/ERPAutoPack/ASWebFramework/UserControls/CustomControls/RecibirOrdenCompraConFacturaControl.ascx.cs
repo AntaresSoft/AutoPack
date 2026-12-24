@@ -152,7 +152,7 @@ namespace ASWebFramework.UserControls.CustomControls
             try
             {
                 if (OrdenCompraID == -1)
-                    ordenCompra = OrdenCompra.GetEmitidoByNumero(EmpresaID, txbOrdenCompra.Text);
+                    ordenCompra = OrdenCompra.GetByNumero(EmpresaID, txbOrdenCompra.Text);
                 else
                     ordenCompra = new OrdenCompra(OrdenCompraID);
                 if (ordenCompra == null)

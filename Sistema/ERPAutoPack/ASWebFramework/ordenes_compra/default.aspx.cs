@@ -360,7 +360,7 @@ namespace ASWebFramework.ordenes_compra
 
             ordenCompra = null;
             if (VerEmitidas)
-                ordenCompra = OrdenCompra.GetEmitidoByNumero(EmpresaID, numero);
+                ordenCompra = OrdenCompra.GetByNumero(EmpresaID, numero);
             else
                 ordenCompra = OrdenCompra.GetRecibidoByNumero(EmpresaID, numero, Convert.ToInt32(ddlFiltroClientes.SelectedValue));
             if (ordenCompra == null || ordenCompra.ID == -1)

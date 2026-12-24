@@ -1,12 +1,11 @@
 ﻿using AntaresSoft;
-using AntaresSoft.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace ERPAutoPack.DataObjects.ASEntities
 {
-    public class Producto : ASRegistryHeaderObject, IProducto
+    public class Producto : ASRegistryHeaderObject
     {
         #region Private Fields
         private int _empresa_id;
@@ -491,36 +490,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     l.Cuenta?.ToLower().Trim() == textoBuscar);
 
             return lista;
-        }
-        #endregion
-
-        #region Implement IProducto
-        public List<IExistencia> GetExistencias(IAlmacen almacen, ILocalidad localidad) =>
-            Existencia.GetExistenciaProducto(ID, ((Almacen)almacen)?.ID ?? -1, ((Localidad)localidad)?.ID ?? -1).Select(e => (IExistencia)e).ToList();
-        public IExistencia AddExistencia(IAlmacen almacen, int unidadMedidaId)
-        {
-            IExistencia existencia;
-
-            existencia = new Existencia();
-            existencia.ProductoID = ID;
-            existencia.AlmacenID = ((Almacen)almacen).ID;
-            existencia.UnidadMedidaID = unidadMedidaId;
-            existencia.Save();
-
-            return existencia;
-        }
-        public IExistencia AddExistencia(ILocalidad localidad, int unidadMedidaId)
-        {
-            IExistencia existencia;
-
-            existencia = new Existencia();
-            existencia.ProductoID = ID;
-            existencia.AlmacenID = ((Localidad)localidad).AlmacenID;
-            existencia.LocalidadID = ((Localidad)localidad).ID;
-            existencia.UnidadMedidaID = unidadMedidaId;
-            existencia.Save();
-
-            return existencia;
         }
         #endregion
     }

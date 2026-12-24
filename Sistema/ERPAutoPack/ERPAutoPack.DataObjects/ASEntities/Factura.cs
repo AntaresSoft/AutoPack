@@ -1,8 +1,6 @@
 ﻿using AntaresSoft;
 using AntaresSoft.CFDI;
-using AntaresSoft.Inventarios;
 using AntaresSoft.Modulos;
-using ERPAutoPack.DataObjects.Exceptions;
 using ERPAutoPack.DataObjects.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -24,28 +22,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private bool _pagada;
         private int _parcialidad;
         private DateTime? _fecha_programada_pago;
-        private string _descripcion;
-        private int _orden_compra_id;
-        private string _orden_compra;
-        private int _vendedor_id;
-        private string _vendedor_nombre;
-        private double _costo;
         private bool _tax_exempt;
-
-        private bool _aplicar_inventario;
-        private bool _inventario_parcial;
-        private bool _inventario_procesado;
-        private int _salida_id;
-        private string _salida_id_list;
-
-        private int _direccion_envio_id;
-
-        private OrdenCompra _ordenCompra;
-        private Vendedor _vendedor;
-
-        private Salida _salida;
-
-        private Direccion _direccionEnvio;
 
         private List<FacturaDetalle> _facturaDetalle;
         private bool _detalleLoaded;
@@ -105,136 +82,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _fecha_programada_pago;
             set => _fecha_programada_pago = value;
         }
-        public string Descripcion
-        {
-            get => _descripcion;
-            set => _descripcion = value;
-        }
-        public int OrdenCompraID
-        {
-            get => _orden_compra_id;
-            set => _orden_compra_id = value;
-        }
-        public string OrdenCompraFolio
-        {
-            get => _orden_compra;
-            set => _orden_compra = value;
-        }
-        public int VendedorID
-        {
-            get => _vendedor_id;
-            set => _vendedor_id = value;
-        }
-        public string VendedorNombre
-        {
-            get => _vendedor_nombre;
-            set => _vendedor_nombre = value;
-        }
-        public double Costo
-        {
-            get => _costo;
-            set => _costo = value;
-        }
-        public double Ganancia => Subtotal - Costo;
         public bool TaxExempt
         {
             get => _tax_exempt;
             set => _tax_exempt = value;
         }
         public string EstatusPago => Cancelado ? "Cancelado" : Pagada ? "Pagada" : Pago > 0 ? "Pago parcial" : "Pendiente";
-
-        public bool AplicarInventario
-        {
-            get => _aplicar_inventario;
-            private set => _aplicar_inventario = value;
-        }
-        public bool InventarioParcial
-        {
-            get => _inventario_parcial;
-            private set => _inventario_parcial = value;
-        }
-        public bool InventarioProcesado
-        {
-            get => _inventario_procesado;
-            private set => _inventario_procesado = value;
-        }
-        public int SalidaID
-        {
-            get => _salida_id;
-            private set => _salida_id = value;
-        }
-        public List<int> SalidaIDList
-        {
-            get => _salida_id_list == null ? new List<int>() : _salida_id_list?.Split('|').Select(id => Convert.ToInt32(id)).ToList();
-            private set => _salida_id_list = string.Join("|", value);
-        }
-
-        public int DireccionEnvioID
-        {
-            get => _direccion_envio_id;
-            set => _direccion_envio_id = value;
-        }
-
-        public OrdenCompra OrdenCompra
-        {
-            get
-            {
-                if (_ordenCompra == null)
-                    _ordenCompra = new OrdenCompra();
-                if (_orden_compra_id != -1 && _ordenCompra.NotSet)
-                    _ordenCompra.Read(_orden_compra_id);
-                return _ordenCompra;
-            }
-        }
-        public Vendedor Vendedor
-        {
-            get
-            {
-                if (_vendedor == null)
-                    _vendedor = new Vendedor();
-                if (_vendedor_id != -1 && _vendedor.NotSet)
-                    _vendedor.Read(_vendedor_id);
-                return _vendedor;
-            }
-        }
-
-        public Salida Salida
-        {
-            get
-            {
-                if (_salida == null)
-                    _salida = new Salida();
-                if (_salida_id != -1 && _salida.NotSet)
-                    _salida.Read(_salida_id);
-                return _salida;
-            }
-        }
-        public List<Salida> SalidaList
-        {
-            get
-            {
-                List<Salida> salidas;
-
-                salidas = new List<Salida>();
-                foreach (int salidaId in SalidaIDList)
-                    salidas.Add(new Salida(salidaId));
-
-                return salidas;
-            }
-        }
-
-        public Direccion DireccionEnvio
-        {
-            get
-            {
-                if (_direccionEnvio == null)
-                    _direccionEnvio = new Direccion();
-                if (_direccion_envio_id != -1 && _direccionEnvio.NotSet)
-                    _direccionEnvio.Read(_direccion_envio_id);
-
-                return _direccionEnvio;
-            }
-        }
 
         public List<FacturaDetalle> FacturaDetalle
         {
@@ -261,17 +114,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
             tblName = "tbl_facturas";
             objName = "Factura";
             sqlSelect = "SELECT * FROM tbl_comprobantes_cfdi c INNER JOIN " + tblName + " f ON c.id=f.comprobante_cfdi_id WHERE id=@id";
-            sqlInsert = "INSERT INTO " + tblName + @"(comprobante_cfdi_id, descripcion, orden_compra_id, orden_compra, vendedor, costo, vendedor_id, direccion_envio_id,
-                    aplicar_inventario, inventario_parcial, inventario_procesado, salida_id, salida_id_list, tax_exempt) 
-                VALUES (@id, @descripcion, @orden_compra_id, @orden_compra, @vendedor, @costo, @vendedor_id, @direccion_envio_id,
-                    @aplicar_inventario, @inventario_parcial, @inventario_procesado, @salida_id, @salida_id_list, @tax_exempt)";
+            sqlInsert = "INSERT INTO " + tblName + @"(comprobante_cfdi_id, tax_exempt) 
+                VALUES (@id, @tax_exempt)";
             sqlUpdate = "UPDATE " + tblName + @" SET 
                     iva=@iva, ieps=@ieps, ret_iva=@ret_iva, ret_isr=@ret_isr, ret_ieps=@ret_ieps,
                     pago=@pago, pago_pendiente=@pago_pendiente, pagada=@pagada, parcialidad=@parcialidad,
                     fecha_programada_pago=@fecha_programada_pago,
-                    descripcion=@descripcion, orden_compra_id=@orden_compra_id, orden_compra=@orden_compra, vendedor=@vendedor, costo=@costo, vendedor_id=@vendedor_id,
-                    aplicar_inventario=@aplicar_inventario, inventario_parcial=@inventario_parcial, inventario_procesado=@inventario_procesado,
-                    salida_id=@salida_id, salida_id_list=@salida_id_list, direccion_envio_id=@direccion_envio_id,
                     tax_exempt=@tax_exempt
                 WHERE comprobante_cfdi_id=@id";
         }
@@ -291,26 +139,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _pagada = false;
             _parcialidad = 1;
             _fecha_programada_pago = null;
-            _descripcion = null;
-            _orden_compra_id = -1;
-            _orden_compra = null;
-            _vendedor_id = -1;
-            _vendedor_nombre = null;
-            _costo = 0;
             _tax_exempt = false;
-
-            _aplicar_inventario = false;
-            _inventario_parcial = false;
-            _inventario_procesado = false;
-            _salida_id = -1;
-            _salida_id_list = null;
-            _direccion_envio_id = -1;
-
-            _ordenCompra = null;
-            _vendedor = null;
-
-            _salida = null;
-            _direccionEnvio = null;
 
             _facturaDetalle = new List<FacturaDetalle>();
             _detalleLoaded = false;
@@ -337,21 +166,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("pagada", _pagada);
             record.AddColumn("parcialidad", _parcialidad);
             record.AddColumn("fecha_programada_pago", _fecha_programada_pago);
-            record.AddColumn("descripcion", _descripcion);
-            record.AddColumn("orden_compra_id", _orden_compra_id, -1);
-            record.AddColumn("orden_compra", _orden_compra);
-            record.AddColumn("vendedor_id", _vendedor_id, -1);
-            record.AddColumn("vendedor", _vendedor_nombre);
-            record.AddColumn("costo", _costo);
             record.AddColumn("tax_exempt", _tax_exempt);
-
-            record.AddColumn("aplicar_inventario", _aplicar_inventario);
-            record.AddColumn("inventario_parcial", _inventario_parcial);
-            record.AddColumn("inventario_procesado", _inventario_procesado);
-            record.AddColumn("salida_id", _salida_id, -1);
-            record.AddColumn("salida_id_list", _salida_id_list);
-
-            record.AddColumn("direccion_envio_id", _direccion_envio_id, -1);
 
             SaveComprobante();
         }
@@ -375,21 +190,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "pagada": _pagada = field.ValueBoolean(); break;
                     case "parcialidad": _parcialidad = field.ValueInt32(); break;
                     case "fecha_programada_pago": _fecha_programada_pago = field.ValueDateTime(true); break;
-                    case "descripcion": _descripcion = field.ValueString(); break;
-                    case "orden_compra_id": _orden_compra_id = field.ValueInt32(-1); break;
-                    case "orden_compra": _orden_compra = field.ValueString(); break;
-                    case "vendedor_id": _vendedor_id = field.ValueInt32(-1); break;
-                    case "vendedor": _vendedor_nombre = field.ValueString(); break;
-                    case "costo": _costo = field.ValueDouble(); break;
                     case "tax_exempt": _tax_exempt = field.ValueBoolean(); break;
-
-                    case "aplicar_inventario": _aplicar_inventario = field.ValueBoolean(); break;
-                    case "inventario_parcial": _inventario_parcial = field.ValueBoolean(); break;
-                    case "inventario_procesado": _inventario_procesado = field.ValueBoolean(); break;
-                    case "salida_id": _salida_id = field.ValueInt32(-1); break;
-                    case "salida_id_list": _salida_id_list = field.ValueString(); break;
-
-                    case "direccion_envio_id": _direccion_envio_id = field.ValueInt32(-1); break;
                     default: break;
                 }
             }
@@ -495,26 +296,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 Save();
             }
 
-            if (!AplicarInventario && AplicarInventarioProductos)
-            {
-                AplicarInventario = true;
-                Save();
-            }
-
             base.AfterSellado();
-        }
-        internal override void AfterCancelado()
-        {
-            if (SalidaID != -1 && !SalidaIDList.Any())
-                Salida.Cancelar();
-            else
-                foreach (Salida salida in SalidaList)
-                    salida.Cancelar();
-
-            foreach (Gasto gasto in Gasto.GetFacturaGastos(ID))
-                gasto.Cancelar();
-
-            base.AfterCancelado();
         }
 
         protected override void AfterSave()
@@ -612,54 +394,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             }
 
             return null;
-        }
-
-        internal void SetDatosInventario(bool aplicarInventario, bool inventarioParcial, bool inventarioProcesado,
-            int salidaId, List<int> salidaIdList)
-        {
-            AplicarInventario = aplicarInventario;
-            InventarioParcial = inventarioParcial;
-            InventarioProcesado = inventarioProcesado;
-            SalidaID = salidaId;
-            SalidaIDList = salidaIdList;
-        }
-        private void GetCostos(bool pendientesInvProcesado = false)
-        {
-            double iva;
-            Gasto gasto;
-            if ((Timbrado || pendientesInvProcesado) && (InventarioProcesado || InventarioParcial) && !Cancelado)
-            {
-                foreach (FacturaDetalle detalle in FacturaDetalle.Where(dtl => dtl.ProductoID != -1 &&
-                dtl.InventarioProcesado && !dtl.CostosGenerados))
-                {   
-                    iva = EmpresaDatosFiscales.GetIVAPorcByEmpresaID(EmpresaID);
-                    foreach (SalidaDetalleCosto detalleCosto in detalle.SalidaDetalle.DetalleCostos.OrderBy(dtlc => dtlc.Fecha))
-                        if (detalleCosto.ExistenciaCosto.Costo > 0)
-                        {
-                            gasto = new Gasto();
-                            gasto.EmpresaID = EmpresaID;
-                            gasto.Fecha = DateTime.Now;
-                            gasto.Concepto = string.Format("Costo - {0}", detalle.Concepto);
-                            gasto.Subtotal = detalleCosto.ExistenciaCosto.Costo * detalleCosto.Cantidad;
-                            gasto.IVA = iva;
-                            gasto.MonedaID = detalleCosto.ExistenciaCosto.MonedaID;
-                            gasto.TipoCambio = detalleCosto.ExistenciaCosto.TipoCambio;
-                            gasto.CostoUnitario = detalleCosto.ExistenciaCosto.Costo;
-                            gasto.Cantidad = detalleCosto.Cantidad;
-                            gasto.ClienteID = ClienteID;
-                            gasto.FacturaID = ID;
-                            gasto.FacturaFolio = SerieNumero;
-                            gasto.FacturaDetalleID = detalle.ID;
-                            gasto.ProductoCodigo = detalle.Codigo;
-                            gasto.ExistenciaCostoID = detalleCosto.ExistenciaCostoID;
-
-                            gasto.Save();
-                        }
-
-                    detalle.CostosGenerados = true;
-                    detalle.Save();
-                }
-            }
         }
         #endregion
 
@@ -759,10 +493,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     cfdi.UUID?.ToLower() == textoBuscar ||
                     (cfdi.Cliente.Nombre ?? "").ToLower().Contains(textoBuscar) ||
                     (cfdi.Cliente.RFC ?? "").ToLower().Contains(textoBuscar) ||
-                    (cfdi.Cliente.NombreFiscal ?? "").ToLower().Contains(textoBuscar) ||
-                    (cfdi.Descripcion ?? "").ToLower().Contains(textoBuscar) ||
-                    (cfdi.VendedorNombre ?? "").ToLower().Contains(textoBuscar) ||
-                    (cfdi.OrdenCompraFolio ?? "").ToLower().Contains(textoBuscar));
+                    (cfdi.Cliente.NombreFiscal ?? "").ToLower().Contains(textoBuscar));
 
             return lista;
         }
@@ -774,148 +505,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             NoEsCFDI = true;
             Cancelar(null);
         }
-
-        public void GenerarCostosPendientes()
-        {
-            GetCostos(true);
-        }
-
-        #region Inventarios
-        public bool AplicarInventarioProductos => FacturaDetalle.Any(d => d.AplicarInventario);
-        public void Procesar(int almacenId, int localidadId = -1, bool procesarSoloConStock = false)
-        {
-            Salida salida;
-            SalidaDetalle salidaDetalle;
-
-            if (NotSet)
-                throw new ASSafeMessageException("La factura no existe");
-            if (Cancelado)
-                throw new ASSafeMessageException("La factura está cancelada. El inventario no puede ser procesado.");
-            if (!Guardado || !Timbrado)
-                throw new ASSafeMessageException("La factura no ha sido timbrada. El inventario no puede ser procesado.");
-            if (!AplicarInventario)
-                throw new ASSafeMessageException("La factura no contiene productos que apliquen inventario");
-
-            if (InventarioProcesado)
-                return;
-
-            try
-            {
-                if (localidadId != -1)
-                    foreach (FacturaDetalle detalle in FacturaDetalle.Where(d => d.AplicarInventario && !d.InventarioProcesado))
-                        if (ConteoCiclico.IsLocalidadBloqueada(localidadId))
-                            throw new ASSafeMessageException(string.Format("Localidad {0} se encuentra bloqueada por conteo cíclico", new Localidad(localidadId).Codigo));
-
-                IgnoreLogRegistryHeader = true;
-
-                if (SalidaID == -1 || InventarioParcial && Salida.Procesado)
-                {
-                    salida = Salida.CrearSalidaEnlazada(EmpresaID, ID, "Factura", SerieNumero);
-                    SalidaID = salida.ID;
-                    SalidaIDListAdd(SalidaID);
-                    Save();
-                }
-                else
-                {
-                    salida = Salida;
-
-                    if (salida.Procesado)
-                    {
-                        InventarioProcesado = true;
-                        Save();
-                        return;
-                    }
-
-                    foreach (SalidaDetalle detalle in salida.Detalle.Where(d => !d.Procesado))
-                        SalidaDetalle.Delete(detalle.ID);
-                    salida.ClearDetalle();
-                }
-
-                foreach (FacturaDetalle detalle in FacturaDetalle.Where(d => d.AplicarInventario && !d.InventarioProcesado))
-                {
-                    salidaDetalle = new SalidaDetalle();
-                    salidaDetalle.SalidaID = salida.ID;
-                    salidaDetalle.ProductoID = detalle.ProductoID;
-                    salidaDetalle.Cantidad = detalle.Cantidad;
-                    salidaDetalle.AlmacenID = almacenId;
-                    salidaDetalle.LocalidadID = localidadId;
-                    salidaDetalle.UnidadMedidaID = detalle.UnidadMedidaID;
-                    salidaDetalle.UnidadMedidaFactor = detalle.Producto.GetUnidadMedidaFactor(detalle.Producto.UnidadMedidaSalidaID, detalle.UnidadMedidaID);
-
-                    if (!procesarSoloConStock || ValidarExistencia(salidaDetalle))
-                    {
-                        salidaDetalle.Save();
-
-                        detalle.SalidaDetalleID = salidaDetalle.ID;
-                        detalle.Save();
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                throw ASUtilities.ThrowASException(e, "Ocurrió un error al intentar procesar el inventario de la factura");
-            }
-
-            try
-            {
-                salida.Procesar();
-
-                if (salida.Procesado)
-                {
-                    InventarioProcesado = true;
-                    Save();
-                }
-
-                foreach (FacturaDetalle detalle in FacturaDetalle.Where(d => d.AplicarInventario && !d.InventarioProcesado && d.SalidaDetalleID != -1))
-                {
-                    salidaDetalle = new SalidaDetalle(detalle.SalidaDetalleID);
-                    if (!salidaDetalle.NotSet && salidaDetalle.Procesado)
-                    {
-                        detalle.InventarioProcesado = true;
-                        detalle.Save();
-                    }
-                }
-
-                if (procesarSoloConStock && FacturaDetalle.Any(d => d.AplicarInventario && !d.InventarioProcesado))
-                {
-                    InventarioProcesado = false;
-                    InventarioParcial = true;
-                    Save();
-                }
-
-                AddRegistryHeaderLog("Inventario Procesado");
-            }
-            catch (ASInventarioNoToStockException e)
-            {
-                throw e;
-            }
-            catch (Exception e)
-            {
-                throw ASUtilities.ThrowASException(e, "Ocurrió un error al intentar marcar factura como inventario procesado");
-            }
-
-            try
-            {
-                GetCostos();
-                AddRegistryHeaderLog("Costos agregados automáticamente a la factura");
-            }
-            catch (Exception e)
-            {
-                throw new ASAfterSelladoException("El inventario ha sido procesado correctamente pero ocurrió un error al generar los gastos automáticos", e);
-            }
-        }
-        private bool ValidarExistencia(SalidaDetalle detalle)
-        {
-            return !(detalle.LocalidadID == -1 && !ASInventarios.ValidarExistencia(detalle.Producto, detalle.Almacen, detalle.Cantidad / detalle.UnidadMedidaFactor, detalle.UnidadMedidaID) ||
-                detalle.LocalidadID != -1 && !ASInventarios.ValidarExistencia(detalle.Producto, detalle.Localidad, detalle.Cantidad / detalle.UnidadMedidaFactor, detalle.UnidadMedidaID));
-        }
-        private void SalidaIDListAdd(int id)
-        {
-            List<int> salidaIdList = SalidaIDList;
-            salidaIdList.Add(id);
-            SalidaIDList = salidaIdList;
-        }
-        #endregion
 
         #region ITerminosCondiciones implementación
         public string TermCondAreaCode => "FAC";

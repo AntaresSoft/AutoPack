@@ -34,19 +34,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private double _impuestos_retenidos;
         private string _objeto_imp;
         private bool _es_nota;
-        private string _orden_compra;
-        private double _gasto;
-
-        private bool _aplicar_inventario;
-        private bool _inventario_procesado;
-        private int _salida_detalle_id;
-        private bool _costos_generados;
 
         private Factura _factura;
         private Producto _producto;
         private ProductoConfigCFDI _productoConfigCfdi;
-
-        private SalidaDetalle _salidaDetalle;
         #endregion
 
         #region Public Properties
@@ -205,38 +196,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _es_nota;
             set => _es_nota = value;
         }
-        public string OrdenCompra
-        {
-            get => _orden_compra;
-            set => _orden_compra = value;
-        }
-        public bool TieneOrdenCompra => !string.IsNullOrWhiteSpace(_orden_compra);
-        public double Gasto
-        {
-            get => _gasto;
-            set => _gasto = value;
-        }
-
-        public bool AplicarInventario
-        {
-            get => _aplicar_inventario;
-            set => _aplicar_inventario = value;
-        }
-        public bool InventarioProcesado
-        {
-            get => _inventario_procesado;
-            internal set => _inventario_procesado = value;
-        }
-        public int SalidaDetalleID
-        {
-            get => _salida_detalle_id;
-            set => _salida_detalle_id = value;
-        }
-        public bool CostosGenerados
-        {
-            get => _costos_generados;
-            internal set => _costos_generados = value;
-        }
 
         public Factura Factura
         {
@@ -269,18 +228,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 return _productoConfigCfdi;
             }
         }
-
-        public SalidaDetalle SalidaDetalle
-        {
-            get
-            {
-                if (_salidaDetalle == null)
-                    _salidaDetalle = new SalidaDetalle();
-                if (_salida_detalle_id != -1 && _salidaDetalle.NotSet)
-                    _salidaDetalle.Read(_salida_detalle_id);
-                return _salidaDetalle;
-            }
-        }
         #endregion
 
         #region Constructors
@@ -296,15 +243,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
             objName = "FacturaDetalle";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE id=@id";
             sqlInsert = "INSERT INTO " + tblName + @"(factura_id, producto_id, codigo, concepto, cantidad, precio_unitario, descuento, unidad_medida_id, unidad_medida, claveprodserv, claveunidad,
-                    iva_porc, isr_porc, ieps_porc, iva, ieps, ret_iva, ret_isr, ret_ieps, objeto_imp, es_nota, orden_compra,
-                    aplicar_inventario, inventario_procesado, salida_detalle_id, gasto, costos_generados)
+                    iva_porc, isr_porc, ieps_porc, iva, ieps, ret_iva, ret_isr, ret_ieps, objeto_imp, es_nota)
                 VALUES(@factura_id, @producto_id, @codigo, @concepto, @cantidad, @precio_unitario, @descuento, @unidad_medida_id, @unidad_medida, @claveprodserv, @claveunidad,
-                    @iva_porc, @isr_porc, @ieps_porc, @iva, @ieps, @ret_iva, @ret_isr, @ret_ieps, @objeto_imp, @es_nota, @orden_compra,
-                    @aplicar_inventario, @inventario_procesado, @salida_detalle_id, @gasto, @costos_generados)";
+                    @iva_porc, @isr_porc, @ieps_porc, @iva, @ieps, @ret_iva, @ret_isr, @ret_ieps, @objeto_imp, @es_nota)";
             sqlUpdate = "UPDATE " + tblName + @" 
                 SET producto_id=@producto_id, codigo=@codigo, concepto=@concepto, cantidad=@cantidad, precio_unitario=@precio_unitario, descuento=@descuento, unidad_medida_id=@unidad_medida_id, unidad_medida=@unidad_medida, claveprodserv=@claveprodserv, claveunidad=@claveunidad,
-                    iva_porc=@iva_porc, isr_porc=@isr_porc, ieps_porc=@ieps_porc, iva=@iva, ieps=@ieps, ret_iva=@ret_iva, ret_isr=@ret_isr, ret_ieps=@ret_ieps, objeto_imp=@objeto_imp, orden_compra=@orden_compra,
-                    aplicar_inventario=@aplicar_inventario, inventario_procesado=@inventario_procesado, salida_detalle_id=@salida_detalle_id, gasto=@gasto, costos_generados=@costos_generados
+                    iva_porc=@iva_porc, isr_porc=@isr_porc, ieps_porc=@ieps_porc, iva=@iva, ieps=@ieps, ret_iva=@ret_iva, ret_isr=@ret_isr, ret_ieps=@ret_ieps, objeto_imp=@objeto_imp
                 WHERE id=@id";
             sqlDelete = "DELETE FROM " + tblName + " WHERE id=@id";
         }
@@ -337,19 +281,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _impuestos_retenidos = 0;
             _objeto_imp = null;
             _es_nota = false;
-            _orden_compra = null;
-            _gasto = 0;
-
-            _aplicar_inventario = false;
-            _inventario_procesado = false;
-            _salida_detalle_id = -1;
-            _costos_generados = false;
 
             _factura = new Factura(ComprobanteCFDI.ComprobanteCFDIEmitidoRecibido.None);
             _producto = new Producto();
             _productoConfigCfdi = null;
-
-            _salidaDetalle = null;
         }
 
         protected override void SetRecordForSave(ASDatabase.ASDBRecord record)
@@ -375,13 +310,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("ret_ieps", _ret_ieps);
             record.AddColumn("objeto_imp", _objeto_imp);
             record.AddColumn("es_nota", _es_nota);
-            record.AddColumn("orden_compra", _orden_compra);
-            record.AddColumn("gasto", _gasto);
-
-            record.AddColumn("aplicar_inventario", _aplicar_inventario);
-            record.AddColumn("inventario_procesado", _inventario_procesado);
-            record.AddColumn("salida_detalle_id", _salida_detalle_id, -1);
-            record.AddColumn("costos_generados", _costos_generados);
         }
 
         protected override void ReadFieldsFromRecord(ASDatabase.ASDBRecord record)
@@ -415,13 +343,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "impuestos_retenidos": _impuestos_retenidos = field.ValueDouble(); break;
                     case "objeto_imp": _objeto_imp = field.ValueString(); break;
                     case "es_nota": _es_nota = field.ValueBoolean(); break;
-                    case "orden_compra": _orden_compra = field.ValueString(); break;
-                    case "gasto": _gasto = field.ValueDouble(); break;
-
-                    case "aplicar_inventario": _aplicar_inventario = field.ValueBoolean(); break;
-                    case "inventario_procesado": _inventario_procesado = field.ValueBoolean(); break;
-                    case "salida_detalle_id": _salida_detalle_id = field.ValueInt32(-1); break;
-                    case "costos_generados": _costos_generados = field.ValueBoolean(); break;
                     default: break;
                 }
             }
@@ -431,10 +352,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
         protected override bool BeforeSave()
         {
-            if (AplicarInventario &&
-                UnidadMedidaID != Producto.UnidadMedidaEntradaID && UnidadMedidaID != Producto.UnidadMedidaSalidaID &&
-                !Producto.UnidadesMedida.Any(pum => pum.UnidadMedidaID == UnidadMedidaID))
-                throw new ASSafeMessageException("Unidad de medida seleccionada no válida para el producto seleccionado");
             if (!EsNota)
                 CalcularImpuestos();
 

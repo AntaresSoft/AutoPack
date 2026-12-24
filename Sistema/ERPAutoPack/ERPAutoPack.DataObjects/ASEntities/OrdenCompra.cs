@@ -8,21 +8,14 @@ namespace ERPAutoPack.DataObjects.ASEntities
 {
     public class OrdenCompra : ASRegistryHeaderObject, IComentable, ITerminosCondiciones
     {
-        #region Enumerators
-        public enum TiposOrdenCompra { None, Emitido, Recibido };
-        #endregion
-
         #region Private Fields
         private int _empresa_id;
         private int _proveedor_id;
         private int _proveedor_contacto_id;
-        private int _cliente_id;
-        private int _cliente_contacto_id;
         private DateTime _fecha;
         private int? _prefijo_numero;
-        private string _numero;
+        private int _numero;
         private string _descripcion;
-        private string _terminos_pago;
         private string _nota;
         private double _subtotal;
         private double _descuento;
@@ -33,12 +26,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private bool _desglosar_impuesto;
         private int _moneda_id;
         private double _tipo_cambio;
-        private double _total_recibido;
         private bool _guardado;
         private bool _aprobado;
         private bool _pagado;
-        private bool _recibido;
-        private bool _recibido_parcial;
         private bool _cancelado;
         private DateTime? _fecha_aprobado;
         private DateTime? _fecha_pagado;
@@ -48,24 +38,15 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private int _cancelado_por_id;
         private int _folder_id;
         private int _direccion_envio_id;
-        private int _orden_compra_relacionada_id;
-
-        private int _entrada_id;
-        private string _entrada_id_list;
 
         private Empresa _empresa;
         private Proveedor _proveedor;
         private ProveedorContacto _proveedorContacto;
-        private Cliente _cliente;
-        private ClienteContacto _clienteContacto;
         private Moneda _moneda;
         private AppUser _aprobadoPor;
         private AppUser _canceladoPor;
         private Folder _folder;
         private Direccion _direccionEnvio;
-        private OrdenCompra _ordenCompraRelacionada;
-
-        private Entrada _entrada;
 
         private List<OrdenCompraDetalle> _detalle;
         private bool _detalleLoaded;
@@ -73,8 +54,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private bool _terminosCondicionesLoaded;
         private List<Comentario> _comentarios;
         private bool _comentariosLoaded;
-        private List<OrdenCompraFactura> _facturasProveedor;
-        private bool _facturasProveedorLoaded;
 
         private bool agregando;
         #endregion
@@ -95,16 +74,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _proveedor_contacto_id;
             set => _proveedor_contacto_id = value;
         }
-        public int ClienteID
-        {
-            get => _cliente_id;
-            set => _cliente_id = value;
-        }
-        public int ClienteContactoID
-        {
-            get => _cliente_contacto_id;
-            set => _cliente_contacto_id = value;
-        }
         public DateTime Fecha
         {
             get => _fecha.Date;
@@ -114,17 +83,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
         {
             get => _prefijo_numero;
         }
-        public string Numero
+        public int Numero
         {
             get => _numero;
-            set
-            {
-                if (TipoOrdenCompra == TiposOrdenCompra.Emitido)
-                    throw new ASSafeMessageException("El número de órden de compra no puede ser asignado manualmente");
-                _numero = value;
-            }
+            set => _numero = value;
         }
-        public string Folio => TipoOrdenCompra != TiposOrdenCompra.Emitido || PrefijoNumero == null ? Numero : string.Format("{0}-{1}", PrefijoNumero, Numero);
+        public string Folio => PrefijoNumero == null ? Numero.ToString() : string.Format("{0}-{1}", PrefijoNumero, Numero);
         public string Descripcion
         {
             get => _descripcion;
@@ -132,11 +96,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         }
         public string DescripcionShortDisplay =>
             String.IsNullOrEmpty(_descripcion) || _descripcion.Length <= 100 ? _descripcion : _descripcion.Substring(0, 100) + "...";
-        public string TerminosPago
-        {
-            get => _terminos_pago;
-            set => _terminos_pago = value;
-        }
         public string Nota
         {
             get => _nota;
@@ -187,15 +146,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _tipo_cambio;
             set => _tipo_cambio = value;
         }
-        public double TotalRecibido
-        {
-            get => _total_recibido;
-            private set => _total_recibido = value;
-        }
-        public decimal SaldoPorRecibir
-        {
-            get => (decimal)(Total - TotalRecibido) < 0 ? 0 : (decimal)(Total - TotalRecibido);
-        }
         public bool Guardado
         {
             get => _guardado;
@@ -207,16 +157,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         public bool Pagado
         {
             get => _pagado;
-        }
-        public bool Recibido
-        {
-            get => _recibido;
-            private set => _recibido = value;
-        }
-        public bool RecibidoParcial
-        {
-            get => _recibido_parcial;
-            private set => _recibido_parcial = value;
         }
         public bool Cancelado
         {
@@ -261,8 +201,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get
             {
                 if (_cancelado) return "Cancelada";
-                else if (_recibido) return "Recibida";
-                else if (_recibido_parcial) return "Recibida Parcial";
                 else if (_aprobado) return "Aprobada";
                 else if (_guardado) return "Guardada";
                 else return "Abierta";
@@ -278,25 +216,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 else return "Sin Pagar";
             }
         }
-        public int OrdenCompraRelacionadaID
-        {
-            get => _orden_compra_relacionada_id;
-            set => _orden_compra_relacionada_id = value;
-        }
-
-        public int EntradaID
-        {
-            get => _entrada_id;
-            private set => _entrada_id = value;
-        }
-        public List<int> EntradaIDList
-        {
-            get => _entrada_id_list == null ? new List<int>() : _entrada_id_list?.Split('|').Select(id => Convert.ToInt32(id)).ToList();
-            private set => _entrada_id_list = string.Join("|", value);
-        }
-
-        public TiposOrdenCompra TipoOrdenCompra => _proveedor_id == -1 && _cliente_id == -1 ? TiposOrdenCompra.None :
-            _proveedor_id != -1 ? TiposOrdenCompra.Emitido : TiposOrdenCompra.Recibido;
 
         public Empresa Empresa
         {
@@ -329,28 +248,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 if (_proveedor_contacto_id != -1 && _proveedorContacto.NotSet)
                     _proveedorContacto.Read(_proveedor_contacto_id);
                 return _proveedorContacto;
-            }
-        }
-        public Cliente Cliente
-        {
-            get
-            {
-                if (_cliente == null)
-                    _cliente = new Cliente();
-                if (_cliente_id != -1 && _cliente.NotSet)
-                    _cliente.Read(_cliente_id);
-                return _cliente;
-            }
-        }
-        public ClienteContacto ClienteContacto
-        {
-            get
-            {
-                if (_clienteContacto == null)
-                    _clienteContacto = new ClienteContacto();
-                if (_cliente_contacto_id != -1 && _clienteContacto.NotSet)
-                    _clienteContacto.Read(_cliente_contacto_id);
-                return _clienteContacto;
             }
         }
         public Moneda Moneda
@@ -409,42 +306,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 return _direccionEnvio;
             }
         }
-        public OrdenCompra OrdenCompraRelacionada
-        {
-            get
-            {
-                if (_ordenCompraRelacionada == null)
-                    _ordenCompraRelacionada = new OrdenCompra();
-                if (_orden_compra_relacionada_id != -1 && _ordenCompraRelacionada.NotSet)
-                    _ordenCompraRelacionada.Read(_orden_compra_relacionada_id);
-                return _ordenCompraRelacionada;
-            }
-        }
-
-        public Entrada Entrada
-        {
-            get
-            {
-                if (_entrada == null)
-                    _entrada = new Entrada();
-                if (_entrada_id != -1 && _entrada.NotSet)
-                    _entrada.Read(_entrada_id);
-                return _entrada;
-            }
-        }
-        public List<Entrada> EntradaList
-        {
-            get
-            {
-                List<Entrada> entradas;
-
-                entradas = new List<Entrada>();
-                foreach (int entradaId in EntradaIDList)
-                    entradas.Add(new Entrada(entradaId));
-
-                return entradas;
-            }
-        }
 
         public List<OrdenCompraDetalle> Detalle
         {
@@ -454,17 +315,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 return _detalle;
             }
         }
-        public List<OrdenCompraFactura> FacturasProveedor
-        {
-            get
-            {
-                GetFacturasProveedor();
-                return _facturasProveedor;
-            }
-        }
 
         // Implement from ASRegistryHeaderObject
-        public override string RegistryHeaderObjRef => PrefijoNumero == null ? Numero : string.Format("{0}-{1}", PrefijoNumero, Numero);
+        public override string RegistryHeaderObjRef => Folio;
         #endregion
 
         #region Constructors
@@ -479,23 +332,20 @@ namespace ERPAutoPack.DataObjects.ASEntities
             tblName = "tbl_ordenes_compra";
             objName = "OrdenCompra";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE id=@id";
-            sqlInsert = "INSERT INTO " + tblName + @"(registry_header_id, empresa_id, proveedor_id, proveedor_contacto_id, cliente_id, cliente_contacto_id,
-                    fecha, prefijo_numero, numero,
-                    descripcion, terminos_pago, nota,
-                    impuesto_porc, desglosar_impuesto, moneda_id, tipo_cambio, total_recibido, folder_id, direccion_envio_id, orden_compra_relacionada_id)
-                VALUES (@registry_header_id, @empresa_id, @proveedor_id, @proveedor_contacto_id, @cliente_id, @cliente_contacto_id,
-                    @fecha, @prefijo_numero, @numero,
-                    @descripcion, @terminos_pago, @nota,
-                    @impuesto_porc, @desglosar_impuesto, @moneda_id, @tipo_cambio, @total_recibido, @folder_id, @direccion_envio_id, @orden_compra_relacionada_id)";
+            sqlInsert = "INSERT INTO " + tblName + @"(registry_header_id, empresa_id, proveedor_id, proveedor_contacto_id,
+                    fecha, prefijo_numero, numero, descripcion, nota,
+                    impuesto_porc, desglosar_impuesto, moneda_id, tipo_cambio, folder_id, direccion_envio_id)
+                VALUES (@registry_header_id, @empresa_id, @proveedor_id, @proveedor_contacto_id,
+                    @fecha, @prefijo_numero, @numero, @descripcion, @nota,
+                    @impuesto_porc, @desglosar_impuesto, @moneda_id, @tipo_cambio, @folder_id, @direccion_envio_id)";
             sqlUpdate = "UPDATE " + tblName + @" SET numero=@numero,
-                    proveedor_id=@proveedor_id, proveedor_contacto_id=@proveedor_contacto_id, cliente_id=@cliente_id, cliente_contacto_id=@cliente_contacto_id,
-                    fecha=@fecha, descripcion=@descripcion, terminos_pago=@terminos_pago, nota=@nota,
+                    proveedor_id=@proveedor_id, proveedor_contacto_id=@proveedor_contacto_id,
+                    fecha=@fecha, descripcion=@descripcion, nota=@nota,
                     subtotal=@subtotal, descuento=@descuento, impuesto_porc=@impuesto_porc, desglosar_impuesto=@desglosar_impuesto,
-                    moneda_id=@moneda_id, tipo_cambio=@tipo_cambio, total_recibido=@total_recibido,
-                    guardado=@guardado, aprobado=@aprobado, pagado=@pagado, recibido=@recibido, recibido_parcial=@recibido_parcial, cancelado=@cancelado,
+                    moneda_id=@moneda_id, tipo_cambio=@tipo_cambio,
+                    guardado=@guardado, aprobado=@aprobado, pagado=@pagado, cancelado=@cancelado,
                     fecha_aprobado=@fecha_aprobado, fecha_pagado=@fecha_pagado, fecha_cancelado=@fecha_cancelado,
-                    aprobado_por=@aprobado_por, aprobado_por_id=@aprobado_por_id, cancelado_por_id=@cancelado_por_id, folder_id=@folder_id, direccion_envio_id=@direccion_envio_id,
-                    entrada_id=@entrada_id, entrada_id_list=@entrada_id_list, orden_compra_relacionada_id=@orden_compra_relacionada_id
+                    aprobado_por=@aprobado_por, aprobado_por_id=@aprobado_por_id, cancelado_por_id=@cancelado_por_id, folder_id=@folder_id, direccion_envio_id=@direccion_envio_id
                 WHERE id=@id";
             base.Init();
         }
@@ -507,13 +357,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _empresa_id = -1;
             _proveedor_id = -1;
             _proveedor_contacto_id = -1;
-            _cliente_id = -1;
-            _cliente_contacto_id = -1;
             _fecha = DateTime.Now.Date;
             _prefijo_numero = null;
-            _numero = null;
+            _numero = 0;
             _descripcion = null;
-            _terminos_pago = null;
             _nota = null;
             _subtotal = 0;
             _descuento = 0;
@@ -524,12 +371,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _desglosar_impuesto = true;
             _moneda_id = -1;
             _tipo_cambio = 1;
-            _total_recibido = 0;
             _guardado = false;
             _aprobado = false;
             _pagado = false;
-            _recibido = false;
-            _recibido_parcial = false;
             _cancelado = false;
             _fecha_aprobado = null;
             _fecha_pagado = null;
@@ -539,29 +383,20 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _cancelado_por_id = -1;
             _folder_id = -1;
             _direccion_envio_id = -1;
-            _orden_compra_relacionada_id = -1;
-
-            _entrada_id = -1;
-            _entrada_id_list = null;
 
             _empresa = null;
             _proveedor = null;
             _proveedorContacto = null;
-            _cliente = null;
-            _clienteContacto = null;
             _moneda = null;
             _aprobadoPor = null;
             _canceladoPor = null;
             _folder = null;
             _direccionEnvio = null;
-            _ordenCompraRelacionada = null;
 
             _detalle = new List<OrdenCompraDetalle>();
             _detalleLoaded = false;
             _terminosCondiciones = new List<OrdenCompraTerminoCondicion>();
             _terminosCondicionesLoaded = false;
-            _facturasProveedor = new List<OrdenCompraFactura>();
-            _facturasProveedorLoaded = false;
         }
 
         protected override void SetRecordForSave(ASDatabase.ASDBRecord record)
@@ -571,24 +406,16 @@ namespace ERPAutoPack.DataObjects.ASEntities
             if (IsNew)
             {
                 agregando = true;
-                if (TipoOrdenCompra == TiposOrdenCompra.Emitido)
-                {
-                    int sigNumero;
-                    GetSigFolio(EmpresaID, out _prefijo_numero, out sigNumero);
-                    _numero = sigNumero.ToString();
-                }
+                _numero = GetSigFolio(EmpresaID);
             }
 
             record.AddColumn("empresa_id", _empresa_id);
             record.AddColumn("proveedor_id", _proveedor_id, -1);
             record.AddColumn("proveedor_contacto_id", _proveedor_contacto_id, -1);
-            record.AddColumn("cliente_id", _cliente_id, -1);
-            record.AddColumn("cliente_contacto_id", _cliente_contacto_id, -1);
             record.AddColumn("fecha", _fecha);
             record.AddColumn("prefijo_numero", _prefijo_numero);
             record.AddColumn("numero", _numero);
             record.AddColumn("descripcion", _descripcion);
-            record.AddColumn("terminos_pago", _terminos_pago);
             record.AddColumn("nota", _nota);
             record.AddColumn("subtotal", _subtotal);
             record.AddColumn("descuento", _descuento);
@@ -596,12 +423,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("desglosar_impuesto", _desglosar_impuesto);
             record.AddColumn("moneda_id", _moneda_id);
             record.AddColumn("tipo_cambio", _tipo_cambio);
-            record.AddColumn("total_recibido", _total_recibido);
             record.AddColumn("guardado", _guardado);
             record.AddColumn("aprobado", _aprobado);
             record.AddColumn("pagado", _pagado);
-            record.AddColumn("recibido", _recibido);
-            record.AddColumn("recibido_parcial", _recibido_parcial);
             record.AddColumn("cancelado", _cancelado);
             record.AddColumn("fecha_aprobado", _fecha_aprobado);
             record.AddColumn("fecha_pagado", _fecha_pagado);
@@ -611,10 +435,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("cancelado_por_id", _cancelado_por_id, -1);
             record.AddColumn("folder_id", _folder_id, -1);
             record.AddColumn("direccion_envio_id", _direccion_envio_id, -1);
-            record.AddColumn("orden_compra_relacionada_id", _orden_compra_relacionada_id, -1);
-
-            record.AddColumn("entrada_id", _entrada_id, -1);
-            record.AddColumn("entrada_id_list", _entrada_id_list);
         }
 
         protected override void ReadFieldsFromRecord(ASDatabase.ASDBRecord record)
@@ -628,13 +448,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "empresa_id": _empresa_id = field.ValueInt32(); break;
                     case "proveedor_id": _proveedor_id = field.ValueInt32(-1); break;
                     case "proveedor_contacto_id": _proveedor_contacto_id = field.ValueInt32(-1); break;
-                    case "cliente_id": _cliente_id = field.ValueInt32(-1); break;
-                    case "cliente_contacto_id": _cliente_contacto_id = field.ValueInt32(-1); break;
                     case "fecha": _fecha = field.ValueDateTime(); break;
                     case "prefijo_numero": _prefijo_numero = field.ValueInt32(); break;
-                    case "numero": _numero = field.ValueString(); break;
+                    case "numero": _numero = field.ValueInt32(); break;
                     case "descripcion": _descripcion = field.ValueString(); break;
-                    case "terminos_pago": _terminos_pago = field.ValueString(); break;
                     case "nota": _nota = field.ValueString(); break;
                     case "subtotal": _subtotal = field.ValueDouble(); break;
                     case "descuento": _descuento = field.ValueDouble(); break;
@@ -645,12 +462,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "desglosar_impuesto": _desglosar_impuesto = field.ValueBoolean(); break;
                     case "moneda_id": _moneda_id = field.ValueInt32(); break;
                     case "tipo_cambio": _tipo_cambio = field.ValueDouble(); break;
-                    case "total_recibido": _total_recibido = field.ValueDouble(); break;
                     case "guardado": _guardado = field.ValueBoolean(); break;
                     case "aprobado": _aprobado = field.ValueBoolean(); break;
                     case "pagado": _pagado = field.ValueBoolean(); break;
-                    case "recibido": _recibido = field.ValueBoolean(); break;
-                    case "recibido_parcial": _recibido_parcial = field.ValueBoolean(); break;
                     case "cancelado": _cancelado = field.ValueBoolean(); break;
                     case "fecha_aprobado": _fecha_aprobado = field.ValueDateTime(true); break;
                     case "fecha_pagado": _fecha_pagado = field.ValueDateTime(true); break;
@@ -660,69 +474,23 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "cancelado_por_id": _cancelado_por_id = field.ValueInt32(-1); break;
                     case "folder_id": _folder_id = field.ValueInt32(-1); break;
                     case "direccion_envio_id": _direccion_envio_id = field.ValueInt32(-1); break;
-                    case "orden_compra_relacionada_id": _orden_compra_relacionada_id = field.ValueInt32(-1); break;
-
-                    case "entrada_id": _entrada_id = field.ValueInt32(-1); break;
-                    case "entrada_id_list": _entrada_id_list = field.ValueString(); break;
                     default: break;
                 }
             }
         }
 
-        protected override bool BeforeSave()
-        {
-            // Validar que no se repita el código
-            if (TipoOrdenCompra == TiposOrdenCompra.Recibido)
-                ValidateNotDuplicated(_empresa_id, _cliente_id, _numero, id);
-
-            if (_proveedor_id == -1 && _cliente_id == -1)
-                throw new ASSafeMessageException("No ha sido asignado un Proveedor o Cliente a la Orden de Compra");
-            else if (_proveedor_id != -1 && _cliente_id != -1)
-                throw new ASSafeMessageException("No está permitido asignar un Proveedor y un Cliente a una misma Orden de Compra");
-
-            return base.BeforeSave();
-        }
-
         protected override void AfterSave()
         {
-            if (TipoOrdenCompra == TiposOrdenCompra.Emitido && agregando && !NoAgregarTerminosCondiciones)
+            if (agregando && !NoAgregarTerminosCondiciones)
                 IniciarTerminosCondiciones();
-
-            if (agregando && TipoOrdenCompra == TiposOrdenCompra.Recibido)
-            {
-                agregando = false;
-                SetGuardado();
-            }
 
             base.AfterSave();
         }
         #endregion
 
         #region Private Methods
-        private static void ValidateNotDuplicated(int empresaId, int clienteId, string numero, int? id)
-        {
-            OrdenCompra ordenCompra;
-
-            if (clienteId != -1 && !string.IsNullOrWhiteSpace(numero))
-            {
-                ordenCompra = GetRecibidoByNumero(empresaId, numero, clienteId);
-                if (ordenCompra != null && ordenCompra.ID != -1 && ordenCompra.ID != id)
-                    throw new ASSafeMessageException("Número de orden de compra ya existe");
-            }
-        }
         internal static string TblName => new OrdenCompra().tblName;
-        private static void GetSigFolio(int empresaId, out int? prefijoNumero, out int numero) =>
-            ControlFolio.GetSigFolioCustom(empresaId, TblName, true, false, false, out prefijoNumero, out numero, true);
-
-        private void EntradaIDListAdd(int id)
-        {
-            if (TipoOrdenCompra != TiposOrdenCompra.Emitido)
-                return;
-
-            List<int> entradaIdList = EntradaIDList;
-            entradaIdList.Add(id);
-            EntradaIDList = entradaIdList;
-        }
+        private static int GetSigFolio(int empresaId) => ControlFolio.GetSigFolio(empresaId, ControlFolio.TipoFolio.OrdenesCompra, singleSerie: true);
 
         private void GetDetalle()
         {
@@ -737,13 +505,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 _comentarios = OrdenCompraComentario.GetListByOrdenCompraID(ID);
 
             _comentariosLoaded = true;
-        }
-        private void GetFacturasProveedor()
-        {
-            if (!_facturasProveedorLoaded)
-                _facturasProveedor = OrdenCompraFactura.GetListByOrdenCompraID(ID);
-
-            _facturasProveedorLoaded = true;
         }
 
         internal static int GetSigSortDetalle(int id)
@@ -780,23 +541,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
             IgnoreLogRegistryHeader = true;
             Save();
         }
-        private void SetRecibido(bool recibido, bool recibidoParcial, bool log = true)
-        {
-            if (TipoOrdenCompra == TiposOrdenCompra.Emitido)
-            {
-                IgnoreLogRegistryHeader = true;
-                Recibido = recibido;
-                RecibidoParcial = recibidoParcial;
-                Save();
-
-                if (log)
-                    AddRegistryHeaderLog(RecibidoParcial ? "Orden de compra recibida parcialmente" : Recibido ? "Orden de compra recibida" : "Cambio de estatus a No recibida");
-            }
-        }
         #endregion
 
         #region Public Methods
-        public static List<OrdenCompra> GetListAll(int empresaId, bool incluirCancelados = false, bool addEmpty = false)
+        public static List<OrdenCompra> GetList(int empresaId, bool incluirCancelados = false, bool addEmpty = false)
         {
             string sql;
             OrdenCompra item;
@@ -826,67 +574,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
             return itemList;
         }
-        public static List<OrdenCompra> GetListEmitidos(int empresaId, bool incluirCancelados = false, bool addEmpty = false)
-        {
-            string sql;
-            OrdenCompra item;
-            List<OrdenCompra> itemList;
-            ASDatabase.ASDBTable asTable;
-
-            itemList = new List<OrdenCompra>();
-            sql = @"SELECT * FROM " + new OrdenCompra().tblName + " WHERE borrado=0 AND empresa_id=@empresa_id AND proveedor_id IS NOT NULL" +
-                (!incluirCancelados ? " AND cancelado=0" : "");
-            try
-            {
-                asTable = ASDatabase.FillTable(sql,
-                    ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId));
-                if (addEmpty)
-                    itemList.Add(new OrdenCompra());
-                foreach (ASDatabase.ASDBRecord record in asTable)
-                {
-                    item = new OrdenCompra();
-                    item.Fill(record);
-                    itemList.Add(item);
-                }
-            }
-            catch (Exception e)
-            {
-                throw ASUtilities.ThrowASException(e, "An error has occurred when trying to read " + new OrdenCompra().objName + "-Emitidos list");
-            }
-
-            return itemList;
-        }
-        public static List<OrdenCompra> GetListRecibidos(int empresaId, bool incluirCancelados = false, bool addEmpty = false)
-        {
-            string sql;
-            OrdenCompra item;
-            List<OrdenCompra> itemList;
-            ASDatabase.ASDBTable asTable;
-
-            itemList = new List<OrdenCompra>();
-            sql = @"SELECT * FROM " + new OrdenCompra().tblName + " WHERE borrado=0 AND empresa_id=@empresa_id AND cliente_id IS NOT NULL" +
-                (!incluirCancelados ? " AND cancelado=0" : "");
-            try
-            {
-                asTable = ASDatabase.FillTable(sql,
-                    ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId));
-                if (addEmpty)
-                    itemList.Add(new OrdenCompra());
-                foreach (ASDatabase.ASDBRecord record in asTable)
-                {
-                    item = new OrdenCompra();
-                    item.Fill(record);
-                    itemList.Add(item);
-                }
-            }
-            catch (Exception e)
-            {
-                throw ASUtilities.ThrowASException(e, "An error has occurred when trying to read " + new OrdenCompra().objName + "-Recibidos list");
-            }
-
-            return itemList;
-        }
-        public static OrdenCompra GetEmitidoByNumero(int empresaId, string numero)
+        public static OrdenCompra GetByNumero(int empresaId, string numero)
         {
             OrdenCompra ordenCompra;
             ASDatabase.ASDBRecord record;
@@ -896,7 +584,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             {
                 numero = numero.Replace("-", "");
                 record = ASDatabase.FillRecord("SELECT * FROM " + new OrdenCompra().tblName +
-                    " WHERE borrado=0 AND empresa_id=@empresa_id AND proveedor_id IS NOT NULL AND CONCAT(prefijo_numero,numero)=@numero",
+                    " WHERE borrado=0 AND empresa_id=@empresa_id AND CONCAT(prefijo_numero,numero)=@numero",
                     ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId),
                     ASDatabase.ASDBParameter.CreateParameter("numero", numero));
 
@@ -910,73 +598,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
             return ordenCompra;
         }
-        public static OrdenCompra GetRecibidoByNumero(int empresaId, string numero, int clienteId)
-        {
-            OrdenCompra ordenCompra;
-            ASDatabase.ASDBRecord record;
 
-            ordenCompra = new OrdenCompra();
-            try
-            {
-                numero = numero.ToLower().Replace("-", "");
-                record = ASDatabase.FillRecord("SELECT * FROM " + new OrdenCompra().tblName +
-                    " WHERE borrado=0 AND empresa_id=@empresa_id AND cliente_id=@cliente_id AND REPLACE(REPLACE(LOWER(numero),'-',''),' ','')=@numero",
-                    ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId),
-                    ASDatabase.ASDBParameter.CreateParameter("cliente_id", clienteId),
-                    ASDatabase.ASDBParameter.CreateParameter("numero", numero));
-
-                if (record != null)
-                    ordenCompra.Fill(record);
-            }
-            catch (Exception e)
-            {
-                throw new ASException("Error al buscar por número orden de compra recibida", e);
-            }
-
-            return ordenCompra;
-        }
-        public static List<OrdenCompraDetalle> GetOrdenCompraDetallePorRecibir(int empresaId)
-        {
-            string sql;
-            OrdenCompraDetalle item;
-            List<OrdenCompraDetalle> itemList;
-            ASDatabase.ASDBTable asTable;
-
-            itemList = new List<OrdenCompraDetalle>();
-            sql = @"SELECT ocd.* FROM " + new OrdenCompraDetalle().TblName + @" ocd
-                    INNER JOIN " + new OrdenCompra().tblName + @" oc ON ocd.orden_compra_id=oc.id
-                WHERE oc.borrado=0 AND oc.empresa_id=@empresa_id AND proveedor_id IS NOT NULL AND oc.guardado=1 AND oc.cancelado=0 AND 
-                    ocd.producto_id IS NOT NULL AND ocd.recibido=0";
-            try
-            {
-                asTable = ASDatabase.FillTable(sql,
-                    ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId));
-                foreach (ASDatabase.ASDBRecord record in asTable)
-                {
-                    item = new OrdenCompraDetalle();
-                    item.Fill(record);
-                    itemList.Add(item);
-                }
-            }
-            catch (Exception e)
-            {
-                throw ASUtilities.ThrowASException(e, "Ocurrió un error al intentar obtener detalle de las ordenes de compra pendientes de recibir");
-            }
-
-            return itemList;
-        }
-
-        public void SetSubtotal(double subtotal)
-        {
-            if (TipoOrdenCompra == TiposOrdenCompra.Emitido)
-                throw new ASSafeMessageException("El subtotal no puede ser asignado manualmente en ordenes de compra emitidas");
-            _subtotal = subtotal;
-        }
         public void SetGuardado()
         {
             if (_cancelado)
                 throw new ASSafeMessageException("La orden de compra está cancelada. Ya no puede ser modificada");
-            if (TipoOrdenCompra == TiposOrdenCompra.Emitido && !Detalle.Any(dtl => !dtl.EsNota))
+            if (!Detalle.Any(dtl => !dtl.EsNota))
                 throw new ASSafeMessageException("La orden decompra está vacía, no puede ser guardada");
 
             _guardado = true;
@@ -1057,149 +684,11 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 Save();
 
                 AddRegistryHeaderLog("Cancelada");
-
-                if (EntradaID != -1 && !EntradaIDList.Any())
-                    Entrada.Cancelar();
-                else
-                    foreach (Entrada entrada in EntradaList)
-                        entrada.Cancelar();
             }
             catch (Exception e)
             {
                 throw ASUtilities.ThrowASException(e, "Error al intentar cancelar orden de compra.");
             }
-        }
-
-        public void RecibirConFactura(string numeroFactura, double importeRecibir)
-        {
-            bool recibido, parcial;
-            OrdenCompraFactura factura;
-
-            if (importeRecibir <= 0)
-                throw new ASSafeMessageException("El total de la factura debe ser mayor de 0");
-            else if (NotSet || Borrado)
-                throw new ASSafeMessageException("Orden de compra no encontrada");
-            else if (Cancelado)
-                throw new ASSafeMessageException("Orden de compra está cancelada");
-            else if (!Guardado)
-                throw new ASSafeMessageException("Orden de compra no está guardada");
-            else if (Recibido)
-                throw new ASSafeMessageException("La orden de compra ya ha sido recibida en su totalidad");
-            if ((decimal)importeRecibir > SaldoPorRecibir + 0.01m)
-                throw new ASSafeMessageException("El importe de la factura que se intenta recibir es mayor al saldo pendiente por recibir");
-            else if (FacturasProveedor.Any(fac => fac.FacturaNumero?.Trim().ToLower() == numeroFactura?.Trim().ToLower()))
-                throw new ASSafeMessageException("La factura ingresada ya ha sido relacionada a esta orden de compra");
-
-            factura = new OrdenCompraFactura();
-            factura.OrdenCompraID = ID;
-            factura.FacturaNumero = numeroFactura;
-            factura.Total = importeRecibir;
-            factura.Save();
-
-            TotalRecibido += importeRecibir;
-            IgnoreLogRegistryHeader = true;
-            Save();
-
-            AddRegistryHeaderLog(string.Format("Factura relacionada. Número: {0}", numeroFactura));
-
-            recibido = SaldoPorRecibir < 0.01m;
-            parcial = SaldoPorRecibir >= 0.01m && TotalRecibido > 0;
-            SetRecibido(recibido, parcial);
-        }
-        public void BorrarFactura(int ordenCompraFacturaId)
-        {
-            bool recibido, parcial;
-            OrdenCompraFactura factura;
-
-            factura = new OrdenCompraFactura(ordenCompraFacturaId);
-
-            TotalRecibido -= factura.Total;
-            IgnoreLogRegistryHeader = true;
-            Save();
-
-            AddRegistryHeaderLog(string.Format("Factura borrada. Número: {0}", factura.FacturaNumero));
-
-            recibido = SaldoPorRecibir < 0.01m;
-            parcial = SaldoPorRecibir >= 0.01m && TotalRecibido > 0;
-            SetRecibido(recibido, parcial, false);
-        }
-
-        public void GenerarYProcesarEntradas(List<Tuple<int, double>> detalleIdCantidadRecibir, int almacenId, int localidadId = -1)
-        {
-            Entrada entrada;
-            EntradaDetalle entradaDetalle;
-            Dictionary<int, OrdenCompraDetalle> detalle;
-            OrdenCompraDetalle ordenCompraDetalle;
-
-            if (TipoOrdenCompra != TiposOrdenCompra.Emitido)
-                return;
-
-            detalle = Detalle.ToDictionary(dtl => dtl.ID, dtl => dtl);
-
-            // Validar cantidades
-            foreach (Tuple<int, double> recibir in detalleIdCantidadRecibir)
-            {
-                if (!detalle.ContainsKey(recibir.Item1))
-                    throw new ASException("OrdenCompra.GenerarYProcesarEntradas: Error al validar cantidades");
-                else if (recibir.Item2 > detalle[recibir.Item1].CantidadPorRecibir)
-                    throw new ASSafeMessageException("Revisa las cantidades a recibir. No se puede recibir una cantidad mayor a lo que está pendiente por recibir");
-            }
-
-            entrada = Entrada.CrearEntradaEnlazada(EmpresaID, ID, "Orden Compra", Folio);
-            EntradaID = entrada.ID;
-            EntradaIDListAdd(EntradaID);
-            Save();
-
-            foreach (Tuple<int, double> recibir in detalleIdCantidadRecibir)
-            {
-                ordenCompraDetalle = detalle[recibir.Item1];
-
-                entradaDetalle = new EntradaDetalle();
-                entradaDetalle.EntradaID = entrada.ID;
-                entradaDetalle.ProductoID = ordenCompraDetalle.ProductoID;
-                entradaDetalle.Cantidad = recibir.Item2;
-                entradaDetalle.AlmacenID = almacenId;
-                entradaDetalle.LocalidadID = localidadId;
-                entradaDetalle.UnidadMedidaID = ordenCompraDetalle.UnidadMedidaID;
-                entradaDetalle.UnidadMedidaFactor = ordenCompraDetalle.Producto.GetUnidadMedidaFactor(ordenCompraDetalle.Producto.UnidadMedidaEntradaID, ordenCompraDetalle.UnidadMedidaID);
-                entradaDetalle.MonedaID = MonedaID;
-                entradaDetalle.TipoCambio = TipoCambio;
-                entradaDetalle.Costo = ordenCompraDetalle.PrecioUnitario;
-                entradaDetalle.Save();
-
-                ordenCompraDetalle.RecibirCantidad(recibir.Item2, false);
-            }
-
-            entrada.Procesar();
-            ValidarRecibido();
-        }
-        public void RecibirCompleta()
-        {
-            if (TipoOrdenCompra != TiposOrdenCompra.Emitido)
-                return;
-
-            if (Guardado && !Cancelado && !Recibido && Detalle.Any(dtl => dtl.AplicarInventario && !dtl.Recibido))
-                foreach (OrdenCompraDetalle detalle in Detalle.Where(dtl => dtl.AplicarInventario && !dtl.Recibido))
-                    detalle.RecibirCantidad(detalle.Cantidad - detalle.CantidadRecibida);
-            else if (Guardado && !Cancelado)
-                SetRecibido(true, false);
-        }
-        public void ValidarRecibido()
-        {
-            bool prevStatus, prevStatus2;
-
-            if (TipoOrdenCompra != TiposOrdenCompra.Emitido)
-                return;
-
-            prevStatus = Recibido;
-            prevStatus2 = RecibidoParcial;
-            if (!Cancelado)
-            {
-                Recibido = Detalle.All(dtl => !dtl.AplicarInventario || dtl.AplicarInventario && dtl.Recibido);
-                RecibidoParcial = !Recibido && Detalle.Any(dtl => dtl.AplicarInventario && dtl.RecibidoParcial);
-            }
-            if (prevStatus != Recibido || prevStatus2 != RecibidoParcial)
-                SetRecibido(Recibido, RecibidoParcial);
         }
 
         public Archivo AdjuntarArchivo(string path)
@@ -1218,32 +707,26 @@ namespace ERPAutoPack.DataObjects.ASEntities
             return Folder.AgregarArchivo(path);
         }
 
-        public static List<OrdenCompra> Buscar(List<OrdenCompra> lista, string textoBuscar, TiposOrdenCompra tipoOrdenCompra)
+        public static List<OrdenCompra> Buscar(List<OrdenCompra> lista, string textoBuscar)
         {
             int empresaId;
             Dictionary<int, Proveedor> proveedores;
-            Dictionary<int, Cliente> clientes;
 
             if (!lista.Any())
                 return lista;
 
             empresaId = lista.First().EmpresaID;
-            proveedores = tipoOrdenCompra == TiposOrdenCompra.Emitido ? Proveedor.GetList(empresaId, false).ToDictionary(prv => prv.ID, prv => prv) : null;
-            clientes = tipoOrdenCompra == TiposOrdenCompra.Recibido ? Cliente.GetList(empresaId, false).ToDictionary(cte => cte.ID, cte => cte) : null;
+            proveedores = Proveedor.GetList(empresaId, false).ToDictionary(prv => prv.ID, prv => prv);
 
             textoBuscar = textoBuscar.ToLower().Trim();
             if (!string.IsNullOrEmpty(textoBuscar))
                 lista = lista.FindAll(p =>
                     p.Folio.StartsWith(textoBuscar) ||
                     (p.Descripcion ?? "").ToLower().Contains(textoBuscar) ||
-                    tipoOrdenCompra == TiposOrdenCompra.Emitido && proveedores.ContainsKey(p.ProveedorID) &&
+                    proveedores.ContainsKey(p.ProveedorID) &&
                         (proveedores[p.ProveedorID].Nombre.ToLower().Contains(textoBuscar) ||
                         (proveedores[p.ProveedorID].RFC ?? "").ToLower().Contains(textoBuscar) ||
-                        (proveedores[p.ProveedorID].NombreFiscal ?? "").ToLower().Contains(textoBuscar)) ||
-                    tipoOrdenCompra == TiposOrdenCompra.Recibido && clientes.ContainsKey(p.ClienteID) &&
-                        (clientes[p.ProveedorID].Nombre.ToLower().Contains(textoBuscar) ||
-                        (clientes[p.ProveedorID].RFC ?? "").ToLower().Contains(textoBuscar) ||
-                        (clientes[p.ProveedorID].NombreFiscal ?? "").ToLower().Contains(textoBuscar)));
+                        (proveedores[p.ProveedorID].NombreFiscal ?? "").ToLower().Contains(textoBuscar)));
 
             return lista;
         }

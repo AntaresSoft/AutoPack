@@ -186,7 +186,7 @@ namespace ASWebFramework.gastos
                 {
                     ordenCompraFolio = txbFiltroOrdenCompra.Text.ToLower();
 
-                    filtroOrdenCompra = OrdenCompra.GetEmitidoByNumero(EmpresaID, ordenCompraFolio);
+                    filtroOrdenCompra = OrdenCompra.GetByNumero(EmpresaID, ordenCompraFolio);
                     gastos = gastos.Where(g => g.OrdenCompraID == (filtroOrdenCompra == null || filtroOrdenCompra.NotSet ? 0 : filtroOrdenCompra.ID)).ToList();
                 }
 

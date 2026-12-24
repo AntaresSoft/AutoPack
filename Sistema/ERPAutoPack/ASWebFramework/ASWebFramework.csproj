@@ -1224,10 +1224,6 @@
     <Folder Include="resources\images\as_usercontrols_images\as-searching-panel\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\AntaresSoft.Inventarios\AntaresSoft.Inventarios.csproj">
-      <Project>{9c2f4830-109a-453d-a864-e0542d11c0c8}</Project>
-      <Name>AntaresSoft.Inventarios</Name>
-    </ProjectReference>
     <ProjectReference Include="..\ERPAutoPack.DataObjects\ERPAutoPack.DataObjects.csproj">
       <Project>{70cbcc29-f910-485c-9baf-63756aec44a5}</Project>
       <Name>ERPAutoPack.DataObjects</Name>

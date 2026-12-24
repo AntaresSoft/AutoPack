@@ -67,7 +67,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ASEntities\Almacen.cs" />
     <Compile Include="ASEntities\Archivo.cs" />
     <Compile Include="ASEntities\ASRegistryHeaderObject.cs" />
     <Compile Include="ASEntities\CatClaveProdServDB.cs" />
@@ -82,17 +81,11 @@
     <Compile Include="ASEntities\ComprobantePagoFactura.cs" />
     <Compile Include="ASEntities\ComprobantePagoImpuesto.cs" />
     <Compile Include="ASEntities\ComprobanteRelacionado.cs" />
-    <Compile Include="ASEntities\ConteoCiclico.cs" />
-    <Compile Include="ASEntities\ConteoCiclicoLocalidad.cs" />
-    <Compile Include="ASEntities\ConteoCiclicoRegistro.cs" />
     <Compile Include="ASEntities\ControlFolio.cs" />
-    <Compile Include="ASEntities\CorreoDefinido.cs" />
     <Compile Include="ASEntities\Cotizacion.cs" />
     <Compile Include="ASEntities\CotizacionComentario.cs" />
     <Compile Include="ASEntities\CotizacionDetalle.cs" />
     <Compile Include="ASEntities\CotizacionTerminoCondicion.cs" />
-    <Compile Include="ASEntities\CuentaPorPagar.cs" />
-    <Compile Include="ASEntities\CuentaPorPagarPago.cs" />
     <Compile Include="ASEntities\Direccion.cs" />
     <Compile Include="ASEntities\DireccionEnvio.cs" />
     <Compile Include="ASEntities\Empresa.cs" />
@@ -100,27 +93,16 @@
     <Compile Include="ASEntities\EmpresaDatosFiscales.cs" />
     <Compile Include="ASEntities\EmpresaDireccion.cs" />
     <Compile Include="ASEntities\EmpresaSatClave.cs" />
-    <Compile Include="ASEntities\Entrada.cs" />
-    <Compile Include="ASEntities\EntradaDetalle.cs" />
-    <Compile Include="ASEntities\Existencia.cs" />
-    <Compile Include="ASEntities\ExistenciaCosto.cs" />
-    <Compile Include="ASEntities\ExistenciaMovimiento.cs" />
     <Compile Include="ASEntities\Factura.cs" />
     <Compile Include="ASEntities\FacturaDetalle.cs" />
     <Compile Include="ASEntities\FacturaTerminoCondicion.cs" />
     <Compile Include="ASEntities\Folder.cs" />
-    <Compile Include="ASEntities\Gasto.cs" />
-    <Compile Include="ASEntities\ListaDistribucion.cs" />
-    <Compile Include="ASEntities\Localidad.cs" />
     <Compile Include="ASEntities\Moneda.cs" />
     <Compile Include="ASEntities\NotaCredito.cs" />
     <Compile Include="ASEntities\NotaCreditoDetalle.cs" />
-    <Compile Include="ASEntities\Oportunidad.cs" />
-    <Compile Include="ASEntities\OportunidadComentario.cs" />
     <Compile Include="ASEntities\OrdenCompra.cs" />
     <Compile Include="ASEntities\OrdenCompraComentario.cs" />
     <Compile Include="ASEntities\OrdenCompraDetalle.cs" />
-    <Compile Include="ASEntities\OrdenCompraFactura.cs" />
     <Compile Include="ASEntities\OrdenCompraTerminoCondicion.cs" />
     <Compile Include="ASEntities\Producto.cs" />
     <Compile Include="ASEntities\ProductoConfigCFDI.cs" />
@@ -130,17 +112,10 @@
     <Compile Include="ASEntities\ProveedorDireccion.cs" />
     <Compile Include="ASEntities\RegistryHeader.cs" />
     <Compile Include="ASEntities\RegistryHeaderLog.cs" />
-    <Compile Include="ASEntities\Remision.cs" />
-    <Compile Include="ASEntities\RemisionDetalle.cs" />
-    <Compile Include="ASEntities\ReporteDefinido.cs" />
-    <Compile Include="ASEntities\Salida.cs" />
-    <Compile Include="ASEntities\SalidaDetalle.cs" />
-    <Compile Include="ASEntities\SalidaDetalleCosto.cs" />
     <Compile Include="ASEntities\TerminoCondicion.cs" />
     <Compile Include="ASEntities\TipoCambio.cs" />
     <Compile Include="ASEntities\UnidadMedida.cs" />
     <Compile Include="ASEntities\UserLog.cs" />
-    <Compile Include="ASEntities\Vendedor.cs" />
     <Compile Include="ASEntities\_ObjectTemplate.cs" />
     <Compile Include="ASEntities\_RegistryHeaderObjectTemplate.cs" />
     <Compile Include="ASEntities\AppUser.cs" />
@@ -150,12 +125,6 @@
     <Compile Include="Modulos\Facturas.cs" />
     <Compile Include="Processors\EncryptProcessor.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\AntaresSoft.Inventarios\AntaresSoft.Inventarios.csproj">
-      <Project>{9c2f4830-109a-453d-a864-e0542d11c0c8}</Project>
-      <Name>AntaresSoft.Inventarios</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

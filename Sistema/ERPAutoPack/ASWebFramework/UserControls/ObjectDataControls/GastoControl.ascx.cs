@@ -450,7 +450,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     ordenCompraId = -1;
                 else if (ordenCompraFolio.ToLower() != gasto.OrdenCompraFolio?.ToLower())
                 {
-                    ordenCompra = OrdenCompra.GetEmitidoByNumero(EmpresaID, ordenCompraFolio);
+                    ordenCompra = OrdenCompra.GetByNumero(EmpresaID, ordenCompraFolio);
                     if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado)
                         throw new ASSafeMessageException(string.Format("Orden de Compra no encontrada. Folio: {0}", ordenCompraFolio));
                     else

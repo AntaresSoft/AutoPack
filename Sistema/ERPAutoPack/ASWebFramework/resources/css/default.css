@@ -2171,7 +2171,7 @@ body {
         bottom: 30px;
         left: -30px;
         width: 80px;
-        text-wrap: normal;
+        text-wrap: auto;
         text-align: center;
         font-size: 0.95em;
     }
