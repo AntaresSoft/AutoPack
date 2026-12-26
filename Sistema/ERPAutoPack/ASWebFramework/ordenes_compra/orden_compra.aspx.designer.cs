@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.ordenes_compra {
-    
-    
-    public partial class orden_compra {
-        
+namespace ASWebFramework.ordenes_compra
+{
+
+
+    public partial class orden_compra
+    {
+
         /// <summary>
         /// lblTituloOrdenCompraNumero control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTituloOrdenCompraNumero;
-        
+
         /// <summary>
         /// upActions control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upActions;
-        
+
         /// <summary>
         /// btnBack control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBack;
-        
+
         /// <summary>
         /// btnGuardar control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnGuardar;
-        
+
         /// <summary>
         /// btnEditar control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditar;
-        
+
         /// <summary>
         /// btnImprimir control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnImprimir;
-        
+
         /// <summary>
         /// btnRecibir control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnRecibir;
-        
+
         /// <summary>
         /// btnCancelar control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelar;
-        
+
         /// <summary>
         /// upContent control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upContent;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// ProductoControl control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.ProductoControl ProductoControl;
-        
+
         /// <summary>
         /// AdjuntarArchivosControl control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.AdjuntarArchivosControl AdjuntarArchivosControl;
-        
+
         /// <summary>
         /// SeleccionarProveedorControl control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.SeleccionarProveedorControl SeleccionarProveedorControl;
-        
+
         /// <summary>
         /// ProveedorControl control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.ProveedorControl ProveedorControl;
-        
+
         /// <summary>
         /// UnidadMedidaControl control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.UnidadMedidaControl UnidadMedidaControl;
-        
+
         /// <summary>
         /// DireccionControl control.
         /// </summary>
@@ -155,16 +157,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.DireccionControl DireccionControl;
-        
-        /// <summary>
-        /// RecibirOrdenCompraConFacturaControl control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ASWebFramework.UserControls.CustomControls.RecibirOrdenCompraConFacturaControl RecibirOrdenCompraConFacturaControl;
-        
+
         /// <summary>
         /// pnlHeader control.
         /// </summary>
@@ -173,7 +166,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlHeader;
-        
+
         /// <summary>
         /// lblFecha control.
         /// </summary>
@@ -182,7 +175,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFecha;
-        
+
         /// <summary>
         /// lblEstatus control.
         /// </summary>
@@ -191,7 +184,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblEstatus;
-        
+
         /// <summary>
         /// imgAprobado control.
         /// </summary>
@@ -200,7 +193,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgAprobado;
-        
+
         /// <summary>
         /// hfldProveedorCorreo control.
         /// </summary>
@@ -209,7 +202,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hfldProveedorCorreo;
-        
+
         /// <summary>
         /// lblProveedorNumero control.
         /// </summary>
@@ -218,7 +211,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProveedorNumero;
-        
+
         /// <summary>
         /// lblProveedorNombre control.
         /// </summary>
@@ -227,7 +220,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProveedorNombre;
-        
+
         /// <summary>
         /// divCambiarProveedor control.
         /// </summary>
@@ -236,7 +229,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCambiarProveedor;
-        
+
         /// <summary>
         /// lbtnCambiarProveedor control.
         /// </summary>
@@ -245,7 +238,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnCambiarProveedor;
-        
+
         /// <summary>
         /// lblDescripcion control.
         /// </summary>
@@ -254,7 +247,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblDescripcion;
-        
+
         /// <summary>
         /// txbDescripcion control.
         /// </summary>
@@ -263,7 +256,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbDescripcion;
-        
+
         /// <summary>
         /// rfvDescripcion control.
         /// </summary>
@@ -272,7 +265,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDescripcion;
-        
+
         /// <summary>
         /// lblContacto control.
         /// </summary>
@@ -281,7 +274,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblContacto;
-        
+
         /// <summary>
         /// BuscarProveedorContacto control.
         /// </summary>
@@ -290,7 +283,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.BuscadoresControls.BuscarProveedorContacto BuscarProveedorContacto;
-        
+
         /// <summary>
         /// lblDireccionEnvio control.
         /// </summary>
@@ -299,7 +292,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblDireccionEnvio;
-        
+
         /// <summary>
         /// ddlDireccionEnvio control.
         /// </summary>
@@ -308,7 +301,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlDireccionEnvio;
-        
+
         /// <summary>
         /// ibtnAgregarDireccion control.
         /// </summary>
@@ -317,7 +310,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ibtnAgregarDireccion;
-        
+
         /// <summary>
         /// lblTerminosPago control.
         /// </summary>
@@ -326,7 +319,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTerminosPago;
-        
+
         /// <summary>
         /// txbTerminosPago control.
         /// </summary>
@@ -335,7 +328,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbTerminosPago;
-        
+
         /// <summary>
         /// lblOrdenCompraRelacionadaCliente control.
         /// </summary>
@@ -344,7 +337,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOrdenCompraRelacionadaCliente;
-        
+
         /// <summary>
         /// BuscarClienteInline control.
         /// </summary>
@@ -353,7 +346,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.BuscadoresControls.BuscarClienteInline BuscarClienteInline;
-        
+
         /// <summary>
         /// hfldOrdenCompraRelacionadaID control.
         /// </summary>
@@ -362,7 +355,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hfldOrdenCompraRelacionadaID;
-        
+
         /// <summary>
         /// hfldPrevOrdenCompraRelacionadaNumero control.
         /// </summary>
@@ -371,7 +364,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hfldPrevOrdenCompraRelacionadaNumero;
-        
+
         /// <summary>
         /// lblOrdenCompraRelacionada control.
         /// </summary>
@@ -380,7 +373,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOrdenCompraRelacionada;
-        
+
         /// <summary>
         /// txbOrdenCompraRelacionada control.
         /// </summary>
@@ -389,7 +382,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbOrdenCompraRelacionada;
-        
+
         /// <summary>
         /// lblTotalRecibido control.
         /// </summary>
@@ -398,7 +391,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTotalRecibido;
-        
+
         /// <summary>
         /// lblSaldoPorRecibir control.
         /// </summary>
@@ -407,7 +400,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSaldoPorRecibir;
-        
+
         /// <summary>
         /// lblCreadoPor control.
         /// </summary>
@@ -416,7 +409,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCreadoPor;
-        
+
         /// <summary>
         /// divCanceladoPor control.
         /// </summary>
@@ -425,7 +418,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCanceladoPor;
-        
+
         /// <summary>
         /// lblCanceladoPor control.
         /// </summary>
@@ -434,7 +427,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCanceladoPor;
-        
+
         /// <summary>
         /// lblFechaCancelado control.
         /// </summary>
@@ -443,7 +436,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFechaCancelado;
-        
+
         /// <summary>
         /// lblNota control.
         /// </summary>
@@ -452,7 +445,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblNota;
-        
+
         /// <summary>
         /// txbNota control.
         /// </summary>
@@ -461,7 +454,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNota;
-        
+
         /// <summary>
         /// lblMoneda control.
         /// </summary>
@@ -470,7 +463,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMoneda;
-        
+
         /// <summary>
         /// ddlMoneda control.
         /// </summary>
@@ -479,7 +472,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlMoneda;
-        
+
         /// <summary>
         /// divTipoCambio control.
         /// </summary>
@@ -488,7 +481,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTipoCambio;
-        
+
         /// <summary>
         /// hfldTipoCambio control.
         /// </summary>
@@ -497,7 +490,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hfldTipoCambio;
-        
+
         /// <summary>
         /// lblTipoCambio control.
         /// </summary>
@@ -506,7 +499,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTipoCambio;
-        
+
         /// <summary>
         /// txbTipoCambio control.
         /// </summary>
@@ -515,7 +508,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbTipoCambio;
-        
+
         /// <summary>
         /// revTipoCambio control.
         /// </summary>
@@ -524,7 +517,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revTipoCambio;
-        
+
         /// <summary>
         /// lblSubtotal control.
         /// </summary>
@@ -533,7 +526,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSubtotal;
-        
+
         /// <summary>
         /// lblDescuento control.
         /// </summary>
@@ -542,7 +535,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblDescuento;
-        
+
         /// <summary>
         /// txbDescuento control.
         /// </summary>
@@ -551,7 +544,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbDescuento;
-        
+
         /// <summary>
         /// revDescuento control.
         /// </summary>
@@ -560,7 +553,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revDescuento;
-        
+
         /// <summary>
         /// divImpuesto control.
         /// </summary>
@@ -569,7 +562,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpuesto;
-        
+
         /// <summary>
         /// divImpuestoPorcLectura control.
         /// </summary>
@@ -578,7 +571,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpuestoPorcLectura;
-        
+
         /// <summary>
         /// lblImpuestoLecturaLabel control.
         /// </summary>
@@ -587,7 +580,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblImpuestoLecturaLabel;
-        
+
         /// <summary>
         /// Label1 control.
         /// </summary>
@@ -596,7 +589,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label1;
-        
+
         /// <summary>
         /// lblImpuestoPorc control.
         /// </summary>
@@ -605,7 +598,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblImpuestoPorc;
-        
+
         /// <summary>
         /// lblImpuesto control.
         /// </summary>
@@ -614,7 +607,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblImpuesto;
-        
+
         /// <summary>
         /// divImpuestoPorcEscritura control.
         /// </summary>
@@ -623,7 +616,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpuestoPorcEscritura;
-        
+
         /// <summary>
         /// lblImpuestoEscrituraLabel control.
         /// </summary>
@@ -632,7 +625,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblImpuestoEscrituraLabel;
-        
+
         /// <summary>
         /// txbImpuesto control.
         /// </summary>
@@ -641,7 +634,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbImpuesto;
-        
+
         /// <summary>
         /// revImpuesto control.
         /// </summary>
@@ -650,7 +643,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revImpuesto;
-        
+
         /// <summary>
         /// lblTotal control.
         /// </summary>
@@ -659,7 +652,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTotal;
-        
+
         /// <summary>
         /// divHeaderControls control.
         /// </summary>
@@ -668,7 +661,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divHeaderControls;
-        
+
         /// <summary>
         /// btnEditHeader control.
         /// </summary>
@@ -677,7 +670,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditHeader;
-        
+
         /// <summary>
         /// btnSaveHeader control.
         /// </summary>
@@ -686,7 +679,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveHeader;
-        
+
         /// <summary>
         /// btnCancelHeader control.
         /// </summary>
@@ -695,7 +688,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelHeader;
-        
+
         /// <summary>
         /// lblErrorMessageHeader control.
         /// </summary>
@@ -704,7 +697,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessageHeader;
-        
+
         /// <summary>
         /// pnlDetail control.
         /// </summary>
@@ -713,7 +706,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlDetail;
-        
+
         /// <summary>
         /// rbtnlTipoConcepto control.
         /// </summary>
@@ -722,7 +715,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButtonList rbtnlTipoConcepto;
-        
+
         /// <summary>
         /// divAgregarProducto control.
         /// </summary>
@@ -731,7 +724,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAgregarProducto;
-        
+
         /// <summary>
         /// pnlBuscarProducto control.
         /// </summary>
@@ -740,7 +733,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlBuscarProducto;
-        
+
         /// <summary>
         /// txbProducto control.
         /// </summary>
@@ -749,7 +742,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbProducto;
-        
+
         /// <summary>
         /// btnBuscarProducto control.
         /// </summary>
@@ -758,7 +751,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBuscarProducto;
-        
+
         /// <summary>
         /// ibtnAgregarProducto control.
         /// </summary>
@@ -767,7 +760,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ibtnAgregarProducto;
-        
+
         /// <summary>
         /// BuscarProducto control.
         /// </summary>
@@ -776,7 +769,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.BuscadoresControls.BuscarProducto BuscarProducto;
-        
+
         /// <summary>
         /// lblProductoCodigo control.
         /// </summary>
@@ -785,7 +778,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProductoCodigo;
-        
+
         /// <summary>
         /// txbProductoCodigoProveedor control.
         /// </summary>
@@ -794,7 +787,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbProductoCodigoProveedor;
-        
+
         /// <summary>
         /// txbConcepto control.
         /// </summary>
@@ -803,7 +796,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbConcepto;
-        
+
         /// <summary>
         /// rfvConcepto control.
         /// </summary>
@@ -812,7 +805,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvConcepto;
-        
+
         /// <summary>
         /// txbCantidad control.
         /// </summary>
@@ -821,7 +814,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbCantidad;
-        
+
         /// <summary>
         /// revCantidad control.
         /// </summary>
@@ -830,7 +823,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revCantidad;
-        
+
         /// <summary>
         /// ddlUnidadMedida control.
         /// </summary>
@@ -839,7 +832,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlUnidadMedida;
-        
+
         /// <summary>
         /// ibtnAgregarUnidadMedida control.
         /// </summary>
@@ -848,7 +841,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ibtnAgregarUnidadMedida;
-        
+
         /// <summary>
         /// txbPrecioUnit control.
         /// </summary>
@@ -857,7 +850,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbPrecioUnit;
-        
+
         /// <summary>
         /// lblMoneda2 control.
         /// </summary>
@@ -866,7 +859,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMoneda2;
-        
+
         /// <summary>
         /// rfvPrecioUnit control.
         /// </summary>
@@ -875,7 +868,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPrecioUnit;
-        
+
         /// <summary>
         /// revPrecioUnit control.
         /// </summary>
@@ -884,7 +877,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revPrecioUnit;
-        
+
         /// <summary>
         /// divAgregarNota control.
         /// </summary>
@@ -893,7 +886,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAgregarNota;
-        
+
         /// <summary>
         /// txbConceptoNota control.
         /// </summary>
@@ -902,7 +895,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbConceptoNota;
-        
+
         /// <summary>
         /// rfvConceptoNota control.
         /// </summary>
@@ -911,7 +904,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvConceptoNota;
-        
+
         /// <summary>
         /// btnSaveDetail control.
         /// </summary>
@@ -920,7 +913,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveDetail;
-        
+
         /// <summary>
         /// btnCancelDetail control.
         /// </summary>
@@ -929,7 +922,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelDetail;
-        
+
         /// <summary>
         /// lblErrorMessageDetail control.
         /// </summary>
@@ -938,7 +931,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessageDetail;
-        
+
         /// <summary>
         /// dlstDetail control.
         /// </summary>
@@ -947,7 +940,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlstDetail;
-        
+
         /// <summary>
         /// PanelComentariosControl control.
         /// </summary>
@@ -956,7 +949,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.PanelComentariosControl PanelComentariosControl;
-        
+
         /// <summary>
         /// divArchivos control.
         /// </summary>
@@ -965,7 +958,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divArchivos;
-        
+
         /// <summary>
         /// btnAdjuntar control.
         /// </summary>
@@ -974,7 +967,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAdjuntar;
-        
+
         /// <summary>
         /// dlstArchivos control.
         /// </summary>
@@ -983,7 +976,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlstArchivos;
-        
+
         /// <summary>
         /// dlstFacturasProveedor control.
         /// </summary>

@@ -217,14 +217,12 @@ namespace ASWebFramework.cotizaciones
             {
                 ReadHeader();
                 ClearFieldsDetail();
-                txbDescripcion.Focus();
             }
         }
 
         protected void btnCancelDetail_Click(object sender, EventArgs e)
         {
             ClearFieldsDetail();
-            txbDescripcion.Focus();
         }
 
         protected void dlstDetail_ItemCommand(object source, DataListCommandEventArgs e)
@@ -237,7 +235,6 @@ namespace ASWebFramework.cotizaciones
             {
                 case "Edit":
                     OpenDetail(id);
-                    txbDescripcion.Focus();
                     break;
                 case "Delete":
                     MessageBox.Value = id.ToString();
@@ -365,9 +362,6 @@ namespace ASWebFramework.cotizaciones
                 {
                     ddlMoneda.DataSource = Moneda.GetList().OrderBy(mon => mon.Clave);
                     ddlMoneda.DataBind();
-
-                    ddlVendedor.DataSource = Vendedor.GetList(EmpresaID, true).OrderBy(v => v.Nombre);
-                    ddlVendedor.DataBind();
                 }
 
                 if (string.IsNullOrEmpty(dataSourceName) || dataSourceName == "UnidadMedida")
@@ -421,27 +415,19 @@ namespace ASWebFramework.cotizaciones
 
             lblMoneda.Visible = !edit;
             lblTipoCambio.Visible = !edit;
-            lblDescripcion.Visible = !edit;
             lblContacto.Visible = !edit;
-            lblRepresentanteVentas.Visible = !edit;
-            lblVigencia.Visible = !edit;
             lblTiempoEntrega.Visible = !edit;
             lblTerminosPago.Visible = !edit;
-            lblCondicionesEntrega.Visible = !edit;
             lblNota.Visible = !edit;
             divDescuentoLectura.Visible = !edit || hfldModificarDescuento.Value == "0";
             divImpuestoPorcLectura.Visible = !edit;
 
             ddlMoneda.Visible = edit;
             txbTipoCambio.Visible = edit;
-            txbDescripcion.Visible = edit;
             BuscarClienteContacto.Visible = edit;
-            ddlVendedor.Visible = edit;
             divTipoCambio.Visible = edit || lblMoneda.Text != Moneda.MonedaLocalClave;
-            txbVigencia.Visible = edit;
             txbTiempoEntrega.Visible = edit;
             txbTerminosPago.Visible = edit;
-            txbCondicionesEntrega.Visible = edit;
             txbNota.Visible = edit;
             divDescuentoEscritura.Visible = edit && hfldModificarDescuento.Value == "1";
             divImpuestoPorcEscritura.Visible = edit;
@@ -491,22 +477,11 @@ namespace ASWebFramework.cotizaciones
                 hfldClienteCorreo.Value = cotizacion.Cliente.Direccion.Correo;
                 lblClienteNumero.Text = cotizacion.Cliente.Numero.ToString();
                 lblClienteNombre.Text = cotizacion.Cliente.Nombre;
-                lblDescripcion.Text = cotizacion.Descripcion;
-                txbDescripcion.Text = cotizacion.Descripcion;
                 lblContacto.Text = cotizacion.ClienteContacto.Contacto;
-                lblRepresentanteVentas.Text = cotizacion.RepresentanteVentas;
-                if (ddlVendedor.Items.FindByValue(cotizacion.VendedorID.ToString()) != null)
-                    ddlVendedor.SelectedValue = cotizacion.VendedorID.ToString();
-                else
-                    ddlVendedor.SelectedIndex = 0;
-                lblVigencia.Text = cotizacion.Vigencia;
-                txbVigencia.Text = cotizacion.Vigencia;
                 lblTiempoEntrega.Text = cotizacion.TiempoEntrega;
                 txbTiempoEntrega.Text = cotizacion.TiempoEntrega;
                 lblTerminosPago.Text = cotizacion.TerminosPago;
                 txbTerminosPago.Text = cotizacion.TerminosPago;
-                lblCondicionesEntrega.Text = cotizacion.CondicionesEntrega;
-                txbCondicionesEntrega.Text = cotizacion.CondicionesEntrega;
                 lblCreadoPor.Text = cotizacion.RegistryHeader.CreadoPor.Name;
                 lblCanceladoPor.Text = cotizacion.CanceladoPor.Name;
                 lblFechaCancelado.Text = cotizacion.FechaCancelado == null ? "-" : AppUtilities.GetFechaEspanol(cotizacion.FechaCancelado.Value);
@@ -623,14 +598,9 @@ namespace ASWebFramework.cotizaciones
                 if (cotizacion.ClienteID != ClienteID)
                     cotizacion.ClienteID = ClienteID;
 
-                cotizacion.Descripcion = txbDescripcion.Text;
                 cotizacion.ClienteContactoID = cliente_contacto_id;
-                cotizacion.VendedorID = Convert.ToInt32(ddlVendedor.SelectedValue);
-                cotizacion.RepresentanteVentas = cotizacion.Vendedor.Nombre;
-                cotizacion.Vigencia = txbVigencia.Text;
                 cotizacion.TiempoEntrega = txbTiempoEntrega.Text;
                 cotizacion.TerminosPago = txbTerminosPago.Text;
-                cotizacion.CondicionesEntrega = txbCondicionesEntrega.Text;
                 cotizacion.Nota = txbNota.Text;
                 cotizacion.MonedaID = Convert.ToInt32(ddlMoneda.SelectedValue);
                 cotizacion.TipoCambio = txbTipoCambio.Text == "" ? 1 : Convert.ToDouble(txbTipoCambio.Text);

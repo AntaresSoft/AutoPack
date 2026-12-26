@@ -247,9 +247,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
                 ddlTipoRelacion.DataSource = ASFacturas.GetListaTipoRelacionByTipoComprobante(ASFacturas.Constants.TiposComprobante.Egreso, true);
                 ddlTipoRelacion.DataBind();
-
-                ddlVendedor.DataSource = Vendedor.GetList(EmpresaInfo.EmpresaID, true).OrderBy(v => v.Nombre);
-                ddlVendedor.DataBind();
             }
             catch (Exception e)
             {
@@ -557,21 +554,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
                 if (TipoComprobante == TiposComprobante.Factura)
                 {
-                    ((Factura)comprobante).VendedorID = Convert.ToInt32(ddlVendedor.SelectedValue);
-                    ((Factura)comprobante).VendedorNombre = ddlVendedor.SelectedItem.Text;
-
-                    if (!string.IsNullOrEmpty(txbOrdenCompra.Text))
-                    {
-                        ordenCompra = OrdenCompra.GetRecibidoByNumero(EmpresaID, txbOrdenCompra.Text, ClienteID);
-                        if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado)
-                            throw new ASSafeMessageException("Orden de compra no encontrada");
-                        else
-                        {
-                            ((Factura)comprobante).OrdenCompraID = ordenCompra.ID;
-                            ((Factura)comprobante).OrdenCompraFolio = ordenCompra.Numero;
-                        }
-                    }
-
                     if (!EmpresaMexicana)
                         ((Factura)comprobante).NoEsCFDI = true;
                 }

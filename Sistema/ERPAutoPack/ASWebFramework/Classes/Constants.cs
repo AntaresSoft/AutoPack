@@ -62,7 +62,6 @@ namespace ASWebFramework
 
         public static class SecuritySpecialOptions
         {
-            public const string InventarioAjustes = "InventarioAjustes";
         }
 
         public static class FolderNames
@@ -70,10 +69,6 @@ namespace ASWebFramework
             public const string ArchivosAdjuntos = "archivos_adjuntos";
             public const string ArchivosCotizaciones = ArchivosAdjuntos + "/cotizaciones";
             public const string ArchivosOrdenesCompra = ArchivosAdjuntos + "/ordenesCompra";
-            public const string ArchivosRemisiones = ArchivosAdjuntos + "/remisiones";
-            public const string ArchivosCuentasPagar = ArchivosAdjuntos + "/cuentasPagar";
-            public const string ArchivosGastos = ArchivosAdjuntos + "/gastos";
-            public const string ArchivosOportunidades = ArchivosAdjuntos + "/oportunidades";
         }
 
         public static class PaisesClaves
@@ -116,12 +111,6 @@ namespace ASWebFramework
             public const string Pdf = "application/pdf";
             public const string Word = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
             public const string Excel = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-        }
-
-        public static class Templates
-        {
-            public const string CotizacionAdicional = "cotizacion_adicional.pdf";
-            public const string CotizacionAdicionalUSA = "cotizacion_adicional_usa.pdf";
         }
     }
 }

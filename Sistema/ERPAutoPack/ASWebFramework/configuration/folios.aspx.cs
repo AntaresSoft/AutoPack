@@ -77,10 +77,12 @@ namespace ASWebFramework.configuration
 
                 txbClientes.Text = ControlFolio.GetSigFolio(EmpresaID, ControlFolio.TipoFolio.Clientes, false).ToString();
                 txbProveedores.Text = ControlFolio.GetSigFolio(EmpresaID, ControlFolio.TipoFolio.Proveedores, false).ToString();
-                controlFolio = ControlFolio.GetFolioByTipo(EmpresaID, ControlFolio.TipoFolio.Remisiones, true);
-                txbRemisionesSerie.Text = controlFolio.Serie;
-                txbRemisiones.Text = controlFolio.SigFolio.ToString();
-                controlFolio = ControlFolio.GetFolioByTipo(EmpresaID, ControlFolio.TipoFolio.Gastos, true);
+                controlFolio = ControlFolio.GetFolioByTipo(EmpresaID, ControlFolio.TipoFolio.Cotizaciones, true);
+                txbCotizacionesSerie.Text = controlFolio.Serie;
+                txbCotizaciones.Text = controlFolio.SigFolio.ToString();
+                controlFolio = ControlFolio.GetFolioByTipo(EmpresaID, ControlFolio.TipoFolio.OrdenesCompra, true);
+                txbOrdenesCompraSerie.Text = controlFolio.Serie;
+                txbOrdenesCompra.Text = controlFolio.SigFolio.ToString();
 
                 controlFolio = ControlFolio.GetFolioByTipo(EmpresaID, ControlFolio.TipoFolio.Factura, true);
                 txbFacturasSerie.Text = controlFolio.Serie;
@@ -110,9 +112,12 @@ namespace ASWebFramework.configuration
                 // Guardar cambios de Configuracion
                 ControlFolio.SetSigFolio(EmpresaID, ControlFolio.TipoFolio.Clientes, string.IsNullOrWhiteSpace(txbClientes.Text) ? 1 : Convert.ToInt32(txbClientes.Text));
                 ControlFolio.SetSigFolio(EmpresaID, ControlFolio.TipoFolio.Proveedores, string.IsNullOrWhiteSpace(txbProveedores.Text) ? 1 : Convert.ToInt32(txbProveedores.Text));
-                ControlFolio.SetSigFolio(EmpresaID, ControlFolio.TipoFolio.Remisiones,
-                    string.IsNullOrWhiteSpace(txbRemisiones.Text) ? 1 : Convert.ToInt32(txbRemisiones.Text),
-                    txbRemisionesSerie.Text, true);
+                ControlFolio.SetSigFolio(EmpresaID, ControlFolio.TipoFolio.Cotizaciones,
+                    string.IsNullOrWhiteSpace(txbCotizaciones.Text) ? 1 : Convert.ToInt32(txbCotizaciones.Text),
+                    txbCotizacionesSerie.Text, true);
+                ControlFolio.SetSigFolio(EmpresaID, ControlFolio.TipoFolio.OrdenesCompra,
+                    string.IsNullOrWhiteSpace(txbOrdenesCompra.Text) ? 1 : Convert.ToInt32(txbOrdenesCompra.Text),
+                    txbOrdenesCompraSerie.Text, true);
 
                 ControlFolio.SetSigFolio(EmpresaID, ControlFolio.TipoFolio.Factura,
                     string.IsNullOrWhiteSpace(txbFacturas.Text) ? 1 : Convert.ToInt32(txbFacturas.Text),

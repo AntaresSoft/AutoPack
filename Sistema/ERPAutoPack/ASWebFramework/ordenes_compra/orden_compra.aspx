@@ -8,7 +8,6 @@
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedorContacto.ascx" TagPrefix="AntaresSoft" TagName="BuscarProveedorContacto" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/DireccionControl.ascx" TagPrefix="AntaresSoft" TagName="DireccionControl" %>
-<%@ Register Src="~/UserControls/CustomControls/RecibirOrdenCompraConFacturaControl.ascx" TagPrefix="AntaresSoft" TagName="RecibirOrdenCompraConFacturaControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarClienteInline.ascx" TagPrefix="uc1" TagName="BuscarClienteInline" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
 </asp:Content>
@@ -52,8 +51,6 @@
                 <uc1:ProveedorControl runat="server" ID="ProveedorControl" OnSaved="ProveedorControl_Saved" OnCanceled="ProveedorControl_Canceled" />
                 <AntaresSoft:UnidadMedidaControl runat="server" ID="UnidadMedidaControl" OnUpdated="UnidadMedidaControl_Updated" />
                 <AntaresSoft:DireccionControl runat="server" ID="DireccionControl" OnSaved="DireccionControl_Saved" />
-                <AntaresSoft:RecibirOrdenCompraConFacturaControl runat="server" ID="RecibirOrdenCompraConFacturaControl"
-                    OnRecibido="RecibirOrdenCompraConFacturaControl_Recibido" OnError="RecibirOrdenCompraConFacturaControl_Error" />
                 <asp:Panel ID="pnlHeader" runat="server" CssClass="as-data-header" DefaultButton="btnSaveHeader">
                     <div class="as-data-area">
                         <div class="fechas">

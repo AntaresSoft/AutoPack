@@ -280,16 +280,14 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             try
             {
                 ordenCompra = new OrdenCompra(ordenCompraId);
-                if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado || ordenCompra.TipoOrdenCompra != OrdenCompra.TiposOrdenCompra.Recibido)
+                if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado)
                     ShowErrorMessageBox("Orden de compra no encontrada");
                 else
                 {
                     SetEmpresa(ordenCompra.EmpresaID);
 
                     OrdenCompraID = ordenCompra.ID;
-                    SetCliente(ordenCompra.ClienteID);
 
-                    txbNumero.Text = ordenCompra.Numero;
                     ddlMoneda.SelectedValue = ddlMoneda.Items.FindByText(ordenCompra.Moneda.Clave).Value;
                     if (ordenCompra.MonedaID != -1 && ordenCompra.Moneda.Clave != MonedaLocal)
                     {
@@ -304,7 +302,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     txbSubtotal.Text = ordenCompra.Subtotal.ToString("#,##0.00");
                     txbImpuesto.Text = ordenCompra.ImpuestoPorc == 0 ? "" : (ordenCompra.ImpuestoPorc * 100).ToString("0.##");
                     txbTotal.Text = ordenCompra.Total.ToString("#,##0.00");
-                    txbTerminosPago.Text = ordenCompra.TerminosPago;
                     lblCreadoPor.Text = ordenCompra.RegistryHeader.CreadoPor.Name; ;
 
                     EnableControls(!ordenCompra.Cancelado);
@@ -341,13 +338,9 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     ordenCompra = new OrdenCompra() { EmpresaID = EmpresaID };
                 else
                     ordenCompra = new OrdenCompra(OrdenCompraID);
-                ordenCompra.ClienteID = ClienteID;
-                ordenCompra.Numero = txbNumero.Text;
                 ordenCompra.ImpuestoPorc = impuesto;
                 ordenCompra.MonedaID = moneda_id;
                 ordenCompra.TipoCambio = tipo_cambio;
-                ordenCompra.SetSubtotal(string.IsNullOrEmpty(txbSubtotal.Text) ? 0 : Convert.ToDouble(txbSubtotal.Text));
-                ordenCompra.TerminosPago = txbTerminosPago.Text;
                 ordenCompra.Save();
 
                 OrdenCompraID = ordenCompra.ID;

@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.ordenes_compra {
-    
-    
-    public partial class _default {
-        
+namespace ASWebFramework.ordenes_compra
+{
+
+
+    public partial class _default
+    {
+
         /// <summary>
         /// upActions control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upActions;
-        
+
         /// <summary>
         /// btnBack control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBack;
-        
+
         /// <summary>
         /// btnAdd control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAdd;
-        
+
         /// <summary>
         /// btnAddRecibida control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAddRecibida;
-        
+
         /// <summary>
         /// btnRecibir control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnRecibir;
-        
+
         /// <summary>
         /// btnCanceladas control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCanceladas;
-        
+
         /// <summary>
         /// btnActualizar control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnActualizar;
-        
+
         /// <summary>
         /// btnReporte control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnReporte;
-        
+
         /// <summary>
         /// upContent control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upContent;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// GeneradorReportesControl control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.GeneradorReportesControl GeneradorReportesControl;
-        
+
         /// <summary>
         /// OrdenCompraControl control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.OrdenCompraControl OrdenCompraControl;
-        
+
         /// <summary>
         /// OrdenCompraRecibidaControl control.
         /// </summary>
@@ -128,16 +130,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.OrdenCompraRecibidaControl OrdenCompraRecibidaControl;
-        
-        /// <summary>
-        /// RecibirOrdenCompraConFacturaControl control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ASWebFramework.UserControls.CustomControls.RecibirOrdenCompraConFacturaControl RecibirOrdenCompraConFacturaControl;
-        
+
         /// <summary>
         /// ASPanelAbrirBuscar control.
         /// </summary>
@@ -146,7 +139,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPanelAbrirBuscar ASPanelAbrirBuscar;
-        
+
         /// <summary>
         /// pnlFiltros control.
         /// </summary>
@@ -155,7 +148,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlFiltros;
-        
+
         /// <summary>
         /// ASPanelBotonFiltros control.
         /// </summary>
@@ -164,7 +157,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPanelBotonFiltros ASPanelBotonFiltros;
-        
+
         /// <summary>
         /// ddlFiltroProveedores control.
         /// </summary>
@@ -173,7 +166,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroProveedores;
-        
+
         /// <summary>
         /// ddlFiltroClientes control.
         /// </summary>
@@ -182,7 +175,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroClientes;
-        
+
         /// <summary>
         /// lbtnAplicarFiltros control.
         /// </summary>
@@ -191,7 +184,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnAplicarFiltros;
-        
+
         /// <summary>
         /// lbtnResetFiltros control.
         /// </summary>
@@ -200,7 +193,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnResetFiltros;
-        
+
         /// <summary>
         /// lbtnCancelarFiltros control.
         /// </summary>
@@ -209,7 +202,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnCancelarFiltros;
-        
+
         /// <summary>
         /// ASFiltroFechas control.
         /// </summary>
@@ -218,7 +211,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASFiltroFechas ASFiltroFechas;
-        
+
         /// <summary>
         /// ASPageControl control.
         /// </summary>
@@ -227,7 +220,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPageControl ASPageControl;
-        
+
         /// <summary>
         /// ASTabs control.
         /// </summary>
@@ -236,7 +229,7 @@ namespace ASWebFramework.ordenes_compra {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASTabs ASTabs;
-        
+
         /// <summary>
         /// dlstOrdenesCompra control.
         /// </summary>

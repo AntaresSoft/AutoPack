@@ -200,9 +200,6 @@ namespace AntaresSoft
                 case TipoDocumento.OrdenCompra:
                     OrdenCompraPlantilla((OrdenCompra)obj, primerPagina);
                     break;
-                case TipoDocumento.Remision:
-                    RemisionPlantilla((Remision)obj, primerPagina);
-                    break;
                 case TipoDocumento.Factura:
                     penLineaColumnas = penRed;
                     posYInicial = ComprobantePlantilla((Factura)obj, primerPagina, out topDetailHeaderOverride);
@@ -248,9 +245,6 @@ namespace AntaresSoft
                     break;
                 case TipoDocumento.OrdenCompra:
                     cancelado = ((OrdenCompra)obj).Cancelado;
-                    break;
-                case TipoDocumento.Remision:
-                    cancelado = ((Remision)obj).Cancelado;
                     break;
                 case TipoDocumento.Factura:
                 case TipoDocumento.NotaCredito:

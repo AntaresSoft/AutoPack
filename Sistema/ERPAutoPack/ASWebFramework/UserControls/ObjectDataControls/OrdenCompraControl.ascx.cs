@@ -309,12 +309,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     ordenCompraCliente = null;
                 else if (BuscarClienteInline.ClienteID == -1)
                     throw new ASSafeMessageException("Seleccione el cliente para poder agregar la orden de compra relacionada");
-                else
-                {
-                    ordenCompraCliente = OrdenCompra.GetRecibidoByNumero(EmpresaID, txbOrdenCompraRelacionada.Text, BuscarClienteInline.ClienteID);
-                    if (ordenCompraCliente == null || ordenCompraCliente.NotSet || ordenCompraCliente.Borrado)
-                        throw new ASSafeMessageException("Orden de compra relacionada no encontrada");
-                }
 
                 // Crear contacto
                 proveedor_contacto_id = ProveedorContactoID;
@@ -333,8 +327,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 ordenCompra.MonedaID = moneda_id;
                 ordenCompra.TipoCambio = tipo_cambio;
                 ordenCompra.ProveedorContactoID = proveedor_contacto_id;
-                ordenCompra.TerminosPago = txbTerminosPago.Text;
-                ordenCompra.OrdenCompraRelacionadaID = ordenCompraCliente == null ? -1 : ordenCompraCliente.ID;
                 ordenCompra.Save();
 
                 OrdenCompraID = ordenCompra.ID;

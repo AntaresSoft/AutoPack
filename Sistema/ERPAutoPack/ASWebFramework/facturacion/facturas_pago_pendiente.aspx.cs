@@ -156,12 +156,6 @@ namespace ASWebFramework.facturacion
             {
                 ddlFiltroClientes.DataSource = Cliente.GetList(EmpresaID, addEmpty: true).OrderBy(cte => cte.Nombre);
                 ddlFiltroClientes.DataBind();
-
-                ddlFiltroVendedor.DataSource = Vendedor.GetList(EmpresaID, addEmpty: true).OrderBy(vnd => vnd.Nombre);
-                ddlFiltroVendedor.DataBind();
-
-                ddlVendedor.DataSource = Vendedor.GetList(EmpresaID, true).OrderBy(v => v.Nombre);
-                ddlVendedor.DataBind();
             }
             catch (Exception e)
             {
@@ -186,10 +180,6 @@ namespace ASWebFramework.facturacion
                 // Aplicar filtros
                 if (ddlFiltroClientes.SelectedValue != "-1")
                     facturas = facturas.Where(f => f.ClienteID == Convert.ToInt32(ddlFiltroClientes.SelectedValue)).ToList();
-                if (ddlFiltroVendedor.SelectedValue != "-1")
-                    facturas = facturas.Where(f => f.VendedorID == Convert.ToInt32(ddlFiltroVendedor.SelectedValue)).ToList();
-                if (!string.IsNullOrWhiteSpace(txbFiltroOrdenCompra.Text))
-                    facturas = facturas.Where(f => f.OrdenCompraFolio?.ToLower() == txbFiltroOrdenCompra.Text.ToLower()).ToList();
                 if (rbtnlFiltroEstatus.SelectedIndex == 0)
                     facturas = facturas.Where(f => !f.Pagada).ToList();
                 else if (rbtnlFiltroEstatus.SelectedIndex == 1)
@@ -238,11 +228,6 @@ namespace ASWebFramework.facturacion
                 FacturaID = factura.ID;
                 lblFacturaNumero.Text = factura.SerieNumero;
                 lblFacturaCliente.Text = factura.Cliente.NombreFiscal;
-                if (ddlVendedor.Items.FindByValue(factura.VendedorID.ToString()) != null)
-                    ddlVendedor.SelectedValue = factura.VendedorID.ToString();
-                else
-                    ddlVendedor.SelectedIndex = 0;
-                txbFacturaOrdenCompra.Text = factura.OrdenCompraFolio;
                 lblFacturaTotal.Text = factura.Total.ToString("#,##0.00");
                 lblFacturaPago.Text = factura.Pago.ToString("#,##0.00");
                 lblFacturaPagoPendiente.Text = factura.PagoPendiente.ToString("#,##0.00");
@@ -273,9 +258,6 @@ namespace ASWebFramework.facturacion
                 if (factura == null || factura.NotSet)
                     return false;
 
-                factura.VendedorID = Convert.ToInt32(ddlVendedor.SelectedValue);
-                factura.VendedorNombre = factura.Vendedor.Nombre;
-                factura.OrdenCompraFolio = txbFacturaOrdenCompra.Text;
                 factura.FechaProgramadaPago = string.IsNullOrEmpty(txbFacturaFechaProgramadaPago.Text) ? null : (DateTime?)Convert.ToDateTime(txbFacturaFechaProgramadaPago.Text);
                 factura.Save();
 

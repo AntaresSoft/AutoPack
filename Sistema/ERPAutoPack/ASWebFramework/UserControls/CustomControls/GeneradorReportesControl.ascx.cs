@@ -244,8 +244,8 @@ namespace ASWebFramework.UserControls.CustomControls
         {
             try
             {
-                ddlReportesDefinidos.DataSource = ReporteDefinido.GetList(NombreReporte, true).OrderBy(rd => rd.NombreDefinido);
-                ddlReportesDefinidos.DataBind();
+                //ddlReportesDefinidos.DataSource = ReporteDefinido.GetList(NombreReporte, true).OrderBy(rd => rd.NombreDefinido);
+                //ddlReportesDefinidos.DataBind();
             }
             catch (Exception e)
             {
@@ -316,142 +316,144 @@ namespace ASWebFramework.UserControls.CustomControls
 
         private void LeerReporteDefinido(string nombre)
         {
-            CorreoDefinido correo;
-            ReporteDefinido reporte;
-            List<string> columnasSeleccionadas;
+            //CorreoDefinido correo;
+            //ReporteDefinido reporte;
+            //List<string> columnasSeleccionadas;
 
-            try
-            {
-                if (string.IsNullOrWhiteSpace(nombre))
-                {
-                    ReporteDefinidoID = -1;
-                    SeleccionarTodasColumnas(true);
+            //try
+            //{
+            //    if (string.IsNullOrWhiteSpace(nombre))
+            //    {
+            //        ReporteDefinidoID = -1;
+            //        SeleccionarTodasColumnas(true);
 
-                    if (!string.IsNullOrWhiteSpace(CorreoDefinidoNombre))
-                    {
-                        correo = CorreoDefinido.GetByNombre(CorreoDefinidoNombre);
-                        if (correo != null && !correo.NotSet)
-                            CorreoDefinidoID = correo.ID;
-                    }
-                }
-                else
-                {
-                    reporte = ReporteDefinido.GetByNombre(NombreReporte, nombre);
-                    ReporteDefinidoID = reporte.ID;
-                    columnasSeleccionadas = reporte.Columnas.Split('|').ToList();
+            //        if (!string.IsNullOrWhiteSpace(CorreoDefinidoNombre))
+            //        {
+            //            correo = CorreoDefinido.GetByNombre(CorreoDefinidoNombre);
+            //            if (correo != null && !correo.NotSet)
+            //                CorreoDefinidoID = correo.ID;
+            //        }
+            //    }
+            //    else
+            //    {
+            //        reporte = ReporteDefinido.GetByNombre(NombreReporte, nombre);
+            //        ReporteDefinidoID = reporte.ID;
+            //        columnasSeleccionadas = reporte.Columnas.Split('|').ToList();
 
-                    chblColumnasReporte.SelectedIndex = -1;
-                    foreach (ListItem columna in chblColumnasReporte.Items)
-                        if (columnasSeleccionadas.Contains(columna.Value))
-                            columna.Selected = true;
+            //        chblColumnasReporte.SelectedIndex = -1;
+            //        foreach (ListItem columna in chblColumnasReporte.Items)
+            //            if (columnasSeleccionadas.Contains(columna.Value))
+            //                columna.Selected = true;
 
-                    if (!string.IsNullOrWhiteSpace(CorreoDefinidoNombre))
-                    {
-                        correo = CorreoDefinido.GetBySubcategoria(CorreoDefinidoNombre, nombre);
-                        if (correo != null && !correo.NotSet)
-                            CorreoDefinidoID = correo.ID;
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                lblMessageError.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar leer el reporte definido");
-            }
+            //        if (!string.IsNullOrWhiteSpace(CorreoDefinidoNombre))
+            //        {
+            //            correo = CorreoDefinido.GetBySubcategoria(CorreoDefinidoNombre, nombre);
+            //            if (correo != null && !correo.NotSet)
+            //                CorreoDefinidoID = correo.ID;
+            //        }
+            //    }
+            //}
+            //catch (Exception e)
+            //{
+            //    lblMessageError.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar leer el reporte definido");
+            //}
         }
 
         private bool GuardarReporteDefinido(string nombre)
         {
-            ReporteDefinido reporte;
-            try
-            {
-                ObtenerColumnasSeleccionadas();
-                if (ReporteDefinidoID == -1)
-                    reporte = ReporteDefinido.Add(NombreReporte, nombre, string.Join("|", ColumnasSeleccionadas));
-                else
-                {
-                    reporte = new ReporteDefinido(ReporteDefinidoID);
-                    reporte.NombreDefinido = nombre;
-                    reporte.Columnas = string.Join("|", ColumnasSeleccionadas);
-                    reporte.Save();
-                }
-                txbNombreReporteDefinido.Text = reporte.NombreDefinido;
-                return true;
-            }
-            catch (Exception e)
-            {
-                lblMessageError.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar guardar reporte definido");
-                return false;
-            }
+            //ReporteDefinido reporte;
+            //try
+            //{
+            //    ObtenerColumnasSeleccionadas();
+            //    if (ReporteDefinidoID == -1)
+            //        reporte = ReporteDefinido.Add(NombreReporte, nombre, string.Join("|", ColumnasSeleccionadas));
+            //    else
+            //    {
+            //        reporte = new ReporteDefinido(ReporteDefinidoID);
+            //        reporte.NombreDefinido = nombre;
+            //        reporte.Columnas = string.Join("|", ColumnasSeleccionadas);
+            //        reporte.Save();
+            //    }
+            //    txbNombreReporteDefinido.Text = reporte.NombreDefinido;
+            //    return true;
+            //}
+            //catch (Exception e)
+            //{
+            //    lblMessageError.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar guardar reporte definido");
+            //    return false;
+            //}
+            return false;
         }
 
         private bool BorrarReporteDefinido()
         {
-            try
-            {
-                ReporteDefinido.Delete(ReporteDefinidoID);
-                return true;
-            }
-            catch (Exception e)
-            {
-                lblMessageError.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar borrar reporte definido");
-                return false;
-            }
+            //try
+            //{
+            //    ReporteDefinido.Delete(ReporteDefinidoID);
+            //    return true;
+            //}
+            //catch (Exception e)
+            //{
+            //    lblMessageError.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar borrar reporte definido");
+            //    return false;
+            //}
+            return false;
         }
 
-        private CorreoDefinido GetCorreoDefinido()
-        {
-            if (CorreoDefinidoID == -1)
-                return null;
-            else
-                return new CorreoDefinido(CorreoDefinidoID);
-        }
+        //private CorreoDefinido GetCorreoDefinido()
+        //{
+        //    if (CorreoDefinidoID == -1)
+        //        return null;
+        //    else
+        //        return new CorreoDefinido(CorreoDefinidoID);
+        //}
 
         private void SendMail(EmailInfoEventArgs emailInfo)
         {
-            GenerateReportEventArgs generateReport;
-            CorreoDefinido correo;
+            //GenerateReportEventArgs generateReport;
+            //CorreoDefinido correo;
 
-            try
-            {
-                if (GenerarReporte == null)
-                    throw new ASSafeMessageException("No se ha implementado el proceso para la generacion del reporte");
-                else if (PrepararParaGenerarReporte())
-                {
-                    generateReport = new GenerateReportEventArgs();
-                    GenerarReporte?.Invoke(this, generateReport);
+            //try
+            //{
+            //    if (GenerarReporte == null)
+            //        throw new ASSafeMessageException("No se ha implementado el proceso para la generacion del reporte");
+            //    else if (PrepararParaGenerarReporte())
+            //    {
+            //        generateReport = new GenerateReportEventArgs();
+            //        GenerarReporte?.Invoke(this, generateReport);
 
-                    if (generateReport.Error)
-                        throw new ASSafeMessageException(generateReport.Message);
-                    else if (generateReport.Reporte == null)
-                        throw new ASSafeMessageException("El archivo del reporte solicitado no ha sido especificado");
-                    else
-                    {
-                        correo = GetCorreoDefinido();
-                        Emails.SendReporte(
-                            emailInfo.To,
-                            emailInfo.Subject,
-                            emailInfo.EmailMessage,
-                            correo?.Mensaje,
-                            TituloReporte,
-                            string.Format("{0}-{1}", NombreReporte, DateTime.Now.ToString("yyyyMMdd")),
-                            TipoDocumento,
-                            Reports.GetReporteStream(generateReport.Reporte, TipoDocumento, TituloReporte));
+            //        if (generateReport.Error)
+            //            throw new ASSafeMessageException(generateReport.Message);
+            //        else if (generateReport.Reporte == null)
+            //            throw new ASSafeMessageException("El archivo del reporte solicitado no ha sido especificado");
+            //        else
+            //        {
+            //            correo = GetCorreoDefinido();
+            //            Emails.SendReporte(
+            //                emailInfo.To,
+            //                emailInfo.Subject,
+            //                emailInfo.EmailMessage,
+            //                correo?.Mensaje,
+            //                TituloReporte,
+            //                string.Format("{0}-{1}", NombreReporte, DateTime.Now.ToString("yyyyMMdd")),
+            //                TipoDocumento,
+            //                Reports.GetReporteStream(generateReport.Reporte, TipoDocumento, TituloReporte));
 
-                        CorreoEnviado?.Invoke(this, EventArgs.Empty);
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                emailInfo.ReturnError(AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar enviar reporte por correo"));
-            }
+            //            CorreoEnviado?.Invoke(this, EventArgs.Empty);
+            //        }
+            //    }
+            //}
+            //catch (Exception e)
+            //{
+            //    emailInfo.ReturnError(AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar enviar reporte por correo"));
+            //}
         }
         #endregion
 
         #region Public Methods
         public void Abrir(string nombreReporte, string tituloReporte, bool showReportesDefinidos = false, string correoDefinido = null)
         {
-            CorreoDefinido correo;
+            //CorreoDefinido correo;
 
             ClearFields();
             divColumnas.Visible = SeleccionarColumnas;
@@ -470,15 +472,15 @@ namespace ASWebFramework.UserControls.CustomControls
                 ReadReportesDefinidos();
             }
 
-            if (!string.IsNullOrWhiteSpace(correoDefinido))
-            {
-                correo = CorreoDefinido.GetByNombre(correoDefinido);
-                if (correo != null && !correo.NotSet)
-                {
-                    CorreoDefinidoID = correo.ID;
-                    CorreoDefinidoNombre = correo.Nombre;
-                }
-            }
+            //if (!string.IsNullOrWhiteSpace(correoDefinido))
+            //{
+            //    correo = CorreoDefinido.GetByNombre(correoDefinido);
+            //    if (correo != null && !correo.NotSet)
+            //    {
+            //        CorreoDefinidoID = correo.ID;
+            //        CorreoDefinidoNombre = correo.Nombre;
+            //    }
+            //}
 
             Show();
         }
@@ -492,13 +494,13 @@ namespace ASWebFramework.UserControls.CustomControls
 
         public void ShowEnviarCorreo()
         {
-            CorreoDefinido correo;
+            //CorreoDefinido correo;
 
-            correo = GetCorreoDefinido();
-            if (correo == null || correo.NotSet)
-                ASMessageBoxSendEmail.Open(getUserInfo: false);
-            else
-                ASMessageBoxSendEmail.Open(correo.ListaDistribucionID, correo.Subject, getUserInfo: false);
+            //correo = GetCorreoDefinido();
+            //if (correo == null || correo.NotSet)
+            //    ASMessageBoxSendEmail.Open(getUserInfo: false);
+            //else
+            //    ASMessageBoxSendEmail.Open(correo.ListaDistribucionID, correo.Subject, getUserInfo: false);
         }
         #endregion
     }

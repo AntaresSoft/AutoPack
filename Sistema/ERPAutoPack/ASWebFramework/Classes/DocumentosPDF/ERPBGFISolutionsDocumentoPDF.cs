@@ -339,8 +339,6 @@ namespace AntaresSoft
             tf.DrawString(empresaMexicana ? "Tiempo Estimado de Entrega:" : "Lead Time", font, brushDefault, rect);
             rect = new XRect(centralX + 10, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
             tf.DrawString(empresaMexicana ? "Términos de Pago:" : "Terms of Payment", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader2 + altoTexto * 2 + 115, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? "Condiciones de Entrega:" : "Delivery Conditions", font, brushDefault, rect);
 
             font = new XFont(fontNameDefault, 10, XFontStyle.Regular);
             rect = new XRect(marginLeft + 10, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
@@ -349,8 +347,6 @@ namespace AntaresSoft
             tf.DrawString(cotizacion.TiempoEntrega ?? "", font, brushDefault, rect);
             rect = new XRect(centralX + 160, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
             tf.DrawString(cotizacion.TerminosPago ?? "", font, brushDefault, rect);
-            rect = new XRect(centralX + 160, topHeader2 + altoTexto * 2 + 115, rectWidth - 10, altoTexto);
-            tf.DrawString(cotizacion.CondicionesEntrega ?? "", font, brushDefault, rect);
 
             // Imprimir detalle
             foreach (CotizacionDetalle detalle in cotizacion.Detalle.OrderBy(dtl => dtl.Sort))
@@ -476,15 +472,6 @@ namespace AntaresSoft
                 AppendPDF(imagenesDoc);
             }
 
-            if (empresaMexicana)
-                AppendPDF(FrameworkUtilities.MapPath(string.Format("{0}{1}",
-                    LocalConstants.LocationsAndPaths.PDFTemplatesDirectory,
-                    LocalConstants.Templates.CotizacionAdicional)));
-            else
-                AppendPDF(FrameworkUtilities.MapPath(string.Format("{0}{1}",
-                    LocalConstants.LocationsAndPaths.PDFTemplatesDirectory,
-                    LocalConstants.Templates.CotizacionAdicionalUSA)));
-
             PrintPaginas();
         }
         private void CotizacionPlantilla(Cotizacion cotizacion, bool primeraPagina)
@@ -511,8 +498,6 @@ namespace AntaresSoft
             tf.DrawString(empresaMexicana ? "Fecha de creación:" : "Creation date:", font, brushDefault, rect);
             rect = new XRect(centralX + 10, topHeader + 49, rectWidth - 10, altoTexto);
             tf.DrawString(empresaMexicana ? "Esta cotización es válida:" : "Valid during:", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 73, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? "Representante de ventas:" : "Sales rep:", font, brushDefault, rect);
 
             // Valores
             font = new XFont(fontNameDefault, 10, XFontStyle.Regular);
@@ -521,8 +506,6 @@ namespace AntaresSoft
             tf.DrawString(empresaMexicana ? AppUtilities.GetFechaEspanol(cotizacion.Fecha) : cotizacion.Fecha.ToString("MM/dd/yyyy"), font, brushDefault, rect);
             rect = new XRect(centralX + 10, topHeader + 61, rectWidth - 10, altoTexto);
             tf.DrawString(cotizacion.Vigencia ?? "", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 85, rectWidth - 10, altoTexto);
-            tf.DrawString(cotizacion.RepresentanteVentas ?? "", font, brushDefault, rect);
         }
 
         //---- Documento Orden de Compra ----//
@@ -571,16 +554,8 @@ namespace AntaresSoft
 
             font = new XFont(fontNameDefault, 10, XFontStyle.Bold);
             altoTexto = gfx.MeasureString("Test", font).Height;
-            //rect = new XRect(marginLeft + 10, topHeader2 + 115, rectWidth - 10, altoTexto);
-            //tf.DrawString(empresaMexicana ? "Nombre del Proveedor:" : "Contact Name", font, brushDefault, rect); rect = new XRect(centralX + 10, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
-            rect = new XRect(centralX + 10, topHeader2 + 115, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? "Términos de Pago:" : "Terms of Payment", font, brushDefault, rect);
 
             font = new XFont(fontNameDefault, 10, XFontStyle.Regular);
-            //rect = new XRect(marginLeft + 10, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
-            //tf.DrawString(ordenCompra.ProveedorContacto?.Contacto ?? "", font, brushDefault, rect);
-            rect = new XRect(centralX + 160, topHeader2 + 115, rectWidth - 10, altoTexto);
-            tf.DrawString(ordenCompra.TerminosPago ?? "", font, brushDefault, rect);
 
             // Imprimir detalle
             font = new XFont(fontNameDefault, 8);
@@ -724,198 +699,9 @@ namespace AntaresSoft
             tf.DrawString(empresaMexicana ? AppUtilities.GetFechaEspanol(ordenCompra.Fecha) : ordenCompra.Fecha.ToString("MM/dd/yyyy"), font, brushDefault, rect);
         }
 
-        //---- Documento Remisión ----//
-        public void Remision(Remision remision)
-        {
-            double centralX, rectWidth;
-            double posYTotales, altoTexto;
-            bool empresaMexicana;
-            XFont font, fontSmall;
-            XRect rect;
-
-            reporteColumnas = new Reporte();
-
-            preview = !remision.Cancelado && !remision.Guardado;
-            empresaMexicana = remision.Empresa.EsEmpresaMexicana();
-            langEng = !empresaMexicana;
-            Configuracion(TipoDocumento.Remision);
-            logo = remision.Empresa.LogoPath;
-
-            // Obtener alto de la nota
-            font = new XFont(fontNameDefault, 8, XFontStyle.Bold);
-
-            // Definir columnas del reporte
-            reporteColumnas.AddColumna(empresaMexicana ? "Código" : "Part #", 80, Reporte.AlineacionCelda.Centro);
-            reporteColumnas.AddColumna(empresaMexicana ? "Cantidad" : "Quantity", 50, Reporte.AlineacionCelda.Centro);
-            reporteColumnas.AddColumna("UM", 50, Reporte.AlineacionCelda.Centro);
-            reporteColumnas.AddColumna(empresaMexicana ? "Concepto" : "Description", (int)(marginRight - marginRightDetail - marginLeft - marginLeftDetail - 340));
-            reporteColumnas.AddColumna(empresaMexicana ? "Precio Unitario" : "Unit Price", 80, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha);
-            reporteColumnas.AddColumna(empresaMexicana ? "Importe" : "Subtotal", 80, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha);
-
-            // Imprimir plantilla
-            PrintPlantilla(remision);
-
-            // Encabezados
-            PrintDatosEmpresa(remision.Empresa);
-            PrintDatosCliente(remision.Cliente);
-
-            centralX = marginLeft + (marginRight - marginLeft) / 2;
-            rectWidth = centralX - marginLeft - 5;
-            rect = new XRect(marginLeft, topHeader2 + 110, rectWidth, 40);
-            gfx.DrawRectangle(brushGrisClaro, rect);
-            rect = new XRect(centralX + 5, topHeader2 + 110, rectWidth, 40);
-            gfx.DrawRectangle(brushGrisClaro, rect);
-
-            // Imprimir detalle
-            foreach (RemisionDetalle detalle in remision.Detalle)
-            {
-                reporteColumnas.AddRenglon();
-                if (!detalle.EsNota)
-                {
-                    reporteColumnas.AddRenglonColumna(detalle.Producto.Codigo);
-                    reporteColumnas.AddRenglonColumna(detalle.Cantidad.ToString("#,###.##"));
-                    reporteColumnas.AddRenglonColumna(detalle.UnidadMedida);
-                }
-                else
-                {
-                    reporteColumnas.AddRenglonColumna();
-                    reporteColumnas.AddRenglonColumna();
-                    reporteColumnas.AddRenglonColumna();
-                }
-                reporteColumnas.AddRenglonColumna(detalle.Concepto);
-                if (!detalle.EsNota)
-                {
-                    reporteColumnas.AddRenglonColumna(detalle.PrecioUnitario.ToString("#,##0.00"));
-                    reporteColumnas.AddRenglonColumna(detalle.Importe.ToString("#,##0.00"));
-                }
-            }
-            font = new XFont(fontNameDefault, 10);
-            PrintColumnasDetalle(reporteColumnas, font, brushDefault, topDetail, obj: remision, printLogoAll: true, validarContinuarNuevaPagina: true, posYLimite: topSummary - 10);
-
-            // Linea totales
-            gfx.DrawLine(penAutoPackDefault, marginLeft, topSummary, marginRight - 220, topSummary);
-
-            // Etiquetas nota y totales
-
-            tf.Alignment = XParagraphAlignment.Left;
-
-            // Importe con letra
-            if (empresaMexicana)
-            {
-                font = new XFont(fontNameDefault, 8, XFontStyle.Regular);
-                tf.DrawString(string.Format("Importe con letra: {0}", AppUtilities.GetCantidadLetra(remision.Total.ToString(), remision.Moneda.Clave)),
-                    font, brushDefault, new XRect(marginLeft + 2, topSummary + 5, marginRight - marginLeft - 224, 25));
-            }
-
-            // Nota
-            rect = new XRect(marginLeft, topSummary + 30, marginRight - marginLeft - 220, 85);
-            gfx.DrawRectangle(penAutoPackDefaultThin, rect);
-            rect = new XRect(marginLeft, topSummary + 30, marginRight - marginLeft - 220, 20);
-            gfx.DrawRectangle(brushAutoPackDefault, rect);
-
-            font = new XFont(fontNameDefault, 10, XFontStyle.Bold);
-            tf.DrawString(empresaMexicana ? "NOTA:" : "NOTE:", font, brushWhite, new XRect(marginLeft + 2, topSummary + 35, marginRight - marginLeft - 224, 20));
-            font = new XFont(fontNameDefault, 8, XFontStyle.Regular);
-            tf.DrawString(remision.Nota ?? "", font, brushDefault, new XRect(marginLeft + 2, topSummary + 52, marginRight - marginLeft - 224, 61));
-            posYTotales = topSummary;
-
-            // Totales
-            font = new XFont(fontNameDefault, 10, XFontStyle.Bold);
-            fontSmall = new XFont(fontNameDefault, 8, XFontStyle.Bold);
-            altoTexto = gfx.MeasureString("Test", font).Height;
-
-            rect = new XRect(marginRight - 210, topSummary + 5, 210,
-                (altoTexto + 7) * 2 + (remision.Descuento > 0 ? altoTexto + 7 : 0) + (remision.Impuesto > 0 ? altoTexto + 7 : 0));
-            gfx.DrawRectangle(brushGrisClaro, rect);
-            rect = new XRect(marginRight - 210, topSummary + 5 + altoTexto + 7 + (remision.Descuento > 0 ? altoTexto + 7 : 0) + (remision.Impuesto > 0 ? altoTexto + 7 : 0),
-                210, altoTexto + 7);
-            gfx.DrawRectangle(brushAutoPackDefault, rect);
-
-            posYTotales = topSummary + 8;
-
-            if (remision.TipoCambio != 1)
-                tf.DrawString(string.Format("{0}: {1:0.00##}", empresaMexicana ? "Tipo cambio" : "Exchange rate", remision.TipoCambio), fontSmall, brushDefault, new XRect(marginRight - 200, topSummary - 3, 200, 0));
-            tf.DrawString("Subtotal:", font, brushDefault, new XRect(marginRight - 200, posYTotales, 200, altoTexto));
-            gfx.DrawLine(penWhite, marginRight - 210, posYTotales + altoTexto + 3, marginRight, posYTotales + altoTexto + 3);
-            posYTotales += altoTexto + 7;
-            if (remision.Descuento > 0)
-            {
-                tf.DrawString(empresaMexicana ? "Descuento:" : "Discount", font, brushDefault, new XRect(marginRight - 200, posYTotales, 200, altoTexto));
-                gfx.DrawLine(penWhite, marginRight - 210, posYTotales + altoTexto + 3, marginRight, posYTotales + altoTexto + 3);
-                posYTotales += altoTexto + 7;
-            }
-            foreach (var impuesto in remision.Detalle.FindAll(rd => rd.ImpuestoPorc > 0).Select(rd => rd.ImpuestoPorc * 100).Distinct().OrderBy(rd => rd))
-            {
-                tf.DrawString(string.Format("{0} {1}%:", empresaMexicana ? "IVA" : "TAX", impuesto), font, brushDefault, new XRect(marginRight - 200, posYTotales, 200, altoTexto));
-                gfx.DrawLine(penWhite, marginRight - 210, posYTotales + altoTexto + 3, marginRight, posYTotales + altoTexto + 3);
-                posYTotales += altoTexto + 7;
-            }
-            tf.DrawString("Total:", font, brushWhite, new XRect(marginRight - 200, posYTotales, 200, altoTexto));
-
-            posYTotales = topSummary + 8;
-
-            tf.Alignment = XParagraphAlignment.Right;
-            tf.DrawString(string.Format("{0:#,##0.00} {1}", remision.Subtotal, remision.Moneda.Clave), font, brushDefault, new XRect(marginRight - 200, posYTotales, 190, altoTexto));
-            posYTotales += altoTexto + 7;
-            if (remision.Descuento > 0)
-            {
-                tf.DrawString(string.Format("{0:#,##0.00} {1}", remision.Descuento, remision.Moneda.Clave), font, brushDefault, new XRect(marginRight - 200, posYTotales, 190, altoTexto));
-                posYTotales += altoTexto + 7;
-            }
-            foreach (var impuesto in remision.Detalle.FindAll(rd => rd.ImpuestoPorc > 0).Select(rd => rd.ImpuestoPorc).Distinct().OrderBy(rd => rd))
-            {
-                tf.DrawString(string.Format("{0:#,##0.00} {1}", remision.Detalle.FindAll(rd => rd.ImpuestoPorc == impuesto).Sum(rd => rd.Impuesto).ToString("#,##0.00"), remision.Moneda.Clave), font, brushDefault, new XRect(marginRight - 200, posYTotales, 190, altoTexto));
-                posYTotales += altoTexto + 7;
-            }
-            tf.DrawString(string.Format("{0:#,##0.00} {1}", remision.Total, remision.Moneda.Clave), font, brushWhite, new XRect(marginRight - 200, posYTotales, 190, altoTexto));
-
-            PrintPlantillaFin(remision);
-            PrintPaginas();
-        }
-        private void RemisionPlantilla(Remision remision, bool primeraPagina)
-        {
-            string serie;
-            double centralX, rectWidth;
-            double altoTexto;
-            bool empresaMexicana;
-            XFont font;
-            XRect rect;
-
-            empresaMexicana = remision.Empresa.EsEmpresaMexicana();
-
-            serie = ControlFolio.GetSerieSingleSerie(remision.EmpresaID, ControlFolio.TipoFolio.Remisiones);
-            GeneralPlantilla(primeraPagina, "Remisión", string.Format("{0}{1}", serie, remision.Numero));
-
-            centralX = marginLeft + (marginRight - marginLeft) / 2;
-            rectWidth = centralX - marginLeft - 5;
-
-            // Etiquetas
-            tf.Alignment = XParagraphAlignment.Left;
-            font = new XFont(fontNameDefault, 10, XFontStyle.Bold);
-            altoTexto = gfx.MeasureString("Test", font).Height;
-
-            rect = new XRect(centralX + 10, topHeader + 25, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? "Fecha de creación:" : "Creation date:", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 49, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? "Orden de compra:" : "PO:", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 73, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? "Vendedor:" : "Sales rep:", font, brushDefault, rect);
-
-            // Valores
-            font = new XFont(fontNameDefault, 10, XFontStyle.Regular);
-
-            rect = new XRect(centralX + 10, topHeader + 37, rectWidth - 10, altoTexto);
-            tf.DrawString(empresaMexicana ? AppUtilities.GetFechaEspanol(remision.Fecha) : remision.Fecha.ToString("MM/dd/yyyy"), font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 61, rectWidth - 10, altoTexto);
-            tf.DrawString(remision.OrdenCompra ?? "", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 85, rectWidth - 10, altoTexto);
-            tf.DrawString(remision.VendedorNombre ?? "", font, brushDefault, rect);
-        }
-
         //---- Documento Invoice ----//
         public void Invoice(Factura factura, bool proforma)
         {
-            bool tieneOrdenCompraDtl;
             double posYTotales, altoTexto;
             XFont font, fontSmall;
             XRect rect;
@@ -931,12 +717,9 @@ namespace AntaresSoft
             font = new XFont(fontNameDefault, 8, XFontStyle.Bold);
 
             // Definir columnas del reporte
-            tieneOrdenCompraDtl = factura.FacturaDetalle.Any(dtl => !string.IsNullOrEmpty(dtl.OrdenCompra));
             reporteColumnas.AddColumna("Part #", 80, Reporte.AlineacionCelda.Centro);
             reporteColumnas.AddColumna("Quantity", 80, Reporte.AlineacionCelda.Centro);
-            reporteColumnas.AddColumna("Description", (int)(marginRight - marginRightDetail - marginLeft - marginLeftDetail - 320 - (tieneOrdenCompraDtl ? 80 : 0)));
-            if (tieneOrdenCompraDtl)
-                reporteColumnas.AddColumna("PO#", 80, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Centro);
+            reporteColumnas.AddColumna("Description", (int)(marginRight - marginRightDetail - marginLeft - marginLeftDetail - 320));
             reporteColumnas.AddColumna("Unit Price", 80, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha);
             reporteColumnas.AddColumna("Amount", 80, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha);
 
@@ -945,7 +728,7 @@ namespace AntaresSoft
 
             // Encabezados
             PrintDatosCliente(factura.Cliente, "Bill To", true);
-            PrintDatosDireccion("Ship To", factura.DireccionEnvio.NotSet ? factura.Cliente.Direccion : factura.DireccionEnvio, false, false);
+            //PrintDatosDireccion("Ship To", factura.DireccionEnvio.NotSet ? factura.Cliente.Direccion : factura.DireccionEnvio, false, false);
 
             // Imprimir detalle
             foreach (FacturaDetalle detalle in factura.FacturaDetalle)
@@ -964,8 +747,6 @@ namespace AntaresSoft
                 reporteColumnas.AddRenglonColumna(detalle.Concepto);
                 if (!detalle.EsNota)
                 {
-                    if (tieneOrdenCompraDtl)
-                        reporteColumnas.AddRenglonColumna(detalle.OrdenCompra);
                     reporteColumnas.AddRenglonColumna(detalle.PrecioUnitario.ToString("#,##0.00"));
                     reporteColumnas.AddRenglonColumna(detalle.Importe.ToString("#,##0.00"));
                 }
@@ -1072,16 +853,12 @@ namespace AntaresSoft
 
             rect = new XRect(centralX + 10, topHeader + 25, rectWidth - 10, altoTexto);
             tf.DrawString("Date:", font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 49, rectWidth - 10, altoTexto);
-            tf.DrawString("Customer PO:", font, brushDefault, rect);
 
             // Valores
             font = new XFont(fontNameDefault, 10, XFontStyle.Regular);
 
             rect = new XRect(centralX + 10, topHeader + 37, rectWidth - 10, altoTexto);
             tf.DrawString(factura.Fecha.ToString("MM/dd/yyyy") , font, brushDefault, rect);
-            rect = new XRect(centralX + 10, topHeader + 61, rectWidth - 10, altoTexto);
-            tf.DrawString(factura.OrdenCompraFolio ?? "", font, brushDefault, rect);
         }
 
         //---- DOCUMENTOS CFDI ----//
@@ -1466,14 +1243,6 @@ namespace AntaresSoft
                     reporteColumnas.AddRenglonColumna("");
                     if (!string.IsNullOrEmpty(detalle.Codigo)) reporteColumnas.AddRenglonColumna(detalle.Concepto);
                     else reporteColumnas.AddRenglonColumna("");
-
-                    // Orden de Compra
-                    if (detalle.TieneOrdenCompra)
-                    {
-                        reporteColumnas.AddRenglonSubRenglon();
-                        reporteColumnas.AddRenglonColumna("Orden de Compra:", new Reporte.CeldaPropiedades { font = fontSmallBold });
-                        reporteColumnas.AddRenglonColumna(detalle.OrdenCompra, new Reporte.CeldaPropiedades { font = fontSmall });
-                    }
                 }
             }
             
@@ -1566,8 +1335,6 @@ namespace AntaresSoft
             // Datos factura
             tf.Alignment = XParagraphAlignment.Left;
 
-            rect = new XRect(marginLeft, posY, 80, 8);
-            tf.DrawString("Orden de compra:", fontSmallBold, brushDefault, rect);
             rect = new XRect(marginLeft, posY + 8, 80, 8);
             tf.DrawString("Forma de pago:", fontSmallBold, brushDefault, rect);
             rect = new XRect(marginLeft, posY + 16, 80, 8);
@@ -1596,8 +1363,6 @@ namespace AntaresSoft
             rect = new XRect(marginLeft, posY + 56, 80, 8);
             tf.DrawString("NOTA:", fontSmallBold, brushDefault, rect);
 
-            rect = new XRect(marginLeft + 80, posY, 80, 8);
-            tf.DrawString(factura.OrdenCompraFolio ?? "", fontSmall, brushDefault, rect);
             rect = new XRect(marginLeft + 80, posY + 8, 400, 8);
             tf.DrawString(string.Format("({0}) {1}", factura.FormaPago, CatFormaPago.GetCatalogo().GetDescripcionByClave(factura.FormaPago)), fontSmall, brushDefault, rect);
             rect = new XRect(marginLeft + 80, posY + 16, 400, 8);

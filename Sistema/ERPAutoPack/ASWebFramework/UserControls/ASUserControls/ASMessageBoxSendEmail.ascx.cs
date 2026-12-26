@@ -34,7 +34,7 @@ namespace ASWebFramework.UserControls.ASUserControls
         }
         public string To
         {
-            get => SendToType == SendToTypes.Text ? txbTo.Text : new ListaDistribucion(ListaDistribucionID).CorreosStr;
+            get => SendToType == SendToTypes.Text ? txbTo.Text : null; //new ListaDistribucion(ListaDistribucionID).CorreosStr;
             private set => txbTo.Text = value;
         }
         public string Subject

@@ -5,7 +5,6 @@
 <%@ Register Src="~/UserControls/ObjectDataControls/OrdenCompraRecibidaControl.ascx" TagPrefix="AntaresSoft" TagName="OrdenCompraRecibidaControl" %>
 <%@ Register Src="~/UserControls/CustomControls/GeneradorReportesControl.ascx" TagPrefix="AntaresSoft" TagName="GeneradorReportesControl" %>
 <%@ Register Src="~/UserControls/ASUserControls/ASPanelBotonFiltros.ascx" TagPrefix="AntaresSoft" TagName="ASPanelBotonFiltros" %>
-<%@ Register Src="~/UserControls/CustomControls/RecibirOrdenCompraConFacturaControl.ascx" TagPrefix="AntaresSoft" TagName="RecibirOrdenCompraConFacturaControl" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="cphTitlePageIcon" runat="server">
@@ -44,7 +43,7 @@
                 <AntaresSoft:OrdenCompraControl runat="server" id="OrdenCompraControl" OnCreated="OrdenCompraControl_Created" />
                 <AntaresSoft:OrdenCompraRecibidaControl runat="server" ID="OrdenCompraRecibidaControl" 
                     OnCreated="OrdenCompraRecibidaControl_Created" OnOrdenCancelada="OrdenCompraRecibidaControl_OrdenCancelada" />
-                <AntaresSoft:RecibirOrdenCompraConFacturaControl runat="server" ID="RecibirOrdenCompraConFacturaControl" OnRecibido="RecibirOrdenCompraConFacturaControl_Recibido" />
+                
                 <AntaresSoft:ASPanelAbrirBuscar runat="server" ID="ASPanelAbrirBuscar" TipoPanel="AbrirBuscador" BotonTodos="true"
                     OnAbrir="ASPanelAbrirBuscar_Abrir" OnBuscar="ASPanelAbrirBuscar_Buscar" OnTodos="ASPanelAbrirBuscar_Todos"/>
                 <asp:Panel ID="pnlFiltros" runat="server" CssClass="as-filters-panel" DefaultButton="lbtnAplicarFiltros">

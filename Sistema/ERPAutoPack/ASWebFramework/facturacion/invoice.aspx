@@ -6,7 +6,6 @@
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarUnidadMedidaSAT.ascx" TagPrefix="uc1" TagName="BuscarUnidadMedidaSAT" %>
 <%@ Register Src="~/UserControls/CustomControls/SeleccionarClienteControl.ascx" TagPrefix="uc1" TagName="SeleccionarClienteControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ClienteControl.ascx" TagPrefix="uc1" TagName="ClienteControl" %>
-<%@ Register Src="~/UserControls/CustomControls/ProcesarInventarioControl.ascx" TagPrefix="AntaresSoft" TagName="ProcesarInventarioControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/TerminosCondicionesControl.ascx" TagPrefix="uc1" TagName="TerminosCondicionesControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/DireccionControl.ascx" TagPrefix="AntaresSoft" TagName="DireccionControl" %>
@@ -47,7 +46,6 @@
                     OnNuevoCliente="SeleccionarClienteControl_NuevoCliente" />
                 <uc1:ClienteControl runat="server" ID="ClienteControl" OnSaved="ClienteControl_Saved" OnCanceled="ClienteControl_Canceled" />
                 <AntaresSoft:DireccionControl runat="server" ID="DireccionControl" OnSaved="DireccionControl_Saved" />
-                <AntaresSoft:ProcesarInventarioControl runat="server" ID="ProcesarInventarioControl" OnProcesarInventario="ProcesarInventarioControl_ProcesarInventario" />
                 <uc1:TerminosCondicionesControl runat="server" id="TerminosCondicionesControl" TipoTerminoCondicion="Factura" />
                 <AntaresSoft:UnidadMedidaControl runat="server" ID="UnidadMedidaControl" OnUpdated="UnidadMedidaControl_Updated" />
                 <asp:Panel ID="pnlHeader" runat="server" CssClass="as-data-header comprobanteEncabezado" DefaultButton="btnSaveHeader">

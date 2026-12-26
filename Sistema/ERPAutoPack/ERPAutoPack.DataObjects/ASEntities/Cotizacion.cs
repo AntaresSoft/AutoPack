@@ -90,7 +90,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
         {
             get => _numero;
         }
-        public string Folio => PrefijoNumero == null ? Numero.ToString() : string.Format("{0}-{1}", PrefijoNumero, Numero);
+        public string Folio => 
+            ControlFolio.GetSerieSingleSerie(EmpresaID, ControlFolio.TipoFolio.Cotizaciones) + 
+            (PrefijoNumero == null ? Numero.ToString() : string.Format("{0}-{1}", PrefijoNumero, Numero));
         public string Descripcion
         {
             get => _descripcion;
@@ -462,7 +464,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "cliente_id": _cliente_id = field.ValueInt32(); break;
                     case "cliente_contacto_id": _cliente_contacto_id = field.ValueInt32(-1); break;
                     case "fecha": _fecha = field.ValueDateTime(); break;
-                    case "prefijo_numero": _prefijo_numero = field.ValueInt32(); break;
+                    case "prefijo_numero": _prefijo_numero = field.ValueInt32(true); break;
                     case "numero": _numero = field.ValueInt32(); break;
                     case "descripcion": _descripcion = field.ValueString(); break;
                     case "tiempo_entrega": _tiempo_entrega = field.ValueString(); break;

@@ -419,7 +419,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         {
             try
             {   
-                ASPageControlHistorialCostos.SetDataSource(Views.InventarioVistas.GetProductoHistorialEntradas(ProductoID, false), refresh);
                 dlstHistorialCostos.DataSource = ASPageControlHistorialCostos.DataSource;
                 dlstHistorialCostos.DataBind();
 

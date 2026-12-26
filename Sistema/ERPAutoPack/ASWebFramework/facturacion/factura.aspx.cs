@@ -1,7 +1,6 @@
 ﻿using AntaresSoft;
 using AntaresSoft.ASWebFrameworkLib;
 using AntaresSoft.CatalogosSAT;
-using AntaresSoft.Inventarios;
 using AntaresSoft.Modulos;
 using ERPAutoPack.DataObjects.ASEntities;
 using ERPAutoPack.DataObjects.Exceptions;
@@ -156,11 +155,7 @@ namespace ASWebFramework.facturacion
 
         protected void btnGenerarCostosPendientes_Click(object sender, EventArgs e)
         {
-            if (GenerarCostosPendientes())
-            {
-                MessageBox.ShowDialog("Los gastos provenientes de remisión pendientes han sido generados");
-                ReadHeader();
-            }
+            
         }
 
         protected void btnCancelar_Click(object sender, EventArgs e)
@@ -291,7 +286,6 @@ namespace ASWebFramework.facturacion
         protected void ddlUnidadMedida_SelectedIndexChanged(object sender, EventArgs e)
         {
             GetClaveUnidad();
-            ConsultarProductoExistencia();
         }
 
         protected void ibtnAgregarUnidadMedida_Click(object sender, ImageClickEventArgs e)
@@ -328,7 +322,6 @@ namespace ASWebFramework.facturacion
 
         protected void ddlConsultaAlmacen_SelectedIndexChanged(object sender, EventArgs e)
         {
-            ConsultarProductoExistencia();
         }
 
         protected void btnSaveDetail_Click(object sender, EventArgs e)
@@ -422,17 +415,6 @@ namespace ASWebFramework.facturacion
                 string.Format("factura.aspx?id={0}", FacturaID)));
         }
 
-        protected void ProcesarInventarioControl_ProcesarInventario(object sender, EventArgs e)
-        {
-            if (ProcesarInventarioControl.AlmacenID == -1)
-                ShowErrorMessageBox("Selecciona el almacén para procesar el inventario", "ProcesarInventario");
-            else if (ProcesarInventario(ProcesarInventarioControl.AlmacenID))
-            {
-                ReadHeader();
-                MessageBox.ShowDialog("El inventario ha sido procesado correctamente");
-            }
-        }
-
         protected void MessageBox_ButtonClick(object sender, EventArgs e)
         {
             if (MessageBox.ButtonResponse == AntaresSoft.ASUserControls.ASMessageBox.ButtonResponses.Ok ||
@@ -456,18 +438,6 @@ namespace ASWebFramework.facturacion
                     case "DeleteCompRel":
                         if (DeleteCompRel(Convert.ToInt32(MessageBox.Value)))
                             ReadHeader();
-                        break;
-                    case "ProcesarInventario":
-                        InventarioParcial = false;
-                        ProcesarInventarioControl.Abrir(EmpresaID);
-                        break;
-                    case "InventarioParcial":
-                        InventarioParcial = true;
-                        if (ProcesarInventario(ProcesarInventarioControl.AlmacenID))
-                        {
-                            ReadHeader();
-                            MessageBox.ShowDialog("El inventario ha sido procesado parcialmente");
-                        }
                         break;
                 }
         }
@@ -522,16 +492,6 @@ namespace ASWebFramework.facturacion
 
                     ddlExportacion.DataSource = CatExportacion.GetCatalogo().OrderBy(e => e.Clave);
                     ddlExportacion.DataBind();
-
-                    ddlVendedor.DataSource = Vendedor.GetList(EmpresaID, true).OrderBy(v => v.Nombre);
-                    ddlVendedor.DataBind();
-
-                    ddlConsultaAlmacen.DataSource = Almacen.GetList(EmpresaID, addEmpty: true);
-                    ddlConsultaAlmacen.DataBind();
-                    if (ddlConsultaAlmacen.Items.FindByValue(Helper.AlmacenesIDs.Principal.ToString()) == null)
-                        ddlConsultaAlmacen.SelectedIndex = 0;
-                    else
-                        ddlConsultaAlmacen.SelectedValue = Helper.AlmacenesIDs.Principal.ToString();
                 }
 
                 if (string.IsNullOrEmpty(dataSourceName) || dataSourceName == "UnidadMedida")
@@ -661,7 +621,6 @@ namespace ASWebFramework.facturacion
 
                 // Leer datos del objeto
                 ReadOnly = factura.Guardado || !factura.EsEditable;
-                NoAgregarProductos = factura.InventarioParcial || factura.InventarioProcesado;
 
                 EmpresaID = factura.EmpresaID;
                 FacturaID = factura.ID;
@@ -723,16 +682,6 @@ namespace ASWebFramework.facturacion
                 lblUsoCFDI.Text = string.IsNullOrEmpty(factura.UsoCFDI) ? "" : CatUsoCFDI.GetCatalogo().GetDescripcionByClave(factura.UsoCFDI);
                 if (!string.IsNullOrEmpty(factura.UsoCFDI))
                     ddlUsoCfdi.SelectedValue = factura.UsoCFDI;
-                lblVendedor.Text = factura.VendedorNombre;
-                if (ddlVendedor.Items.FindByValue(factura.VendedorID.ToString()) != null)
-                    ddlVendedor.SelectedValue = factura.VendedorID.ToString();
-                else
-                    ddlVendedor.SelectedIndex = 0;
-                hfldOrdenCompraID.Value = factura.OrdenCompraID.ToString();
-                lblOrdenCompra.Text = factura.OrdenCompraFolio;
-                txbOrdenCompraFactura.Text = factura.OrdenCompraFolio;
-                hfldOrdenCompraFactura.Value = factura.OrdenCompraFolio;
-                //txbOrdenCompra.Text = factura.OrdenCompra;
                 lblTipoRelacion.Text = string.IsNullOrEmpty(factura.TipoRelacion) ? "" : CatTipoRelacion.GetCatalogo().GetDescripcionByClave(factura.TipoRelacion);
                 if (!string.IsNullOrEmpty(factura.TipoRelacion))
                     ddlTipoRelacion.SelectedValue = factura.TipoRelacion;
@@ -740,8 +689,6 @@ namespace ASWebFramework.facturacion
                 txbNota.Text = factura.Nota;
                 lblEstatus.Text = factura.Estatus.ToUpper();
                 lblEstatus.ForeColor = factura.Cancelado || factura.CancelacionPendiente ? Color.Red : Color.Green;
-                imgAplicarInventario.Visible = factura.AplicarInventario && !factura.InventarioProcesado;
-                imgInventarioProcesado.Visible = factura.AplicarInventario && factura.InventarioProcesado;
                 divDatosCancelacion.Visible = factura.Cancelado;
                 lblFechaCancelacion.Text = !factura.Cancelado ? "" : factura.FechaCancelacion.Value.ToString("dd/MMM/yyyy").ToUpper().Replace(".", "");
                 lblMotivoCancelacion.Text = factura.MotivoCancelacion;
@@ -785,8 +732,6 @@ namespace ASWebFramework.facturacion
                 btnAcuseCancelacion.Visible = factura.Timbrado && factura.Cancelado && !factura.CancelacionPendiente;
                 btnNotaCredito.Visible = factura.Timbrado;
                 //btnEnviar.Visible = factura.Timbrado;
-                btnProcesarInventario.Visible = !factura.Cancelado && factura.Timbrado && factura.AplicarInventario && !factura.InventarioProcesado;
-                btnGenerarCostosPendientes.Visible = !factura.Cancelado && factura.Guardado && !factura.Timbrado && (factura.InventarioParcial || factura.InventarioProcesado);
                 btnCancelar.Visible = !factura.Cancelado;
 
                 // Comprobantes relacionados
@@ -822,19 +767,6 @@ namespace ASWebFramework.facturacion
                     divComprobantesPago.Visible = true;
                     dlstComprobantesPago.DataSource = ComprobantePago.GetComprobantesPagoByFactura(factura.ID);
                     dlstComprobantesPago.DataBind();
-                }
-
-                // Gastos
-                divGastos.Visible = false;
-                if (factura.Timbrado || factura.InventarioParcial || factura.InventarioProcesado)
-                {
-                    var gastos = Gasto.GetFacturaGastos(factura.ID);
-                    if (gastos.Any())
-                    {
-                        divGastos.Visible = true;
-                        dlstGastos.DataSource = Views.GastoVistas.GetGastosVista(EmpresaID, gastos);
-                        dlstGastos.DataBind();
-                    }
                 }
 
                 divHeaderControls.Visible = !ReadOnly;
@@ -881,25 +813,6 @@ namespace ASWebFramework.facturacion
                 factura.LugarExpedicion = txbLugarExpedicion.Text;
                 factura.Exportacion = ddlExportacion.SelectedValue;
                 factura.UsoCFDI = ddlUsoCfdi.SelectedValue;
-                factura.VendedorID = Convert.ToInt32(ddlVendedor.SelectedValue);
-                factura.VendedorNombre = factura.Vendedor.Nombre;
-
-                if (string.IsNullOrWhiteSpace(txbOrdenCompraFactura.Text))
-                {
-                    factura.OrdenCompraID = -1;
-                    factura.OrdenCompraFolio = null;
-                }
-                else if (hfldOrdenCompraID.Value == "-1" || txbOrdenCompraFactura.Text != factura.OrdenCompraFolio)
-                {
-                    ordenCompra = OrdenCompra.GetRecibidoByNumero(EmpresaID, txbOrdenCompraFactura.Text, ClienteID);
-                    if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado)
-                        throw new ASSafeMessageException("Orden de compra no encontrada");
-                    else
-                    {
-                        factura.OrdenCompraID = ordenCompra.ID;
-                        factura.OrdenCompraFolio = ordenCompra.Numero;
-                    }
-                }
 
                 if (factura.TieneCFDIRelacionados)
                     factura.TipoRelacion = ddlTipoRelacion.SelectedValue;
@@ -1135,13 +1048,11 @@ namespace ASWebFramework.facturacion
                         ddlUnidadMedida.SelectedValue = detalle.UnidadMedidaID.ToString();
                     txbPrecioUnit.Text = detalle.PrecioUnitario.ToString("#,##0.####");
                     txbDescuento.Text = detalle.Descuento.ToString("#,##0.####");
-                    txbOrdenCompra.Text = detalle.OrdenCompra;
 
                     lblClaveProdServ.Text = detalle.ClaveProdServ;
                     lblClaveUnidad.Text = detalle.ClaveUnidad;
 
                     pnlDetail.Visible = true;
-                    SetReadOnlyDetailFields(detalle.InventarioProcesado);
                 }
                 else
                 {
@@ -1204,12 +1115,9 @@ namespace ASWebFramework.facturacion
                         detalle.UnidadMedida = ddlUnidadMedida.SelectedItem.Text;
                         detalle.PrecioUnitario = precio_unit;
                         detalle.Descuento = descuento;
-                        detalle.OrdenCompra = txbOrdenCompra.Text.Trim();
                         detalle.ClaveProdServ = lblClaveProdServ.Text;
                         detalle.ClaveUnidad = lblClaveUnidad.Text;
                         detalle.EsNota = false;
-
-                        detalle.AplicarInventario = producto == null ? false : producto.AplicarInventario;
                     }
                     else
                     {
@@ -1362,8 +1270,6 @@ namespace ASWebFramework.facturacion
 
                 ibtnAgregarUnidadMedida.Enabled = !producto.AplicarInventario;
                 divInventarios.Visible = producto.AplicarInventario;
-                if (producto.AplicarInventario)
-                    ConsultarProductoExistencia();
             }
             catch (Exception e)
             {
@@ -1478,87 +1384,6 @@ namespace ASWebFramework.facturacion
                     AbrirComprobante(notaCredito.TipoComprobante, notaCredito.ID);
                     break;
             }
-        }
-
-        private void ConsultarProductoExistencia()
-        {
-            double existencia;
-            UnidadMedida unidadMedida;
-            Producto producto;
-
-            if (ProductoID != -1 && ddlConsultaAlmacen.SelectedValue == "-1")
-            {
-                lblProductoExistencia.Text = "-";
-                lblProductoExistenciaUM.Text = "";
-                lblProductoExistencia.ForeColor = Color.Red;
-            }
-            else if (ProductoID != -1)
-            {
-                producto = new Producto(ProductoID);
-                unidadMedida = producto.UnidadMedidaSalida;
-                if (producto.AplicarInventario)
-                {
-                    existencia = ASInventarios.GetCantidadEnExistencia(producto,
-                        new Almacen(ddlConsultaAlmacen.SelectedValue),
-                        null,
-                        unidadMedida.ID);
-
-                    lblProductoExistencia.Text = existencia.ToString("#,##0.##");
-                    lblProductoExistenciaUM.Text = unidadMedida.Abreviacion;
-                    lblProductoExistencia.ForeColor = existencia <= 0 ? Color.Red : Color.Green;
-                }
-            }
-        }
-
-        private bool ProcesarInventario(int almacenId)
-        {
-            Factura factura;
-
-            try
-            {
-                factura = new Factura(FacturaID);
-                factura.Procesar(almacenId, procesarSoloConStock: InventarioParcial);
-
-                return true;
-            }
-            catch (ASInventarioNoToStockException)
-            {
-                MessageBox.ShowDialog("InventarioParcial", @"Uno o mas productos en la factura no cuenta con suficiente existencia en inventario.<br /><br />
-                    ¿Deseas procesar el inventario parcialmente?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.YesNo);
-            }
-            catch (ASSafeMessageException e)
-            {
-                ShowErrorMessageBox(e.Message);
-            }
-            catch (Exception e)
-            {
-                this.SetPageErrorMessage(AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar procesar el inventario"));
-            }
-
-            return false;
-        }
-
-        private bool GenerarCostosPendientes()
-        {
-            Factura factura;
-
-            try
-            {
-                factura = new Factura(FacturaID);
-                factura.GenerarCostosPendientes();
-
-                return true;
-            }
-            catch (ASSafeMessageException e)
-            {
-                ShowErrorMessageBox(e.Message);
-            }
-            catch (Exception e)
-            {
-                this.SetPageErrorMessage(AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar generar los gastos pendientes"));
-            }
-
-            return false;
         }
 
         private void AbrirComprobante(string tipoComprobante, int id)

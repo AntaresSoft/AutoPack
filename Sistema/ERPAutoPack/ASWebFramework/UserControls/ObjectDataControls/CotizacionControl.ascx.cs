@@ -179,9 +179,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             {
                 ddlMoneda.DataSource = Moneda.GetList(true).OrderBy(m => m.Clave);
                 ddlMoneda.DataBind();
-
-                ddlVendedor.DataSource = Vendedor.GetList(EmpresaInfo.EmpresaID, true).OrderBy(v => v.Nombre);
-                ddlVendedor.DataBind();
             }
             catch (Exception e)
             {
@@ -224,7 +221,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             lblTelefono.Text = "";
             lblCorreo.Text = "";
             lblCreadoPor.Text = new AppUser(UserInfo.UserID).Name;
-            txbDescripcion.Text = "";
             if (ddlMoneda.Items.FindByText(MonedaLocal) != null)
                 ddlMoneda.SelectedValue = ddlMoneda.Items.FindByText(MonedaLocal).Value;
             else
@@ -232,11 +228,8 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             txbTipoCambio.Text = "1";
             txbTipoCambio.Enabled = false;
             txbImpuesto.Text = (EmpresaDatosFiscales.GetIVAPorcByEmpresaID(EmpresaID) * 100).ToString("0.##");
-            txbVigencia.Text = "";
             txbTiempoEntrega.Text = "";
             txbTerminosPago.Text = "";
-            txbCondicionesEntrega.Text = "";
-            ddlVendedor.SelectedIndex = 0;
         }
 
         private void SetEmpresa(int empresaId)
@@ -319,20 +312,17 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     cliente_contacto_id = clienteContacto.ID;
                 }
 
-                cotizacion = new Cotizacion();
-                cotizacion.EmpresaID = EmpresaID;
-                cotizacion.ClienteID = ClienteID;
-                cotizacion.Descripcion = txbDescripcion.Text;
-                cotizacion.ImpuestoPorc = impuesto;
-                cotizacion.MonedaID = moneda_id;
-                cotizacion.TipoCambio = tipo_cambio;
-                cotizacion.ClienteContactoID = cliente_contacto_id;
-                cotizacion.Vigencia = txbVigencia.Text;
-                cotizacion.TiempoEntrega = txbTiempoEntrega.Text;
-                cotizacion.TerminosPago = txbTerminosPago.Text;
-                cotizacion.CondicionesEntrega = txbCondicionesEntrega.Text;
-                cotizacion.VendedorID = Convert.ToInt32(ddlVendedor.SelectedValue);
-                cotizacion.RepresentanteVentas = cotizacion.Vendedor.Nombre;
+                cotizacion = new Cotizacion()
+                {
+                    EmpresaID = EmpresaID,
+                    ClienteID = ClienteID,
+                    ImpuestoPorc = impuesto,
+                    MonedaID = moneda_id,
+                    TipoCambio = tipo_cambio,
+                    ClienteContactoID = cliente_contacto_id,
+                    TiempoEntrega = txbTiempoEntrega.Text,
+                    TerminosPago = txbTerminosPago.Text
+                };
                 cotizacion.Save();
 
                 CotizacionID = cotizacion.ID;
@@ -432,7 +422,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             pnlCrear.Visible = true;
 
             LeerCliente();
-            txbDescripcion.Focus();
+            BuscarClienteContacto.Focus();
         }
 
         public void SeleccionarClienteContacto(int id)

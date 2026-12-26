@@ -30,12 +30,6 @@ namespace ASWebFramework
 
             if (Notificaciones.FacturasVencimientoPago(EmpresaInfo.EmpresaID, out notificacionCount))
                 appMenuControl.SetNotificationCount(notificacionCount, "OperRepFacturasPago");
-
-            if (Notificaciones.CuentasPorPagarVencimientoPago(EmpresaInfo.EmpresaID, out notificacionCount))
-                appMenuControl.SetNotificationCount(notificacionCount, "OperCuentasPagar");
-
-            if (Notificaciones.InventarioBajoMinimo(EmpresaInfo.EmpresaID, out notificacionCount))
-                appMenuControl.SetNotificationCount(notificacionCount, "InvBajoMinimo");
         }
 
         public static void CorrerProcesosDiarios()
@@ -122,21 +116,6 @@ namespace ASWebFramework
             }
 
             return newInstanceObj;
-        }
-
-        public static class AlmacenesIDs
-        {
-            public static int Principal
-            {
-                get => SysSetting.GetSettingValueByKey<int>(LocalConstants.SettingsKeys.Almacenes.Principal, -1);
-                set
-                {
-                    SysSetting setting;
-                    setting = new SysSetting();
-                    setting.SetSettingValueByKey(LocalConstants.SettingsKeys.Almacenes.Principal, value.ToString());
-                    setting.Save();
-                }
-            }
         }
 
         public static class Facturacion

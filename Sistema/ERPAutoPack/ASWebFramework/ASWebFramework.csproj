@@ -101,13 +101,11 @@
     <Content Include="admin\system_configuration.aspx" />
     <Content Include="admin\system_log.aspx" />
     <Content Include="admin\users.aspx" />
-    <Content Include="catalogos\almacenes.aspx" />
     <Content Include="catalogos\clientes.aspx" />
     <Content Include="catalogos\default.aspx" />
     <Content Include="catalogos\productos.aspx" />
     <Content Include="catalogos\proveedores.aspx" />
     <Content Include="catalogos\unidades_medida.aspx" />
-    <Content Include="catalogos\vendedores.aspx" />
     <Content Include="configuracion_inicial.aspx" />
     <Content Include="configuration\default.aspx" />
     <Content Include="configuration\empresa.aspx" />
@@ -117,21 +115,12 @@
     <Content Include="configuration\terminos_condiciones.aspx" />
     <Content Include="cotizaciones\cotizacion.aspx" />
     <Content Include="cotizaciones\default.aspx" />
-    <Content Include="cuentas_pagar\default.aspx" />
     <Content Include="facturacion\comprobante_pago.aspx" />
     <Content Include="facturacion\default.aspx" />
     <Content Include="facturacion\factura.aspx" />
     <Content Include="facturacion\facturas_pago_pendiente.aspx" />
     <Content Include="facturacion\invoice.aspx" />
     <Content Include="facturacion\nota_credito.aspx" />
-    <Content Include="gastos\default.aspx" />
-    <Content Include="inventario\default.aspx" />
-    <Content Include="inventario\entradas.aspx" />
-    <Content Include="inventario\entrada_detalle.aspx" />
-    <Content Include="inventario\inventario.aspx" />
-    <Content Include="inventario\productos_bajo_minimo.aspx" />
-    <Content Include="inventario\salidas.aspx" />
-    <Content Include="inventario\salida_detalle.aspx" />
     <Content Include="operaciones\default.aspx" />
     <Content Include="default.aspx" />
     <Content Include="EmailTemplates\PruebaEmailTemplateHTML.html" />
@@ -148,17 +137,11 @@
     <Content Include="logout.aspx" />
     <Content Include="NoAccess.aspx" />
     <Content Include="NoAccessExtern.aspx" />
-    <Content Include="oportunidades\default.aspx" />
-    <Content Include="oportunidades\oportunidad.aspx" />
     <Content Include="options\default.aspx" />
     <Content Include="options\user_profile.aspx" />
     <Content Include="ordenes_compra\default.aspx" />
     <Content Include="ordenes_compra\orden_compra.aspx" />
-    <Content Include="remisiones\default.aspx" />
-    <Content Include="remisiones\remision.aspx" />
     <Content Include="reportes\default.aspx" />
-    <Content Include="reportes\rep_hist_ventas.aspx" />
-    <Content Include="reportes\rep_ordenes_compra.aspx" />
     <Content Include="resources\css\antaressoft.css" />
     <Content Include="resources\css\as_framework_panels.css" />
     <Content Include="resources\css\as_usercontrols.css" />
@@ -303,9 +286,7 @@
     <Content Include="UserControls\CustomControls\CustomTemplateControl.ascx" />
     <Content Include="UserControls\CustomControls\GeneradorReportesControl.ascx" />
     <Content Include="UserControls\CustomControls\PanelComentariosControl.ascx" />
-    <Content Include="UserControls\CustomControls\ProcesarInventarioControl.ascx" />
     <Content Include="UserControls\CustomControls\ProductoUnidadesMedidaControl.ascx" />
-    <Content Include="UserControls\CustomControls\RecibirOrdenCompraConFacturaControl.ascx" />
     <Content Include="UserControls\CustomControls\SeleccionarClienteControl.ascx" />
     <Content Include="UserControls\CustomControls\SeleccionarProductoControl.ascx" />
     <Content Include="UserControls\CustomControls\SeleccionarProveedorControl.ascx" />
@@ -315,16 +296,12 @@
     <Content Include="UserControls\ObjectDataControls\ClienteControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ComprobanteCFDIControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\CotizacionControl.ascx" />
-    <Content Include="UserControls\ObjectDataControls\CuentaPagarControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\DireccionControl.ascx" />
-    <Content Include="UserControls\ObjectDataControls\GastoControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ObjectDataTemplateControl.ascx" />
-    <Content Include="UserControls\ObjectDataControls\OportunidadControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\OrdenCompraControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\OrdenCompraRecibidaControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ProductoControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ProveedorControl.ascx" />
-    <Content Include="UserControls\ObjectDataControls\RemisionControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\TerminosCondicionesControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\UnidadMedidaControl.ascx" />
     <Content Include="user_setup.aspx" />
@@ -368,13 +345,6 @@
     <Compile Include="admin\users.aspx.designer.cs">
       <DependentUpon>users.aspx</DependentUpon>
     </Compile>
-    <Compile Include="catalogos\almacenes.aspx.cs">
-      <DependentUpon>almacenes.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="catalogos\almacenes.aspx.designer.cs">
-      <DependentUpon>almacenes.aspx</DependentUpon>
-    </Compile>
     <Compile Include="catalogos\clientes.aspx.cs">
       <DependentUpon>clientes.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -409,13 +379,6 @@
     </Compile>
     <Compile Include="catalogos\unidades_medida.aspx.designer.cs">
       <DependentUpon>unidades_medida.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="catalogos\vendedores.aspx.cs">
-      <DependentUpon>vendedores.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="catalogos\vendedores.aspx.designer.cs">
-      <DependentUpon>vendedores.aspx</DependentUpon>
     </Compile>
     <Compile Include="Classes\Constants.cs" />
     <Compile Include="Classes\Emails.cs" />
@@ -497,13 +460,6 @@
     <Compile Include="cotizaciones\default.aspx.designer.cs">
       <DependentUpon>default.aspx</DependentUpon>
     </Compile>
-    <Compile Include="cuentas_pagar\default.aspx.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="cuentas_pagar\default.aspx.designer.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-    </Compile>
     <Compile Include="facturacion\comprobante_pago.aspx.cs">
       <DependentUpon>comprobante_pago.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -545,62 +501,6 @@
     </Compile>
     <Compile Include="facturacion\nota_credito.aspx.designer.cs">
       <DependentUpon>nota_credito.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="gastos\default.aspx.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="gastos\default.aspx.designer.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\default.aspx.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\default.aspx.designer.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\entradas.aspx.cs">
-      <DependentUpon>entradas.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\entradas.aspx.designer.cs">
-      <DependentUpon>entradas.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\entrada_detalle.aspx.cs">
-      <DependentUpon>entrada_detalle.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\entrada_detalle.aspx.designer.cs">
-      <DependentUpon>entrada_detalle.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\inventario.aspx.cs">
-      <DependentUpon>inventario.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\inventario.aspx.designer.cs">
-      <DependentUpon>inventario.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\productos_bajo_minimo.aspx.cs">
-      <DependentUpon>productos_bajo_minimo.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\productos_bajo_minimo.aspx.designer.cs">
-      <DependentUpon>productos_bajo_minimo.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\salidas.aspx.cs">
-      <DependentUpon>salidas.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\salidas.aspx.designer.cs">
-      <DependentUpon>salidas.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="inventario\salida_detalle.aspx.cs">
-      <DependentUpon>salida_detalle.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="inventario\salida_detalle.aspx.designer.cs">
-      <DependentUpon>salida_detalle.aspx</DependentUpon>
     </Compile>
     <Compile Include="operaciones\default.aspx.cs">
       <DependentUpon>default.aspx</DependentUpon>
@@ -689,20 +589,6 @@
     <Compile Include="NoAccessExtern.aspx.designer.cs">
       <DependentUpon>NoAccessExtern.aspx</DependentUpon>
     </Compile>
-    <Compile Include="oportunidades\default.aspx.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="oportunidades\default.aspx.designer.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="oportunidades\oportunidad.aspx.cs">
-      <DependentUpon>oportunidad.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="oportunidades\oportunidad.aspx.designer.cs">
-      <DependentUpon>oportunidad.aspx</DependentUpon>
-    </Compile>
     <Compile Include="options\default.aspx.cs">
       <DependentUpon>default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -732,40 +618,12 @@
       <DependentUpon>orden_compra.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="remisiones\default.aspx.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="remisiones\default.aspx.designer.cs">
-      <DependentUpon>default.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="remisiones\remision.aspx.cs">
-      <DependentUpon>remision.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="remisiones\remision.aspx.designer.cs">
-      <DependentUpon>remision.aspx</DependentUpon>
-    </Compile>
     <Compile Include="reportes\default.aspx.cs">
       <DependentUpon>default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="reportes\default.aspx.designer.cs">
       <DependentUpon>default.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="reportes\rep_hist_ventas.aspx.cs">
-      <DependentUpon>rep_hist_ventas.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="reportes\rep_hist_ventas.aspx.designer.cs">
-      <DependentUpon>rep_hist_ventas.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="reportes\rep_ordenes_compra.aspx.cs">
-      <DependentUpon>rep_ordenes_compra.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="reportes\rep_ordenes_compra.aspx.designer.cs">
-      <DependentUpon>rep_ordenes_compra.aspx</DependentUpon>
     </Compile>
     <Compile Include="security\default.aspx.cs">
       <DependentUpon>default.aspx</DependentUpon>
@@ -1026,26 +884,12 @@
     <Compile Include="UserControls\CustomControls\PanelComentariosControl.ascx.designer.cs">
       <DependentUpon>PanelComentariosControl.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\CustomControls\ProcesarInventarioControl.ascx.cs">
-      <DependentUpon>ProcesarInventarioControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\CustomControls\ProcesarInventarioControl.ascx.designer.cs">
-      <DependentUpon>ProcesarInventarioControl.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\CustomControls\ProductoUnidadesMedidaControl.ascx.cs">
       <DependentUpon>ProductoUnidadesMedidaControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="UserControls\CustomControls\ProductoUnidadesMedidaControl.ascx.designer.cs">
       <DependentUpon>ProductoUnidadesMedidaControl.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\CustomControls\RecibirOrdenCompraConFacturaControl.ascx.cs">
-      <DependentUpon>RecibirOrdenCompraConFacturaControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\CustomControls\RecibirOrdenCompraConFacturaControl.ascx.designer.cs">
-      <DependentUpon>RecibirOrdenCompraConFacturaControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\CustomControls\SeleccionarClienteControl.ascx.cs">
       <DependentUpon>SeleccionarClienteControl.ascx</DependentUpon>
@@ -1110,13 +954,6 @@
     <Compile Include="UserControls\ObjectDataControls\CotizacionControl.ascx.designer.cs">
       <DependentUpon>CotizacionControl.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ObjectDataControls\CuentaPagarControl.ascx.cs">
-      <DependentUpon>CuentaPagarControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\CuentaPagarControl.ascx.designer.cs">
-      <DependentUpon>CuentaPagarControl.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\ObjectDataControls\DireccionControl.ascx.cs">
       <DependentUpon>DireccionControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1124,26 +961,12 @@
     <Compile Include="UserControls\ObjectDataControls\DireccionControl.ascx.designer.cs">
       <DependentUpon>DireccionControl.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ObjectDataControls\GastoControl.ascx.cs">
-      <DependentUpon>GastoControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\GastoControl.ascx.designer.cs">
-      <DependentUpon>GastoControl.ascx</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\ObjectDataControls\ObjectDataTemplateControl.ascx.cs">
       <DependentUpon>ObjectDataTemplateControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\ObjectDataTemplateControl.ascx.designer.cs">
       <DependentUpon>ObjectDataTemplateControl.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\OportunidadControl.ascx.cs">
-      <DependentUpon>OportunidadControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\OportunidadControl.ascx.designer.cs">
-      <DependentUpon>OportunidadControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\OrdenCompraControl.ascx.cs">
       <DependentUpon>OrdenCompraControl.ascx</DependentUpon>
@@ -1172,13 +995,6 @@
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\ProveedorControl.ascx.designer.cs">
       <DependentUpon>ProveedorControl.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\RemisionControl.ascx.cs">
-      <DependentUpon>RemisionControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\RemisionControl.ascx.designer.cs">
-      <DependentUpon>RemisionControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\TerminosCondicionesControl.ascx.cs">
       <DependentUpon>TerminosCondicionesControl.ascx</DependentUpon>

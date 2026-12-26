@@ -11,7 +11,6 @@
 <%@ Register Src="~/UserControls/CustomControls/AgregarPagoFacturaControl.ascx" TagPrefix="uc1" TagName="AgregarPagoFacturaControl" %>
 <%@ Register Src="~/UserControls/CustomControls/SeleccionarClienteControl.ascx" TagPrefix="uc1" TagName="SeleccionarClienteControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ClienteControl.ascx" TagPrefix="uc1" TagName="ClienteControl" %>
-<%@ Register Src="~/UserControls/CustomControls/ProcesarInventarioControl.ascx" TagPrefix="AntaresSoft" TagName="ProcesarInventarioControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
 </asp:Content>
@@ -63,7 +62,6 @@
                 <uc1:SeleccionarClienteControl runat="server" ID="SeleccionarClienteControl" OnClienteSeleccionado="SeleccionarClienteControl_ClienteSeleccionado" 
                     OnNuevoCliente="SeleccionarClienteControl_NuevoCliente" />
                 <uc1:ClienteControl runat="server" ID="ClienteControl" OnSaved="ClienteControl_Saved" OnCanceled="ClienteControl_Canceled" />
-                <AntaresSoft:ProcesarInventarioControl runat="server" ID="ProcesarInventarioControl" OnProcesarInventario="ProcesarInventarioControl_ProcesarInventario" />
                 <AntaresSoft:UnidadMedidaControl runat="server" ID="UnidadMedidaControl" OnUpdated="UnidadMedidaControl_Updated" />
                 <asp:Panel ID="pnlHeader" runat="server" CssClass="as-data-header comprobanteEncabezado" DefaultButton="btnSaveHeader">
                     <div class="as-data-area">

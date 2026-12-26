@@ -103,7 +103,7 @@ namespace ASWebFramework.ordenes_compra
 
         protected void btnRecibir_Click(object sender, EventArgs e)
         {
-            RecibirOrdenCompraConFacturaControl.AbrirConOrdenCompra(OrdenCompraID);
+            
         }
 
         protected void btnCancelar_Click(object sender, EventArgs e)
@@ -130,16 +130,6 @@ namespace ASWebFramework.ordenes_compra
         protected void ProductoControl_Saved(object sender, EventArgs e)
         {
             SeleccionarProducto(new Producto(ProductoControl.ProductoID));
-        }
-
-        protected void RecibirOrdenCompraConFacturaControl_Recibido(object sender, EventArgs e)
-        {
-            ReadHeader();
-        }
-
-        protected void RecibirOrdenCompraConFacturaControl_Error(object sender, EventArgs e)
-        {
-            this.SetPageErrorMessage(RecibirOrdenCompraConFacturaControl.ErrorMessage);
         }
 
         #region Header
@@ -516,7 +506,7 @@ namespace ASWebFramework.ordenes_compra
                 }
 
                 ordenCompra = new OrdenCompra(OrdenCompraID);
-                if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado || ordenCompra.TipoOrdenCompra != OrdenCompra.TiposOrdenCompra.Emitido)
+                if (ordenCompra == null || ordenCompra.NotSet || ordenCompra.Borrado)
                     ReturnPage();
 
                 // Leer datos del objeto
@@ -528,7 +518,6 @@ namespace ASWebFramework.ordenes_compra
                 lblFecha.Text = AppUtilities.GetFechaEspanol(ordenCompra.Fecha);
                 lblEstatus.Text = ordenCompra.Estatus.ToUpper();
                 lblEstatus.ForeColor = ordenCompra.Cancelado ? Color.Red :
-                    ordenCompra.Recibido ? Color.Green : ordenCompra.RecibidoParcial ? Color.FromArgb(203, 203, 9) :
                     ordenCompra.Aprobado || ordenCompra.Guardado ? new Color() : Color.FromArgb(203, 203, 9);
                 imgAprobado.Visible = ordenCompra.Aprobado;
                 hfldProveedorCorreo.Value = ordenCompra.Proveedor.Direccion.Correo;
@@ -548,10 +537,6 @@ namespace ASWebFramework.ordenes_compra
                 else
                     ddlDireccionEnvio.SelectedIndex = 0;
 
-                lblTerminosPago.Text = ordenCompra.TerminosPago;
-                txbTerminosPago.Text = ordenCompra.TerminosPago;
-                lblTotalRecibido.Text = ordenCompra.TotalRecibido.ToString("#,##0.00");
-                lblSaldoPorRecibir.Text = ordenCompra.SaldoPorRecibir.ToString("#,##0.00");
                 lblCreadoPor.Text = ordenCompra.RegistryHeader.CreadoPor.Name;
                 lblCanceladoPor.Text = ordenCompra.CanceladoPor.Name;
                 lblFechaCancelado.Text = ordenCompra.FechaCancelado == null ? "-" : AppUtilities.GetFechaEspanol(ordenCompra.FechaCancelado.Value);
@@ -559,12 +544,6 @@ namespace ASWebFramework.ordenes_compra
 
                 if (!IsPostBack)
                     BuscarClienteInline.Inicializar(EmpresaID);
-                lblOrdenCompraRelacionadaCliente.Text = ordenCompra.OrdenCompraRelacionada?.Cliente.Nombre;
-                BuscarClienteInline.Seleccionar(ordenCompra.OrdenCompraRelacionadaID == -1 ? -1 : ordenCompra.OrdenCompraRelacionada.ClienteID);
-                lblOrdenCompraRelacionada.Text = ordenCompra.OrdenCompraRelacionada?.Numero;
-                txbOrdenCompraRelacionada.Text = ordenCompra.OrdenCompraRelacionada?.Numero;
-                hfldOrdenCompraRelacionadaID.Value = ordenCompra.OrdenCompraRelacionadaID.ToString();
-                hfldPrevOrdenCompraRelacionadaNumero.Value = ordenCompra.OrdenCompraRelacionada?.Numero;
 
                 lblNota.Text = Helper.FixTextoSaltoLinea(ordenCompra.Nota);
                 txbNota.Text = ordenCompra.Nota;
@@ -604,7 +583,6 @@ namespace ASWebFramework.ordenes_compra
                 btnGuardar.Visible = !ReadOnly;
                 btnEditar.Visible = ordenCompra.Guardado && !ordenCompra.Aprobado && !ordenCompra.Cancelado;
                 btnRecibir.Visible = ordenCompra.Guardado && !ordenCompra.Cancelado;
-                btnRecibir.Enabled = !ordenCompra.Recibido;
                 btnCancelar.Visible = !ordenCompra.Cancelado;
 
                 divTipoCambio.Visible = ordenCompra.Moneda.Clave != MonedaLocal;
@@ -615,10 +593,6 @@ namespace ASWebFramework.ordenes_compra
 
                 // Leer comentarios
                 PanelComentariosControl.LoadComentarios(ordenCompra);
-
-                // Facturas del proveedor
-                dlstFacturasProveedor.DataSource = ordenCompra.FacturasProveedor;
-                dlstFacturasProveedor.DataBind();
 
                 // Archios
                 GetArchivos(ordenCompra);
@@ -655,7 +629,7 @@ namespace ASWebFramework.ordenes_compra
         private bool SaveHeader()
         {
             int proveedor_contacto_id;
-            OrdenCompra ordenCompra, ordenCompraCliente;
+            OrdenCompra ordenCompra;
             ProveedorContacto proveedorContacto;
 
             if (ReadOnly)
@@ -666,19 +640,6 @@ namespace ASWebFramework.ordenes_compra
                 ordenCompra = new OrdenCompra(OrdenCompraID);
                 if (ordenCompra == null || ordenCompra.NotSet)
                     return false;
-
-                if (string.IsNullOrWhiteSpace(txbOrdenCompraRelacionada.Text))
-                    hfldOrdenCompraRelacionadaID.Value = "-1";
-                else if (hfldOrdenCompraRelacionadaID.Value == "-1" && BuscarClienteInline.ClienteID == -1)
-                    throw new ASSafeMessageException("Seleccione el cliente para poder agregar la orden de compra relacionada");
-                else if (txbOrdenCompraRelacionada.Text != hfldPrevOrdenCompraRelacionadaNumero.Value)
-                {
-                    ordenCompraCliente = OrdenCompra.GetRecibidoByNumero(EmpresaID, txbOrdenCompraRelacionada.Text, BuscarClienteInline.ClienteID);
-                    if (ordenCompraCliente == null || ordenCompraCliente.NotSet || ordenCompraCliente.Borrado)
-                        throw new ASSafeMessageException("Orden de compra relacionada no encontrada");
-                    else
-                        hfldOrdenCompraRelacionadaID.Value = ordenCompraCliente.ID.ToString();
-                }
 
                 // Crear contacto
                 proveedor_contacto_id = BuscarProveedorContacto.ProveedorContactoID;
@@ -694,8 +655,6 @@ namespace ASWebFramework.ordenes_compra
                 ordenCompra.Descripcion = txbDescripcion.Text;
                 ordenCompra.ProveedorContactoID = proveedor_contacto_id;
                 ordenCompra.DireccionEnvioID = Convert.ToInt32(ddlDireccionEnvio.SelectedValue) == ordenCompra.Empresa.DireccionID ? -1 : Convert.ToInt32(ddlDireccionEnvio.SelectedValue);
-                ordenCompra.TerminosPago = txbTerminosPago.Text;
-                ordenCompra.OrdenCompraRelacionadaID = Convert.ToInt32(hfldOrdenCompraRelacionadaID.Value);
                 ordenCompra.Nota = txbNota.Text;
                 ordenCompra.MonedaID = Convert.ToInt32(ddlMoneda.SelectedValue);
                 ordenCompra.TipoCambio = txbTipoCambio.Text == "" ? 1 : Convert.ToDouble(txbTipoCambio.Text);
@@ -907,8 +866,6 @@ namespace ASWebFramework.ordenes_compra
                     detalle.UnidadMedidaID = Convert.ToInt32(ddlUnidadMedida.SelectedValue);
                     detalle.UnidadMedida = ddlUnidadMedida.SelectedItem.Text;
                     detalle.PrecioUnitario = precio_unit;
-
-                    detalle.AplicarInventario = producto == null ? false : producto.AplicarInventario;
                 }
                 else
                 {
@@ -1056,7 +1013,6 @@ namespace ASWebFramework.ordenes_compra
             {
                 if (id == -1)
                     return false;
-                OrdenCompraFactura.Delete(id);
 
                 return true;
             }

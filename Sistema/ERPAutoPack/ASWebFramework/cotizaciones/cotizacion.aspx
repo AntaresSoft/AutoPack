@@ -78,15 +78,6 @@
                         </div>
                         <div class="as-field">
                         </div>
-                        <div class="as-field descripcion">
-                            <div class="as-label">Descripción:</div>
-                            <div class="as-value">
-                                <asp:Label ID="lblDescripcion" runat="server"></asp:Label>
-                                <asp:TextBox ID="txbDescripcion" runat="server" MaxLength="255"></asp:TextBox>
-                                <asp:RequiredFieldValidator ID="rfvDescripcion" runat="server" ControlToValidate="txbDescripcion" Display="Dynamic" SetFocusOnError="True"
-                                    ErrorMessage="Ingresa una descripción para la cotización" CssClass="as-error-message" ValidationGroup="Header"></asp:RequiredFieldValidator>
-                            </div>
-                        </div>
                         <div class="as-field contacto">
                             <div class="as-label">Contacto:</div>
                             <div class="as-value">
@@ -94,22 +85,8 @@
                                 <AntaresSoft:BuscarClienteContacto runat="server" ID="BuscarClienteContacto" />
                             </div>
                         </div>
-                        <div class="as-field contacto">
-                            <div class="as-label">Representante de Ventas:</div>
-                            <div class="as-value">
-                                <asp:Label ID="lblRepresentanteVentas" runat="server"></asp:Label>
-                                <asp:DropDownList ID="ddlVendedor" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList>
-                            </div>
-                        </div>
                         <div class="as-data-spacer"></div>
                         <div class="as-header-row">
-                            <div class="as-field vigencia">
-                                <div class="as-label">Vigencia:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblVigencia" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txbVigencia" runat="server" MaxLength="50"></asp:TextBox>
-                                </div>
-                            </div>
                             <div class="as-field tiempo-entrega">
                                 <div class="as-label">Tiempo de entrega:</div>
                                 <div class="as-value">
@@ -122,13 +99,6 @@
                                 <div class="as-value">
                                     <asp:Label ID="lblTerminosPago" runat="server"></asp:Label>
                                     <asp:TextBox ID="txbTerminosPago" runat="server" MaxLength="50"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="as-field condiciones-entrega">
-                                <div class="as-label">Condiciones de entrega:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblCondicionesEntrega" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txbCondicionesEntrega" runat="server" MaxLength="50"></asp:TextBox>
                                 </div>
                             </div>
                         </div>

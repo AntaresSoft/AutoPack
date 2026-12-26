@@ -52,16 +52,32 @@
                             </div>
                         </div>
                         <div class="as-field folio-serie">
-                            <div class="as-label">Remisiones:</div>
+                            <div class="as-label">Cotizaciones:</div>
                             <div class="as-value">
                                 <div class="folios-serie">
-                                    <asp:TextBox ID="txbRemisionesSerie" runat="server" MaxLength="10"></asp:TextBox>
+                                    <asp:TextBox ID="txbCotizacionesSerie" runat="server" MaxLength="10"></asp:TextBox>
                                     <div class="as-input-notes">Serie</div>
                                 </div>
                                 <div class="folios-numero">
-                                    <asp:TextBox ID="txbRemisiones" runat="server"></asp:TextBox>
+                                    <asp:TextBox ID="txbCotizaciones" runat="server"></asp:TextBox>
                                     <div class="as-input-notes">Siguiente folio</div>
-                                    <asp:RegularExpressionValidator ID="revRemisiones" runat="server" ControlToValidate="txbRemisiones" Display="Dynamic" SetFocusOnError="True" 
+                                    <asp:RegularExpressionValidator ID="revCotizaciones" runat="server" ControlToValidate="txbCotizaciones" Display="Dynamic" SetFocusOnError="True" 
+                                        ErrorMessage="Valor inválido" CssClass="as-error-message" ValidationGroup="Folios"
+                                        ValidationExpression="\d*" ></asp:RegularExpressionValidator>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="as-field folio-serie">
+                            <div class="as-label">Ordenes de Compra:</div>
+                            <div class="as-value">
+                                <div class="folios-serie">
+                                    <asp:TextBox ID="txbOrdenesCompraSerie" runat="server" MaxLength="10"></asp:TextBox>
+                                    <div class="as-input-notes">Serie</div>
+                                </div>
+                                <div class="folios-numero">
+                                    <asp:TextBox ID="txbOrdenesCompra" runat="server"></asp:TextBox>
+                                    <div class="as-input-notes">Siguiente folio</div>
+                                    <asp:RegularExpressionValidator ID="revOrdenesCompra" runat="server" ControlToValidate="txbOrdenesCompra" Display="Dynamic" SetFocusOnError="True" 
                                         ErrorMessage="Valor inválido" CssClass="as-error-message" ValidationGroup="Folios"
                                         ValidationExpression="\d*" ></asp:RegularExpressionValidator>
                                 </div>

@@ -9,9 +9,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
     public class ControlFolio : ASEObject
     {
         #region Public Enumerators
-        public enum TipoFolio { None, Clientes, Proveedores, Cotizaciones, OrdenesCompra, Gastos, Factura, NotaCredito, ComprobantePago, ReciboNomina, ComprobanteTraslado,
-            Entrada, Salida, ConteoCiclico, Remisiones, Oportunidades
-        }
+        public enum TipoFolio { None, Clientes, Proveedores, Cotizaciones, OrdenesCompra, Factura, NotaCredito, ComprobantePago, ReciboNomina, ComprobanteTraslado }
         #endregion
 
         #region Private Fields

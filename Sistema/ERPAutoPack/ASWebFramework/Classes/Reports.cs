@@ -162,7 +162,6 @@ namespace ASWebFramework
             reporte.AddColumna("Número", 60, 20, Reporte.AlineacionCelda.Centro);
             reporte.AddColumna("Fecha", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
             reporte.AddColumna("Cliente", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Vendedor", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
             reporte.AddColumna("Descripción", 150, 70, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
             reporte.AddColumna("Total", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
             reporte.AddColumna("Moneda", 20, 6, Reporte.AlineacionCelda.Centro, tituloVisible: false);
@@ -175,7 +174,6 @@ namespace ASWebFramework
                 reporte.AddRenglonColumna(cotizacion.Numero);
                 reporte.AddRenglonColumna(cotizacion.Fecha.ToString(AppConstants.StringFormats.GenericDateFormat));
                 reporte.AddRenglonColumna(cotizacion.ClienteNombre ?? "");
-                reporte.AddRenglonColumna(cotizacion.VendedorNombre ?? "");
                 reporte.AddRenglonColumna(cotizacion.Descripcion ?? "");
                 reporte.AddRenglonColumna(cotizacion.Total.ToString("#,##0.00##"));
                 reporte.AddRenglonColumna(cotizacion.MonedaClave ?? "");
@@ -184,7 +182,7 @@ namespace ASWebFramework
 
             return reporte;
         }
-        public static Reporte GetReporteOrdenesCompra(List<OrdenCompra> ordenesCompra, bool emitidos)
+        public static Reporte GetReporteOrdenesCompra(List<OrdenCompra> ordenesCompra)
         {
             int empresaId;
             Reporte reporte;
@@ -196,13 +194,10 @@ namespace ASWebFramework
             // Agregar columnas
             reporte.AddColumna("Número", 60, 20, Reporte.AlineacionCelda.Centro);
             reporte.AddColumna("Fecha", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna(emitidos ? "Proveedor" : "Cliente", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            if (emitidos)
-                reporte.AddColumna("Descripción", 150, 70, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
+            reporte.AddColumna("Proveedor", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
             reporte.AddColumna("Total", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
             reporte.AddColumna("Moneda", 20, 6, Reporte.AlineacionCelda.Centro, tituloVisible: false);
             reporte.AddColumna("Estatus", 30, 12, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Recibido", 30, 12, Reporte.AlineacionCelda.Centro);
 
             // Llenar los renglones del reporte
             foreach (var ordenCompra in Views.OrdenCompraVistas.GetOrdenesCompraVista(empresaId, ordenesCompra))
@@ -210,151 +205,10 @@ namespace ASWebFramework
                 reporte.AddRenglon();
                 reporte.AddRenglonColumna(ordenCompra.Numero);
                 reporte.AddRenglonColumna(ordenCompra.Fecha.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna((emitidos ? ordenCompra.ProveedorNombre : ordenCompra.ClienteNombre) ?? "");
-                if (emitidos)
-                    reporte.AddRenglonColumna(ordenCompra.Descripcion ?? "");
+                reporte.AddRenglonColumna(ordenCompra.ProveedorNombre ?? "");
                 reporte.AddRenglonColumna(ordenCompra.Total.ToString("#,##0.00##"));
                 reporte.AddRenglonColumna(ordenCompra.MonedaClave ?? "");
                 reporte.AddRenglonColumna(ordenCompra.Estatus ?? "");
-                reporte.AddRenglonColumna(ordenCompra.Recibido ? "SI" : ordenCompra.RecibidoParcial ? "Parcial" : "");
-            }
-
-            return reporte;
-        }
-        public static Reporte GetReporteRemisiones(List<Remision> remisiones)
-        {
-            string serie;
-            int empresaId;
-            Reporte reporte;
-
-            empresaId = (remisiones.FirstOrDefault()?.EmpresaID).GetValueOrDefault(-1);
-
-            // Crear nuevo reporte
-            reporte = new Reporte();
-            // Agregar columnas
-            reporte.AddColumna("Número", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Fecha", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Cliente", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Vendedor", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Descripción", 150, 70, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Total", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Moneda", 20, 6, Reporte.AlineacionCelda.Centro, tituloVisible: false);
-            reporte.AddColumna("Estatus", 30, 12, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Entrega", 30, 12, Reporte.AlineacionCelda.Centro);
-
-            serie = ControlFolio.GetSerieSingleSerie(empresaId, ControlFolio.TipoFolio.Remisiones);
-
-            // Llenar los renglones del reporte
-            foreach (var cotizacion in Views.RemisionVistas.GetRemisionesVista(empresaId, remisiones))
-            {
-                reporte.AddRenglon();
-                reporte.AddRenglonColumna(string.Format("{0}{1}", serie, cotizacion.Numero));
-                reporte.AddRenglonColumna(cotizacion.Fecha.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(cotizacion.ClienteNombre ?? "");
-                reporte.AddRenglonColumna(cotizacion.VendedorNombre ?? "");
-                reporte.AddRenglonColumna(cotizacion.Descripcion ?? "");
-                reporte.AddRenglonColumna(cotizacion.Total.ToString("#,##0.00##"));
-                reporte.AddRenglonColumna(cotizacion.MonedaClave ?? "");
-                reporte.AddRenglonColumna(cotizacion.Estatus ?? "");
-                reporte.AddRenglonColumna(cotizacion.EstatusEntrega ?? "");
-            }
-
-            return reporte;
-        }
-        public static Reporte GetReporteGastos(List<Gasto> gastos)
-        {
-            string serie;
-            int empresaId;
-            Reporte reporte;
-
-            empresaId = (gastos.FirstOrDefault()?.EmpresaID).GetValueOrDefault(-1);
-
-            // Crear nuevo reporte
-            reporte = new Reporte();
-            // Agregar columnas
-            reporte.AddColumna("Número", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Fecha", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Concepto", 100, 40, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Subtotal", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Importe", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Moneda", 20, 6, Reporte.AlineacionCelda.Centro, tituloVisible: false);
-            reporte.AddColumna("Tipo cambio", 20, 20, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Cliente", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Factura", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Num Parte", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Orden Compra", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Estatus", 30, 12, Reporte.AlineacionCelda.Centro, tituloVisible: false);
-
-            serie = ControlFolio.GetSerieSingleSerie(empresaId, ControlFolio.TipoFolio.Gastos);
-
-            // Llenar los renglones del reporte
-            foreach (var gasto in Views.GastoVistas.GetGastosVista(empresaId, gastos))
-            {
-                reporte.AddRenglon();
-                reporte.AddRenglonColumna(string.Format("{0}{1}", serie, gasto.Numero));
-                reporte.AddRenglonColumna(gasto.Fecha.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(gasto.Concepto ?? "");
-                reporte.AddRenglonColumna(gasto.Subtotal.ToString("#,##0.00##"));
-                reporte.AddRenglonColumna(gasto.Importe.ToString("#,##0.00##"));
-                reporte.AddRenglonColumna(gasto.MonedaClave ?? "");
-                reporte.AddRenglonColumna(gasto.TipoCambio.ToString("#,##0.00##"));
-                reporte.AddRenglonColumna(gasto.ClienteNombre ?? "");
-                reporte.AddRenglonColumna(gasto.FacturaFolio ?? "");
-                reporte.AddRenglonColumna(gasto.ProductoCodigo ?? "");
-                reporte.AddRenglonColumna(gasto.OrdenCompraFolio ?? "");
-                reporte.AddRenglonColumna(gasto.Cancelado ? "Cancelado" : "");
-            }
-
-            return reporte;
-        }
-        public static Reporte GetReporteOportunidades(List<Oportunidad> oportunidades, string sortBy = null, string buscar = null)
-        {
-            string serie;
-            int empresaId;
-            Reporte reporte;
-
-            empresaId = (oportunidades.FirstOrDefault()?.EmpresaID).GetValueOrDefault(-1);
-
-            // Crear nuevo reporte
-            reporte = new Reporte();
-            // Agregar columnas
-            reporte.AddColumna("Folio", 50, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Fecha Creado", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Tipo", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Planta", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Cliente", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Nombre del Proyecto", 150, 70, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Monto", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Moneda", 20, 15, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Prioridad", 30, 12, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Responsable", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Avance", 30, 12, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Oportunidad", 30, 12, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Estatus", 30, 12, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Fecha Conclusión", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Notificación", 30, 12, Reporte.AlineacionCelda.Centro);
-
-            serie = ControlFolio.GetSerieSingleSerie(empresaId, ControlFolio.TipoFolio.Oportunidades);
-
-            // Llenar los renglones del reporte
-            foreach (var oportunidad in Views.OportunidadesVistas.GetOportunidadesVista(empresaId, oportunidades, sortBy, buscar))
-            {
-                reporte.AddRenglon();
-                reporte.AddRenglonColumna(oportunidad.Numero.ToString());
-                reporte.AddRenglonColumna(oportunidad.FechaCreado.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(oportunidad.TipoProyecto.ToString());
-                reporte.AddRenglonColumna(oportunidad.Planta ?? "");
-                reporte.AddRenglonColumna(oportunidad.Cliente ?? "");
-                reporte.AddRenglonColumna(oportunidad.Proyecto ?? "");
-                reporte.AddRenglonColumna(oportunidad.Monto.ToString("#,##0.00##"));
-                reporte.AddRenglonColumna(oportunidad.MonedaClave ?? "");
-                reporte.AddRenglonColumna(oportunidad.Prioridad == 1 ? "Baja" : oportunidad.Prioridad == 2 ? "Media" : "Alta");
-                reporte.AddRenglonColumna(oportunidad.Responsables ?? "");
-                reporte.AddRenglonColumna(oportunidad.AvancePorc.ToString("P0"));
-                reporte.AddRenglonColumna(oportunidad.TipoProyecto == Oportunidad.TiposProyecto.MRO ? oportunidad.OportunidadPorc.ToString("P0") : "");
-                reporte.AddRenglonColumna(oportunidad.Estatus ?? "");
-                reporte.AddRenglonColumna(oportunidad.FechaConclusion == null ? "-" : oportunidad.FechaConclusion?.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(oportunidad.FechaPorVencer ? "Por vencer" : oportunidad.FechaVencida ? "Vencido" : "");
             }
 
             return reporte;
@@ -587,7 +441,6 @@ namespace ASWebFramework
             reporte.AddColumna("Número", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
             reporte.AddColumna("Fecha", 60, 18, Reporte.AlineacionCelda.Centro, esFecha: true);
             reporte.AddColumna("Cliente", 80, 30, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Orden Compra", 20, 15, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
             reporte.AddColumna("Subtotal", 60, 20, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha, esNumerico: true);
             reporte.AddColumna("Total", 60, 20, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha, esNumerico: true);
             reporte.AddColumna("Saldo", 60, 20, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Derecha, esNumerico: true);
@@ -605,7 +458,6 @@ namespace ASWebFramework
                 reporte.AddRenglonColumna(factura.SerieNumero ?? "");
                 reporte.AddRenglonColumna(factura.Fecha.ToString(AppConstants.StringFormats.GenericDateFormat));
                 reporte.AddRenglonColumna(factura.ClienteNombre ?? "");
-                reporte.AddRenglonColumna(factura.OrdenCompra ?? "");
                 reporte.AddRenglonColumna(factura.Subtotal.ToString("#,##0.00"));
                 reporte.AddRenglonColumna(factura.Total.ToString("#,##0.00"));
                 reporte.AddRenglonColumna(factura.Saldo.ToString("#,##0.00"));
@@ -626,139 +478,6 @@ namespace ASWebFramework
             reporte.AddTotalesValor(facturas.Sum(f => f.Total * f.TipoCambio).ToString("#,##0.00"));
             reporte.AddTotalesValor(facturas.Sum(f => f.Saldo * f.TipoCambio).ToString("#,##0.00"));
             reporte.AddTotalesValor("MXN");
-
-            return reporte;
-        }
-
-        public static Reporte GetReporteCuentasPorPagar(List<CuentaPorPagar> cuentasPorPagar, string buscar)
-        {
-            int empresaId;
-            List<Views.CuentasPorPagarVistas.CuentaPorPagarVista> cuentasPagarVista;
-            Reporte reporte;
-
-            empresaId = (cuentasPorPagar.FirstOrDefault()?.EmpresaID).GetValueOrDefault(-1);
-
-            // Crear nuevo reporte
-            reporte = new Reporte();
-            // Agregar columnas
-            reporte.AddColumna("Proveedor", 60, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Descripción", 60, 50, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Factura", 60, 20, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Fecha de Emisión", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Monto", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Pagado", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Saldo", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Moneda", 20, 6, Reporte.AlineacionCelda.Centro, tituloVisible: false);
-            reporte.AddColumna("Tipo Cambio", 40, 13, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Saldo MXN", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Programación de Pago", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Fecha de Pagado", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
-            reporte.AddColumna("Estatus", 30, 12, Reporte.AlineacionCelda.Centro);
-
-            // Llenar los renglones del reporte
-            cuentasPagarVista = Views.CuentasPorPagarVistas.GetCuentasPorPagarVista(empresaId, cuentasPorPagar, TipoCambio.GetTipoCambio().Tipocambio, buscar)
-                .OrderBy(cpp => cpp.FechaSort).ToList();
-            foreach (var cuentaPagar in cuentasPagarVista)
-            {
-                reporte.AddRenglon();
-                reporte.AddRenglonColumna(cuentaPagar.ProveedorNombre ?? "");
-                reporte.AddRenglonColumna(cuentaPagar.Descripcion ?? "");
-                reporte.AddRenglonColumna(cuentaPagar.Factura ?? "");
-                reporte.AddRenglonColumna(cuentaPagar.FechaEmision.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(cuentaPagar.Total.ToString("#,##0.00"));
-                reporte.AddRenglonColumna(cuentaPagar.Pago.ToString("#,##0.00"));
-                reporte.AddRenglonColumna(cuentaPagar.Saldo.ToString("#,##0.00"));
-                reporte.AddRenglonColumna(cuentaPagar.MonedaClave ?? "");
-                reporte.AddRenglonColumna(cuentaPagar.MonedaClave == Moneda.MonedaLocalClave ? "1" : cuentaPagar.TipoCambio.ToString("0.####"));
-                reporte.AddRenglonColumna(cuentaPagar.SaldoMXN.ToString("#,##0.00"));
-                reporte.AddRenglonColumna(cuentaPagar.FechaProgramadaPago == null ? "" : cuentaPagar.FechaProgramadaPago?.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(cuentaPagar.FechaPagado == null ? "" : cuentaPagar.FechaPagado?.ToString(AppConstants.StringFormats.GenericDateFormat));
-                reporte.AddRenglonColumna(cuentaPagar.Estatus ?? "");
-            }
-
-            // Agregar totales
-            reporte.AddTotales();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor("TOTAL MXN:");
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor();
-            reporte.AddTotalesValor(cuentasPagarVista.Where(cpp => !cpp.Cancelado).Sum(cpp => cpp.SaldoMXN).ToString("#,##0.00"));
-
-            return reporte;
-        }
-
-        public static Reporte GetReporteInventario(List<Views.InventarioVistas.Inventario> inventario)
-        {
-            Reporte reporte;
-
-            // Crear nuevo reporte
-            reporte = new Reporte();
-            // Agregar columnas
-            reporte.AddColumna("Código", 80, 20);
-            reporte.AddColumna("Nombre", 100, 40);
-            reporte.AddColumna("Cantidad", 40, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("UM", 20, 10, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Costo Unitario", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Costo Total", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Moneda", 25, 6, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Almacen", 40, 15, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Localidad", 40, 15, Reporte.AlineacionCelda.Centro);
-
-            // Llenar los renglones del reporte
-            if (inventario != null)
-                foreach (var existencia in inventario)
-                {
-                    reporte.AddRenglon();
-                    reporte.AddRenglonColumna(existencia.ProductoCodigo ?? "");
-                    reporte.AddRenglonColumna(existencia.ProductoNombre ?? "");
-                    reporte.AddRenglonColumna(existencia.Cantidad.ToString());
-                    reporte.AddRenglonColumna(existencia.UnidadMedida ?? "");
-                    reporte.AddRenglonColumna(existencia.CostoUnitario.ToString("#,##0.00##"));
-                    reporte.AddRenglonColumna(existencia.CostoTotal.ToString("#,##0.00##"));
-                    reporte.AddRenglonColumna(existencia.Moneda ?? "");
-                    reporte.AddRenglonColumna(existencia.Almacen ?? "");
-                    reporte.AddRenglonColumna(existencia.Localidad ?? "");
-                }
-
-            return reporte;
-        }
-        public static Reporte GetReporteMaterialBajoMinimo(List<Views.InventarioVistas.ProductoBajoMinimo> inventario)
-        {
-            Reporte reporte;
-
-            // Crear nuevo reporte
-            reporte = new Reporte();
-            // Agregar columnas
-            reporte.AddColumna("Número de Parte", 80, 20);
-            reporte.AddColumna("Descripción", 100, 40);
-            reporte.AddColumna("UM", 20, 10, Reporte.AlineacionCelda.Centro);
-            reporte.AddColumna("Existencia", 40, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Mínimo", 40, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Máximo", 40, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("En Orden", 40, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("Cantidad Sugerida", 40, 20, Reporte.AlineacionCelda.Centro, esNumerico: true);
-            reporte.AddColumna("ReOrdenar", 20, 15, Reporte.AlineacionCelda.Centro);
-
-            // Llenar los renglones del reporte
-            if (inventario != null)
-                foreach (var productoBajoMinimo in inventario)
-                {
-                    reporte.AddRenglon();
-                    reporte.AddRenglonColumna(productoBajoMinimo.ProductoCodigo ?? "");
-                    reporte.AddRenglonColumna(productoBajoMinimo.ProductoNombre ?? "");
-                    reporte.AddRenglonColumna(productoBajoMinimo.UnidadMedida ?? "");
-                    reporte.AddRenglonColumna(productoBajoMinimo.Cantidad.ToString());
-                    reporte.AddRenglonColumna(productoBajoMinimo.Minimo.ToString());
-                    reporte.AddRenglonColumna(productoBajoMinimo.Maximo.ToString());
-                    reporte.AddRenglonColumna(productoBajoMinimo.EnOrden.ToString());
-                    reporte.AddRenglonColumna(productoBajoMinimo.CantidadReorden.ToString());
-                    reporte.AddRenglonColumna(productoBajoMinimo.Reordenar ? "SI" : "NO");
-                }
 
             return reporte;
         }

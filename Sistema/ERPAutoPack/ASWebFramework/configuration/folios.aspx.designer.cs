@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.configuration {
-    
-    
-    public partial class folios {
-        
+namespace ASWebFramework.configuration
+{
+
+
+    public partial class folios
+    {
+
         /// <summary>
         /// upActions control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upActions;
-        
+
         /// <summary>
         /// btnBack control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBack;
-        
+
         /// <summary>
         /// btnSave control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-        
+
         /// <summary>
         /// upContent control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upContent;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// pnlConfigs control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlConfigs;
-        
+
         /// <summary>
         /// txbClientes control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbClientes;
-        
+
         /// <summary>
         /// revClientes control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revClientes;
-        
+
         /// <summary>
         /// txbProveedores control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbProveedores;
-        
+
         /// <summary>
         /// revProveedores control.
         /// </summary>
@@ -101,34 +103,61 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revProveedores;
-        
+
         /// <summary>
-        /// txbRemisionesSerie control.
+        /// txbCotizacionesSerie control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbRemisionesSerie;
-        
+        protected global::System.Web.UI.WebControls.TextBox txbCotizacionesSerie;
+
         /// <summary>
-        /// txbRemisiones control.
+        /// txbCotizaciones control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbRemisiones;
-        
+        protected global::System.Web.UI.WebControls.TextBox txbCotizaciones;
+
         /// <summary>
-        /// revRemisiones control.
+        /// revCotizaciones control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revRemisiones;
-        
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revCotizaciones;
+
+        /// <summary>
+        /// txbOrdenesCompraSerie control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbOrdenesCompraSerie;
+
+        /// <summary>
+        /// txbOrdenesCompra control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbOrdenesCompra;
+
+        /// <summary>
+        /// revOrdenesCompra control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revOrdenesCompra;
+
         /// <summary>
         /// txbFacturasSerie control.
         /// </summary>
@@ -137,7 +166,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbFacturasSerie;
-        
+
         /// <summary>
         /// txbFacturas control.
         /// </summary>
@@ -146,7 +175,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbFacturas;
-        
+
         /// <summary>
         /// revFacturas control.
         /// </summary>
@@ -155,7 +184,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revFacturas;
-        
+
         /// <summary>
         /// txbNotasCreditoSerie control.
         /// </summary>
@@ -164,7 +193,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNotasCreditoSerie;
-        
+
         /// <summary>
         /// txbNotasCredito control.
         /// </summary>
@@ -173,7 +202,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNotasCredito;
-        
+
         /// <summary>
         /// rfvNotasCredito control.
         /// </summary>
@@ -182,7 +211,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator rfvNotasCredito;
-        
+
         /// <summary>
         /// txbComprobantesPagoSerie control.
         /// </summary>
@@ -191,7 +220,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbComprobantesPagoSerie;
-        
+
         /// <summary>
         /// txbComprobantesPago control.
         /// </summary>
@@ -200,7 +229,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbComprobantesPago;
-        
+
         /// <summary>
         /// revComprobantesPago control.
         /// </summary>
@@ -209,7 +238,7 @@ namespace ASWebFramework.configuration {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revComprobantesPago;
-        
+
         /// <summary>
         /// btnSave2 control.
         /// </summary>

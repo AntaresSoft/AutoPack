@@ -416,8 +416,6 @@ namespace ASWebFramework.facturacion
                     rbtnlFiltroTrimbrado.SelectedValue = "1";
                     facturas = facturas.Where(f => !f.Pagada).ToList();
                 }
-                if (chbFiltroInventarioPendiente.Checked)
-                    facturas = facturas.Where(f => f.AplicarInventario && !f.InventarioProcesado).ToList();
                 facturas = AplicarFiltros<Factura>(facturas);
 
                 // Totales

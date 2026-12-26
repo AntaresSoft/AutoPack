@@ -64,7 +64,6 @@ namespace ASWebFramework.ordenes_compra
 
         protected void btnRecibir_Click(object sender, EventArgs e)
         {
-            RecibirOrdenCompraConFacturaControl.Abrir(EmpresaID);
         }
 
         protected void btnCanceladas_Click(object sender, EventArgs e)
@@ -98,11 +97,6 @@ namespace ASWebFramework.ordenes_compra
         }
 
         protected void OrdenCompraRecibidaControl_OrdenCancelada(object sender, EventArgs e)
-        {
-            ReadList();
-        }
-
-        protected void RecibirOrdenCompraConFacturaControl_Recibido(object sender, EventArgs e)
         {
             ReadList();
         }
@@ -309,11 +303,7 @@ namespace ASWebFramework.ordenes_compra
                 {
                     case 0:
                         VerEmitidas = true;
-                        ordenesCompra = OrdenCompra.GetListEmitidos(EmpresaID, MostrarCanceladas).OrderByDescending(c => c.Numero).ToList();
-                        break;
-                    case 1:
-                        VerEmitidas = false;
-                        ordenesCompra = OrdenCompra.GetListRecibidos(EmpresaID, MostrarCanceladas).OrderByDescending(c => c.Fecha).ThenByDescending(oc => oc.ID).ToList();
+                        ordenesCompra = OrdenCompra.GetList(EmpresaID, MostrarCanceladas).OrderByDescending(c => c.Numero).ToList();
                         break;
                 }
                 
@@ -322,13 +312,11 @@ namespace ASWebFramework.ordenes_compra
                 ordenesCompra = ordenesCompra.Where(p => p.Fecha >= ASFiltroFechas.FechaInicial && p.Fecha < ASFiltroFechas.FechaFinal).ToList();
 
                 // Busqueda
-                ordenesCompra = OrdenCompra.Buscar(ordenesCompra, ASPanelAbrirBuscar.TextoBuscar, OrdenCompra.TiposOrdenCompra.Emitido);
+                ordenesCompra = OrdenCompra.Buscar(ordenesCompra, ASPanelAbrirBuscar.TextoBuscar);
 
                 // Aplicar filtros
                 if (ASTabs.SelectedID == 0 && ddlFiltroProveedores.SelectedValue != "-1")
                     ordenesCompra = ordenesCompra.Where(c => c.ProveedorID == Convert.ToInt32(ddlFiltroProveedores.SelectedValue)).ToList();
-                if (ASTabs.SelectedID == 1 && ddlFiltroClientes.SelectedValue != "-1")
-                    ordenesCompra = ordenesCompra.Where(c => c.ClienteID == Convert.ToInt32(ddlFiltroClientes.SelectedValue)).ToList();
 
                 ASPageControl.SetDataSource(Views.OrdenCompraVistas.GetOrdenesCompraVista(EmpresaID, ordenesCompra), refresh);
                 dlstOrdenesCompra.DataSource = ASPageControl.DataSource;
@@ -361,8 +349,6 @@ namespace ASWebFramework.ordenes_compra
             ordenCompra = null;
             if (VerEmitidas)
                 ordenCompra = OrdenCompra.GetByNumero(EmpresaID, numero);
-            else
-                ordenCompra = OrdenCompra.GetRecibidoByNumero(EmpresaID, numero, Convert.ToInt32(ddlFiltroClientes.SelectedValue));
             if (ordenCompra == null || ordenCompra.ID == -1)
                 MessageBox.ShowDialog("Número de orden de compra no encontrado", icon: AntaresSoft.ASUserControls.ASMessageBox.IconDialogBox.Error);
             else
@@ -373,7 +359,7 @@ namespace ASWebFramework.ordenes_compra
         {
             try
             {
-                generateReport.Reporte = Reports.GetReporteOrdenesCompra(ReadList(false), VerEmitidas);
+                generateReport.Reporte = Reports.GetReporteOrdenesCompra(ReadList(false));
             }
             catch (Exception e)
             {

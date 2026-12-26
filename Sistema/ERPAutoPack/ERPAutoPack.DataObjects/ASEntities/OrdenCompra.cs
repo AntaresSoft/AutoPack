@@ -88,7 +88,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _numero;
             set => _numero = value;
         }
-        public string Folio => PrefijoNumero == null ? Numero.ToString() : string.Format("{0}-{1}", PrefijoNumero, Numero);
+        public string Folio =>
+            ControlFolio.GetSerieSingleSerie(EmpresaID, ControlFolio.TipoFolio.OrdenesCompra) +
+            (PrefijoNumero == null ? Numero.ToString() : string.Format("{0}-{1}", PrefijoNumero, Numero));
         public string Descripcion
         {
             get => _descripcion;
