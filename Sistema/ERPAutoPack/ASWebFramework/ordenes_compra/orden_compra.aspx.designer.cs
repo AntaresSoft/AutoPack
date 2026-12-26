@@ -69,15 +69,6 @@ namespace ASWebFramework.ordenes_compra
         protected global::System.Web.UI.WebControls.Button btnImprimir;
 
         /// <summary>
-        /// btnRecibir control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnRecibir;
-
-        /// <summary>
         /// btnCancelar control.
         /// </summary>
         /// <remarks>
@@ -240,33 +231,6 @@ namespace ASWebFramework.ordenes_compra
         protected global::System.Web.UI.WebControls.LinkButton lbtnCambiarProveedor;
 
         /// <summary>
-        /// lblDescripcion control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDescripcion;
-
-        /// <summary>
-        /// txbDescripcion control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbDescripcion;
-
-        /// <summary>
-        /// rfvDescripcion control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDescripcion;
-
-        /// <summary>
         /// lblContacto control.
         /// </summary>
         /// <remarks>
@@ -310,96 +274,6 @@ namespace ASWebFramework.ordenes_compra
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ibtnAgregarDireccion;
-
-        /// <summary>
-        /// lblTerminosPago control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTerminosPago;
-
-        /// <summary>
-        /// txbTerminosPago control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbTerminosPago;
-
-        /// <summary>
-        /// lblOrdenCompraRelacionadaCliente control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOrdenCompraRelacionadaCliente;
-
-        /// <summary>
-        /// BuscarClienteInline control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ASWebFramework.UserControls.BuscadoresControls.BuscarClienteInline BuscarClienteInline;
-
-        /// <summary>
-        /// hfldOrdenCompraRelacionadaID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfldOrdenCompraRelacionadaID;
-
-        /// <summary>
-        /// hfldPrevOrdenCompraRelacionadaNumero control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfldPrevOrdenCompraRelacionadaNumero;
-
-        /// <summary>
-        /// lblOrdenCompraRelacionada control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOrdenCompraRelacionada;
-
-        /// <summary>
-        /// txbOrdenCompraRelacionada control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbOrdenCompraRelacionada;
-
-        /// <summary>
-        /// lblTotalRecibido control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTotalRecibido;
-
-        /// <summary>
-        /// lblSaldoPorRecibir control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSaldoPorRecibir;
 
         /// <summary>
         /// lblCreadoPor control.
@@ -976,14 +850,5 @@ namespace ASWebFramework.ordenes_compra
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlstArchivos;
-
-        /// <summary>
-        /// dlstFacturasProveedor control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DataList dlstFacturasProveedor;
     }
 }

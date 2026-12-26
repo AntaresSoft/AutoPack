@@ -22,12 +22,6 @@ namespace ASWebFramework.ordenes_compra
             get => (bool)(ViewState["MostrarCanceladas"] ?? false);
             set => ViewState.Add("MostrarCanceladas", value);
         }
-
-        protected bool VerEmitidas
-        {
-            get => (bool)(ViewState["VerEmitidas"] ?? true);
-            set => ViewState.Add("VerEmitidas", value);
-        }
         #endregion
 
         #region Events
@@ -57,15 +51,6 @@ namespace ASWebFramework.ordenes_compra
             OrdenCompraControl.Add(EmpresaID);
         }
 
-        protected void btnAddRecibida_Click(object sender, EventArgs e)
-        {
-            OrdenCompraRecibidaControl.Add(EmpresaID);
-        }
-
-        protected void btnRecibir_Click(object sender, EventArgs e)
-        {
-        }
-
         protected void btnCanceladas_Click(object sender, EventArgs e)
         {
             MostrarCanceladas = !MostrarCanceladas;
@@ -90,10 +75,7 @@ namespace ASWebFramework.ordenes_compra
 
         protected void OrdenCompraRecibidaControl_Created(object sender, EventArgs e)
         {
-            if (ASTabs.SelectedID != 1)
-                ASTabs.SelectID(1, true);
-            else
-                ReadList();
+            ReadList();
         }
 
         protected void OrdenCompraRecibidaControl_OrdenCancelada(object sender, EventArgs e)
@@ -126,7 +108,6 @@ namespace ASWebFramework.ordenes_compra
         protected void lbtnCancelarFiltros_Click(object sender, EventArgs e)
         {
             ddlFiltroProveedores.SelectedIndex = 0;
-            ddlFiltroClientes.SelectedIndex = 0;
             ReadList();
         }
 
@@ -138,11 +119,6 @@ namespace ASWebFramework.ordenes_compra
         protected void ASPageControl_PageChanged(object sender, EventArgs e)
         {
             ReadList(false);
-        }
-
-        protected void ASTabs_Selected(object sender, EventArgs e)
-        {
-            ReadList();
         }
 
         protected void dlstOrdenesCompra_ItemCommand(object source, DataListCommandEventArgs e)
@@ -180,13 +156,8 @@ namespace ASWebFramework.ordenes_compra
         {
             try
             {
-                ASTabs.AddTabs("Mis Compras", "Ordenes de Clientes");
-
                 ddlFiltroProveedores.DataSource = Proveedor.GetList(EmpresaID, addEmpty: true).OrderBy(prov => prov.Nombre);
                 ddlFiltroProveedores.DataBind();
-
-                ddlFiltroClientes.DataSource = Cliente.GetList(EmpresaID, addEmpty: true).OrderBy(cte => cte.Nombre);
-                ddlFiltroClientes.DataBind();
             }
             catch (Exception e)
             {
@@ -198,8 +169,6 @@ namespace ASWebFramework.ordenes_compra
         {
             string page = "OrdenesCompra";
 
-            if (ASTabs.SelectedID != -1)
-                FrameworkUtilities.SetPageSearchFilter(page, "pest", ASTabs.SelectedID.ToString());
             if (ASFiltroFechas.Modo == UserControls.ASUserControls.ASFiltroFechas.ModosFiltro.Mes)
                 FrameworkUtilities.SetPageSearchFilter(page, "f", ASFiltroFechas.FechaInicial.ToString("yyyy-MM-dd"));
             else if (ASFiltroFechas.Modo == UserControls.ASUserControls.ASFiltroFechas.ModosFiltro.Dia)
@@ -217,8 +186,6 @@ namespace ASWebFramework.ordenes_compra
                 FrameworkUtilities.SetPageSearchFilter(page, "pag", ASPageControl.CurrentPage.ToString());
             if (ddlFiltroProveedores.SelectedIndex > 0)
                 FrameworkUtilities.SetPageSearchFilter(page, "proveedor", ddlFiltroProveedores.SelectedValue);
-            if (ddlFiltroClientes.SelectedIndex > 0)
-                FrameworkUtilities.SetPageSearchFilter(page, "cliente", ddlFiltroClientes.SelectedValue);
         }
 
         private void GetPageSearchFilters()
@@ -233,9 +200,6 @@ namespace ASWebFramework.ordenes_compra
             {
                 switch (filter.Key)
                 {
-                    case "pest":
-                        ASTabs.SelectID(Convert.ToInt32(filter.Value));
-                        break;
                     case "f":
                     case "fd":
                     case "fa":
@@ -256,10 +220,6 @@ namespace ASWebFramework.ordenes_compra
                     case "proveedor":
                         verFiltros = true;
                         ddlFiltroProveedores.SelectedValue = filter.Value;
-                        break;
-                    case "cliente":
-                        verFiltros = true;
-                        ddlFiltroClientes.SelectedValue = filter.Value;
                         break;
                 }
             }
@@ -298,15 +258,8 @@ namespace ASWebFramework.ordenes_compra
 
             ordenesCompra = new List<OrdenCompra>();
             try
-            {
-                switch (ASTabs.SelectedID)
-                {
-                    case 0:
-                        VerEmitidas = true;
-                        ordenesCompra = OrdenCompra.GetList(EmpresaID, MostrarCanceladas).OrderByDescending(c => c.Numero).ToList();
-                        break;
-                }
-                
+            {   
+                ordenesCompra = OrdenCompra.GetList(EmpresaID, MostrarCanceladas).OrderByDescending(c => c.Numero).ToList();
 
                 // Filtrar por fechas
                 ordenesCompra = ordenesCompra.Where(p => p.Fecha >= ASFiltroFechas.FechaInicial && p.Fecha < ASFiltroFechas.FechaFinal).ToList();
@@ -315,7 +268,7 @@ namespace ASWebFramework.ordenes_compra
                 ordenesCompra = OrdenCompra.Buscar(ordenesCompra, ASPanelAbrirBuscar.TextoBuscar);
 
                 // Aplicar filtros
-                if (ASTabs.SelectedID == 0 && ddlFiltroProveedores.SelectedValue != "-1")
+                if (ddlFiltroProveedores.SelectedValue != "-1")
                     ordenesCompra = ordenesCompra.Where(c => c.ProveedorID == Convert.ToInt32(ddlFiltroProveedores.SelectedValue)).ToList();
 
                 ASPageControl.SetDataSource(Views.OrdenCompraVistas.GetOrdenesCompraVista(EmpresaID, ordenesCompra), refresh);
@@ -332,14 +285,9 @@ namespace ASWebFramework.ordenes_compra
 
         private void OpenObject(int id)
         {
-            if (VerEmitidas)
-            {
-                SetPageSearchFilters();
-                Response.Redirect(string.Format("orden_compra.aspx?id={0}", id), false);
-                Context.ApplicationInstance.CompleteRequest();
-            }
-            else
-                OrdenCompraRecibidaControl.Edit(id);
+            SetPageSearchFilters();
+            Response.Redirect(string.Format("orden_compra.aspx?id={0}", id), false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         private void BuscarPorNumero(string numero)
@@ -347,8 +295,7 @@ namespace ASWebFramework.ordenes_compra
             OrdenCompra ordenCompra;
 
             ordenCompra = null;
-            if (VerEmitidas)
-                ordenCompra = OrdenCompra.GetByNumero(EmpresaID, numero);
+            ordenCompra = OrdenCompra.GetByNumero(EmpresaID, numero);
             if (ordenCompra == null || ordenCompra.ID == -1)
                 MessageBox.ShowDialog("Número de orden de compra no encontrado", icon: AntaresSoft.ASUserControls.ASMessageBox.IconDialogBox.Error);
             else

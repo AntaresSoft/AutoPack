@@ -22,8 +22,10 @@
         <ContentTemplate>
             <asp:Button ID="btnBack" runat="server" Text="Atras" OnClick="btnBack_Click" />
             <asp:Button ID="btnAdd" runat="server" Text="Agregar" OnClick="btnAdd_Click" />
+            <div class="separator"></div>
             <asp:Button ID="btnCanceladas" runat="server" Text="Mostrar canceladas" OnClick="btnCanceladas_Click" />
             <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
+            <div class="separator"></div>
             <asp:Button ID="btnReporte" runat="server" Text="Reporte" OnClick="btnReporte_Click" />
         </ContentTemplate>
     </asp:UpdatePanel>

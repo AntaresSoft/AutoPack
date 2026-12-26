@@ -217,12 +217,14 @@ namespace ASWebFramework.cotizaciones
             {
                 ReadHeader();
                 ClearFieldsDetail();
+                txbConcepto.Focus();
             }
         }
 
         protected void btnCancelDetail_Click(object sender, EventArgs e)
         {
             ClearFieldsDetail();
+            txbConcepto.Focus();
         }
 
         protected void dlstDetail_ItemCommand(object source, DataListCommandEventArgs e)
@@ -235,6 +237,7 @@ namespace ASWebFramework.cotizaciones
             {
                 case "Edit":
                     OpenDetail(id);
+                    txbConcepto.Focus();
                     break;
                 case "Delete":
                     MessageBox.Value = id.ToString();

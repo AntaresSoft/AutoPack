@@ -2,7 +2,6 @@
 <%@ Register Src="~/UserControls/ASUserControls/ASFiltroFechas.ascx" TagPrefix="AntaresSoft" TagName="ASFiltroFechas" %>
 <%@ Register Src="~/UserControls/ASUserControls/ASPanelAbrirBuscar.ascx" TagPrefix="AntaresSoft" TagName="ASPanelAbrirBuscar" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/OrdenCompraControl.ascx" TagPrefix="AntaresSoft" TagName="OrdenCompraControl" %>
-<%@ Register Src="~/UserControls/ObjectDataControls/OrdenCompraRecibidaControl.ascx" TagPrefix="AntaresSoft" TagName="OrdenCompraRecibidaControl" %>
 <%@ Register Src="~/UserControls/CustomControls/GeneradorReportesControl.ascx" TagPrefix="AntaresSoft" TagName="GeneradorReportesControl" %>
 <%@ Register Src="~/UserControls/ASUserControls/ASPanelBotonFiltros.ascx" TagPrefix="AntaresSoft" TagName="ASPanelBotonFiltros" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
@@ -23,9 +22,6 @@
         <ContentTemplate>
             <asp:Button ID="btnBack" runat="server" Text="Atras" OnClick="btnBack_Click" />
             <asp:Button ID="btnAdd" runat="server" Text="Agregar" OnClick="btnAdd_Click" />
-            <asp:Button ID="btnAddRecibida" runat="server" Text="Capturar orden de cliente" OnClick="btnAddRecibida_Click" />
-            <div class="separator"></div>
-            <asp:Button ID="btnRecibir" runat="server" Text="Recibir con factura" CssClass="as-btn-save" OnClick="btnRecibir_Click" />
             <div class="separator"></div>
             <asp:Button ID="btnCanceladas" runat="server" Text="Mostrar canceladas" OnClick="btnCanceladas_Click" />
             <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
@@ -41,13 +37,10 @@
                 <AntaresSoft:ASMessageBox ID="MessageBox" runat="server" />
                 <AntaresSoft:GeneradorReportesControl runat="server" ID="GeneradorReportesControl" ShowButtonEnvar="false" OnGenerarReporte="GeneradorReportesControl_GenerarReporte" />
                 <AntaresSoft:OrdenCompraControl runat="server" id="OrdenCompraControl" OnCreated="OrdenCompraControl_Created" />
-                <AntaresSoft:OrdenCompraRecibidaControl runat="server" ID="OrdenCompraRecibidaControl" 
-                    OnCreated="OrdenCompraRecibidaControl_Created" OnOrdenCancelada="OrdenCompraRecibidaControl_OrdenCancelada" />
-                
                 <AntaresSoft:ASPanelAbrirBuscar runat="server" ID="ASPanelAbrirBuscar" TipoPanel="AbrirBuscador" BotonTodos="true"
                     OnAbrir="ASPanelAbrirBuscar_Abrir" OnBuscar="ASPanelAbrirBuscar_Buscar" OnTodos="ASPanelAbrirBuscar_Todos"/>
                 <asp:Panel ID="pnlFiltros" runat="server" CssClass="as-filters-panel" DefaultButton="lbtnAplicarFiltros">
-                    <AntaresSoft:ASPanelBotonFiltros runat="server" ID="ASPanelBotonFiltros" TamañoPanel="100" />
+                    <AntaresSoft:ASPanelBotonFiltros runat="server" ID="ASPanelBotonFiltros" TamañoPanel="80" />
                     <div id="SearchFilters" class="as-filters-panel-as-fields">
                         <div class="as-filter-row">
                             <div class="as-filter-column">
@@ -55,16 +48,6 @@
                                     <div class="as-label">Proveedor:</div>
                                     <div class="as-value">
                                         <asp:DropDownList ID="ddlFiltroProveedores" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as-filter-row">
-                            <div class="as-filter-column">
-                                <div class="as-field as-filter cliente">
-                                    <div class="as-label">Cliente:</div>
-                                    <div class="as-value">
-                                        <asp:DropDownList ID="ddlFiltroClientes" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList>
                                     </div>
                                 </div>
                             </div>
@@ -80,7 +63,6 @@
                     OnFechaSeleccionada="ASFiltroFechas_FechaSeleccionada" />
                 <AntaresSoft:ASPageControl runat="server" ID="ASPageControl" PageSize="50"
                     OnPageChanged="ASPageControl_PageChanged" />
-                <AntaresSoft:ASTabs ID="ASTabs" runat="server" OnSelected="ASTabs_Selected" />
                 <div class="as-data-content">
                     <asp:DataList ID="dlstOrdenesCompra" runat="server" CssClass="as-data-grid"
                         OnItemCommand="dlstOrdenesCompra_ItemCommand">
@@ -92,9 +74,7 @@
                                 <div class="as-grid-column icon"></div>
                                 <div class="as-grid-column numero">Número</div>
                                 <div class="as-grid-column fecha">Fecha</div>
-                                <div id="divColHdrProveedores" runat="server" visible="<%# VerEmitidas %>" class="as-grid-column nombre">Proveedor</div>
-                                <div id="divColHdrClientes" runat="server" visible="<%# !VerEmitidas %>" class="as-grid-column nombre">Cliente</div>
-                                <div id="divColDtlDescripcion" runat="server" visible="<%# VerEmitidas %>" class="as-grid-column descripcion">Descripción</div>
+                                <div class="as-grid-column nombre">Proveedor</div>
                                 <div class="as-grid-column importe">Total</div>
                                 <div class="as-grid-column moneda">&nbsp;</div>
                                 <div class="as-grid-column estatus">Estatus</div>
@@ -119,17 +99,9 @@
                                         <div class="as-label">Fecha:</div>
                                         <div class="as-value"><asp:Label ID="lblFecha" runat="server" Text='<%# AntaresSoft.AppUtilities.GetFechaEspanol(Eval("Fecha", "{0:dd/MMM/yyyy}")) %>'></asp:Label></div>
                                     </div>
-                                    <div id="divColDtlProveedores" runat="server" visible="<%# VerEmitidas %>" class="as-grid-colum nombre">
+                                    <div class="as-grid-colum nombre">
                                         <div class="as-label">Proveedor:</div>
                                         <div class="as-value"><asp:Label ID="lblProveedor" runat="server" Text='<%# Eval("ProveedorNombre") %>'></asp:Label></div>
-                                    </div>
-                                    <div id="divColDtlClientes" runat="server" visible="<%# !VerEmitidas %>" class="as-grid-colum nombre">
-                                        <div class="as-label">Cliente:</div>
-                                        <div class="as-value"><asp:Label ID="lblCliente" runat="server" Text='<%# Eval("ClienteNombre") %>'></asp:Label></div>
-                                    </div>
-                                    <div id="divColDtlDescripcion" runat="server" visible="<%# VerEmitidas %>" class="as-grid-column descripcion">
-                                        <div class="as-label">Descripción:</div>
-                                        <div class="as-value"><asp:Label ID="lblDescripcion" runat="server" Text='<%# Eval("Descripcion") %>'></asp:Label></div>
                                     </div>
                                     <div class="as-grid-column importe">
                                         <div class="as-label">Total:</div>
@@ -144,8 +116,7 @@
                                     <div class="as-grid-column estatus">
                                         <div class='as-label'>Estatus:</div>
                                         <div class="as-value">
-                                            <asp:Label ID="lblEstatus" runat="server" Text='<%# Eval("Estatus") %>'
-                                                CssClass='<%# Convert.ToBoolean(Eval("Cancelado")) ? "text-red" : Convert.ToBoolean(Eval("Recibido")) ? "text-green" : Convert.ToBoolean(Eval("RecibidoParcial")) ? "text-yellow" : "" %>'></asp:Label>
+                                            <asp:Label ID="lblEstatus" runat="server" Text='<%# Eval("Estatus") %>'></asp:Label>
                                         </div>
                                     </div>
                                 </div>

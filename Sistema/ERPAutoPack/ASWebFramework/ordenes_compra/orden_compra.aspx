@@ -8,7 +8,6 @@
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedorContacto.ascx" TagPrefix="AntaresSoft" TagName="BuscarProveedorContacto" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/DireccionControl.ascx" TagPrefix="AntaresSoft" TagName="DireccionControl" %>
-<%@ Register Src="~/UserControls/BuscadoresControls/BuscarClienteInline.ascx" TagPrefix="uc1" TagName="BuscarClienteInline" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="cphTitlePageIcon" runat="server">
@@ -29,8 +28,6 @@
             <asp:Button ID="btnGuardar" runat="server" Text="Guardar" CssClass="as-btn-save" OnClick="btnGuardar_Click" />
             <asp:Button ID="btnEditar" runat="server" Text="Editar" OnClick="btnEditar_Click" />
             <asp:Button ID="btnImprimir" runat="server" Text="Imprimir" OnClick="btnImprimir_Click" />
-            <div class="separator"></div>
-            <asp:Button ID="btnRecibir" runat="server" Text="Recibir con factura" CssClass="as-btn-save" OnClick="btnRecibir_Click" />
             <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="as-btn-delete" OnClick="btnCancelar_Click" />
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -78,15 +75,6 @@
                                     OnClick="lbtnCambiarProveedor_Click"></asp:LinkButton>
                             </div>
                         </div>
-                        <div class="as-field descripcion">
-                            <div class="as-label">Descripción:</div>
-                            <div class="as-value">
-                                <asp:Label ID="lblDescripcion" runat="server"></asp:Label>
-                                <asp:TextBox ID="txbDescripcion" runat="server" MaxLength="255"></asp:TextBox>
-                                <asp:RequiredFieldValidator ID="rfvDescripcion" runat="server" ControlToValidate="txbDescripcion" Display="Dynamic" SetFocusOnError="True"
-                                    ErrorMessage="Ingresa una descripción para la orden de compra" CssClass="as-error-message" ValidationGroup="Header"></asp:RequiredFieldValidator>
-                            </div>
-                        </div>
                         <div class="as-field contacto">
                             <div class="as-label">Contacto:</div>
                             <div class="as-value">
@@ -100,48 +88,6 @@
                                     <asp:DropDownList ID="ddlDireccionEnvio" runat="server" DataTextField="DireccionCompleta" DataValueField="ID"></asp:DropDownList>
                                     <asp:ImageButton ID="ibtnAgregarDireccion" runat="server" ImageUrl="~/resources/images/add-icon.png" ToolTip="Agregar"
                                         OnClick="ibtnAgregarDireccion_Click"/>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as-data-spacer"></div>
-                        <div class="as-header-row">
-                            <div class="as-field terminos-pago">
-                                <div class="as-label">Términos de pago:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblTerminosPago" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txbTerminosPago" runat="server" MaxLength="50"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div runat="server" class="as-field">
-                                <div class="as-label">Orden de cliente relacionada:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblOrdenCompraRelacionadaCliente" runat="server"></asp:Label>
-                                    <uc1:BuscarClienteInline runat="server" ID="BuscarClienteInline" BotonAgregar="false" 
-                                        OnSeleccionado="BuscarClienteInline_Seleccionado" OnCancelado="BuscarClienteInline_Seleccionado" />
-                                </div>
-                            </div>
-                            <div class="as-field orden-compra">
-                                <div class="as-label">Orden de Compra:</div>
-                                <div class="as-value">
-                                    <asp:HiddenField ID="hfldOrdenCompraRelacionadaID" runat="server" Value="-1" />
-                                    <asp:HiddenField ID="hfldPrevOrdenCompraRelacionadaNumero" runat="server" />
-                                    <asp:Label ID="lblOrdenCompraRelacionada" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txbOrdenCompraRelacionada" runat="server"></asp:TextBox>
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as-header-row">
-                            <div class="as-field importe">
-                                <div class="as-label">Total recibido:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblTotalRecibido" runat="server"></asp:Label>
-                                </div>
-                            </div>
-                            <div class="as-field importe">
-                                <div class="as-label">Pendiente por recibir:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblSaldoPorRecibir" runat="server"></asp:Label>
                                 </div>
                             </div>
                         </div>
@@ -345,7 +291,6 @@
                                         <div class="as-grid-column unidad-medida">UM</div>
                                         <div class="as-grid-column importe">Precio Unit</div>
                                         <div class="as-grid-column importe">Total</div>
-                                        <div class="as-grid-column estatus">Recibido</div>
                                         <div class="as-grid-column as-buttons-area">&nbsp;</div>
                                         <div class="as-grid-column sort">&nbsp;</div>
                                     </div>
@@ -381,10 +326,6 @@
                                             <div class="as-grid-column importe">
                                                 <div class="as-label">Total:</div>
                                                 <div class="as-value"><asp:Label ID="lblTotal" runat="server" Text='<%# Eval("Total", "{0:#,##0.####}") %>' Visible='<%# !Convert.ToBoolean(Eval("EsNota")) %>'></asp:Label></div>
-                                            </div>
-                                            <div class="as-grid-column estatus">
-                                                <div class="as-label">Recibido:</div>
-                                                <div class="as-value"><asp:Image ID="imgRecibido" runat="server" ImageUrl="~/resources/images/aswf_images/active-icon.png" Visible='<%# Eval("Recibido") %>' ToolTip="Recibido" /></div>
                                             </div>
                                             <div class="as-grid-column as-buttons-area">
                                                 <asp:Button ID="btnDelete" runat="server" Text="Borrar" CommandName="Delete" CssClass="as-btn-delete" Visible='<%# !ReadOnly %>' />
@@ -445,40 +386,6 @@
                                         </div>
                                     </div>
                                 </asp:LinkButton>
-                            </ItemTemplate>
-                        </asp:DataList>
-                    </div>
-                </div>
-                <div class="as-container-panel facturas-proveedor">
-                    <div class="as-data-content">
-                    <div class="as-content-section-title-bar">Facturas del Proveedor</div>
-                        <asp:DataList ID="dlstFacturasProveedor" runat="server" CssClass="as-data-grid"
-                            OnItemCommand="dlstFacturasProveedor_ItemCommand">
-                            <HeaderStyle CssClass="as-grid-header" />
-                            <ItemStyle CssClass="as-grid-detail as-grid-row-normal" />
-                            <AlternatingItemStyle CssClass="as-grid-detail as-grid-row-alternate" />
-                            <HeaderTemplate>
-                                <div class="as-grid-row">
-                                    <div class="as-grid-column codigo">Factura</div>
-                                    <div class="as-grid-column importe">Total</div>
-                                    <div class="as-grid-column as-buttons-area">&nbsp;</div>
-                                </div>
-                            </HeaderTemplate>
-                            <ItemTemplate>
-                                <div class="as-grid-row">
-                                    <asp:HiddenField ID="hfldID" runat="server" Value='<%# Eval("ID") %>'></asp:HiddenField>
-                                    <div class="as-grid-column codigo">
-                                        <div class="as-label">Factura:</div>
-                                        <div class="as-value"><asp:Label ID="lblFacturaNumero" runat="server" Text='<%# Eval("FacturaNumero") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column importe">
-                                        <div class="as-label">Total:</div>
-                                        <div class="as-value"><asp:Label ID="lblTotal" runat="server" Text='<%# Eval("Total", "{0:#,##0.00}") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column as-buttons-area">
-                                        <asp:Button ID="btnDelete" runat="server" Text="Borrar" CommandName="Delete" CssClass="as-btn-delete" />
-                                    </div>
-                                </div>
                             </ItemTemplate>
                         </asp:DataList>
                     </div>

@@ -299,7 +299,6 @@
     <Content Include="UserControls\ObjectDataControls\DireccionControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ObjectDataTemplateControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\OrdenCompraControl.ascx" />
-    <Content Include="UserControls\ObjectDataControls\OrdenCompraRecibidaControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ProductoControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ProveedorControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\TerminosCondicionesControl.ascx" />
@@ -974,13 +973,6 @@
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\OrdenCompraControl.ascx.designer.cs">
       <DependentUpon>OrdenCompraControl.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\OrdenCompraRecibidaControl.ascx.cs">
-      <DependentUpon>OrdenCompraRecibidaControl.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControls\ObjectDataControls\OrdenCompraRecibidaControl.ascx.designer.cs">
-      <DependentUpon>OrdenCompraRecibidaControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\ProductoControl.ascx.cs">
       <DependentUpon>ProductoControl.ascx</DependentUpon>

@@ -3,7 +3,6 @@
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedor.ascx" TagPrefix="uc1" TagName="BuscarProveedor" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ProveedorControl.ascx" TagPrefix="uc1" TagName="ProveedorControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedorContacto.ascx" TagPrefix="uc1" TagName="BuscarProveedorContacto" %>
-<%@ Register Src="~/UserControls/BuscadoresControls/BuscarClienteInline.ascx" TagPrefix="uc1" TagName="BuscarClienteInline" %>
 <div class="control-orden-compra">
     <asp:UpdatePanel ID="upData" runat="server">
         <ContentTemplate>
@@ -56,14 +55,6 @@
                                 <div class="as-label">Creado por:</div>
                                 <div class="as-value"><asp:Label ID="lblCreadoPor" runat="server"></asp:Label></div>
                             </div>
-                            <div class="as-field descripcion as-required">
-                                <div class="as-label">Breve descripción:</div>
-                                <div class="as-value">
-                                    <asp:TextBox ID="txbDescripcion" runat="server" MaxLength="255"></asp:TextBox>
-                                    <asp:RequiredFieldValidator ID="rfvDescripcion" runat="server" ControlToValidate="txbDescripcion" Display="Dynamic" SetFocusOnError="True"
-                                        ErrorMessage="Ingresa una descripción para la cotización" CssClass="as-error-message" ValidationGroup="Crear"></asp:RequiredFieldValidator>
-                                </div>
-                            </div>
                             <div class="as-field contacto">
                                 <div class="as-label">Contacto:</div>
                                 <div class="as-value">
@@ -98,21 +89,6 @@
                                         ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)?(\.\d{1,4})?$" ValidationGroup="Crear"
                                         SetFocusOnError="True">Valor inválido</asp:RegularExpressionValidator>
                                 </div>
-                            </div>
-                            <div class="as-field terminos-pago">
-                                <div class="as-label">Términos de pago:</div>
-                                <div class="as-value"><asp:TextBox ID="txbTerminosPago" runat="server" MaxLength="50"></asp:TextBox></div>
-                            </div>
-                        </div>
-                        <div class="as-data-section">
-                            <div class="as-subtitle">Orden de cliente relacionada</div>
-                            <div runat="server" class="as-field">
-                                <div class="as-label">Cliente:</div>
-                                <div class="as-value"><uc1:BuscarClienteInline runat="server" ID="BuscarClienteInline" BotonAgregar="false" /></div>
-                            </div>
-                            <div class="as-field orden-compra">
-                                <div class="as-label">Orden de compra:</div>
-                                <div class="as-value"><asp:TextBox ID="txbOrdenCompraRelacionada" runat="server"></asp:TextBox></div>
                             </div>
                         </div>
                         <div class="as-buttons-area">

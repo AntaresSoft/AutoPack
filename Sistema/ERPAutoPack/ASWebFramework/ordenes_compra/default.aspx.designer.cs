@@ -42,24 +42,6 @@ namespace ASWebFramework.ordenes_compra
         protected global::System.Web.UI.WebControls.Button btnAdd;
 
         /// <summary>
-        /// btnAddRecibida control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAddRecibida;
-
-        /// <summary>
-        /// btnRecibir control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnRecibir;
-
-        /// <summary>
         /// btnCanceladas control.
         /// </summary>
         /// <remarks>
@@ -123,15 +105,6 @@ namespace ASWebFramework.ordenes_compra
         protected global::ASWebFramework.UserControls.ObjectDataControls.OrdenCompraControl OrdenCompraControl;
 
         /// <summary>
-        /// OrdenCompraRecibidaControl control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ASWebFramework.UserControls.ObjectDataControls.OrdenCompraRecibidaControl OrdenCompraRecibidaControl;
-
-        /// <summary>
         /// ASPanelAbrirBuscar control.
         /// </summary>
         /// <remarks>
@@ -166,15 +139,6 @@ namespace ASWebFramework.ordenes_compra
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroProveedores;
-
-        /// <summary>
-        /// ddlFiltroClientes control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlFiltroClientes;
 
         /// <summary>
         /// lbtnAplicarFiltros control.
@@ -220,15 +184,6 @@ namespace ASWebFramework.ordenes_compra
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASPageControl ASPageControl;
-
-        /// <summary>
-        /// ASTabs control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ASWebFramework.UserControls.ASUserControls.ASTabs ASTabs;
 
         /// <summary>
         /// dlstOrdenesCompra control.

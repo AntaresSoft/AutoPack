@@ -217,7 +217,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             lblCorreo.Text = "";
 
             lblCreadoPor.Text = new AppUser(UserInfo.UserID).Name;
-            txbDescripcion.Text = "";
             if (ddlMoneda.Items.FindByText(MonedaLocal) != null)
                 ddlMoneda.SelectedValue = ddlMoneda.Items.FindByText(MonedaLocal).Value;
             else
@@ -225,10 +224,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             txbTipoCambio.Text = "1";
             txbTipoCambio.Enabled = false;
             txbImpuesto.Text = "0";
-            txbTerminosPago.Text = "";
-            txbOrdenCompraRelacionada.Text = "";
-
-            BuscarClienteInline.Seleccionar(-1);
         }
 
         private void SetEmpresa(int empresaId)
@@ -242,8 +237,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 lblImpuestoLabel.Text = empresa.EsEmpresaMexicana() ? "IVA" : "Tax";
 
                 MonedaLocal = !string.IsNullOrEmpty(empresa.MonedaLocal) ? empresa.MonedaLocal : Moneda.MonedaLocalClave;
-
-                BuscarClienteInline.Inicializar(EmpresaID);
             }
         }
 
@@ -292,7 +285,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             int proveedor_contacto_id, moneda_id;
             double tipo_cambio;
             double impuesto;
-            OrdenCompra ordenCompra, ordenCompraCliente;
+            OrdenCompra ordenCompra;
             Proveedor proveedor;
             ProveedorContacto proveedotContacto;
 
@@ -305,11 +298,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 else
                     impuesto = impuesto / 100;
 
-                if (string.IsNullOrWhiteSpace(txbOrdenCompraRelacionada.Text))
-                    ordenCompraCliente = null;
-                else if (BuscarClienteInline.ClienteID == -1)
-                    throw new ASSafeMessageException("Seleccione el cliente para poder agregar la orden de compra relacionada");
-
                 // Crear contacto
                 proveedor_contacto_id = ProveedorContactoID;
                 if (BuscarProveedorContacto.Nuevo && !string.IsNullOrWhiteSpace(BuscarProveedorContacto.NombreSeleccionado))
@@ -319,14 +307,15 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     proveedor_contacto_id = proveedotContacto.ID;
                 }
 
-                ordenCompra = new OrdenCompra();
-                ordenCompra.EmpresaID = EmpresaID;
-                ordenCompra.ProveedorID = ProveedorID;
-                ordenCompra.Descripcion = txbDescripcion.Text;
-                ordenCompra.ImpuestoPorc = impuesto;
-                ordenCompra.MonedaID = moneda_id;
-                ordenCompra.TipoCambio = tipo_cambio;
-                ordenCompra.ProveedorContactoID = proveedor_contacto_id;
+                ordenCompra = new OrdenCompra()
+                {
+                    EmpresaID = EmpresaID,
+                    ProveedorID = ProveedorID,
+                    ImpuestoPorc = impuesto,
+                    MonedaID = moneda_id,
+                    TipoCambio = tipo_cambio,
+                    ProveedorContactoID = proveedor_contacto_id
+                };
                 ordenCompra.Save();
 
                 OrdenCompraID = ordenCompra.ID;
@@ -386,7 +375,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             pnlCrear.Visible = true;
 
             LeerProveedor();
-            txbDescripcion.Focus();
+            BuscarProveedorContacto.Focus();
         }
 
         public void SeleccionarProveedorContacto(int id)

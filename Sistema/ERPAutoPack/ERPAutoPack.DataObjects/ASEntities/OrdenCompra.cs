@@ -451,7 +451,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "proveedor_id": _proveedor_id = field.ValueInt32(-1); break;
                     case "proveedor_contacto_id": _proveedor_contacto_id = field.ValueInt32(-1); break;
                     case "fecha": _fecha = field.ValueDateTime(); break;
-                    case "prefijo_numero": _prefijo_numero = field.ValueInt32(); break;
+                    case "prefijo_numero": _prefijo_numero = field.ValueInt32(true); break;
                     case "numero": _numero = field.ValueInt32(); break;
                     case "descripcion": _descripcion = field.ValueString(); break;
                     case "nota": _nota = field.ValueString(); break;

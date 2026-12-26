@@ -78,12 +78,6 @@ namespace ASWebFramework.ordenes_compra
             ReturnPage();
         }
 
-        protected void BuscarClienteInline_Seleccionado(object sender, EventArgs e)
-        {
-            hfldOrdenCompraRelacionadaID.Value = "-1";
-            txbOrdenCompraRelacionada.Text = "";
-        }
-
         protected void btnGuardar_Click(object sender, EventArgs e)
         {
             if (SetGuardado())
@@ -99,11 +93,6 @@ namespace ASWebFramework.ordenes_compra
         protected void btnImprimir_Click(object sender, EventArgs e)
         {
             Imprimir();
-        }
-
-        protected void btnRecibir_Click(object sender, EventArgs e)
-        {
-            
         }
 
         protected void btnCancelar_Click(object sender, EventArgs e)
@@ -238,14 +227,14 @@ namespace ASWebFramework.ordenes_compra
             {
                 ReadHeader();
                 ClearFieldsDetail();
-                txbDescripcion.Focus();
+                txbConcepto.Focus();
             }
         }
 
         protected void btnCancelDetail_Click(object sender, EventArgs e)
         {
             ClearFieldsDetail();
-            txbDescripcion.Focus();
+            txbConcepto.Focus();
         }
 
         protected void dlstDetail_ItemCommand(object source, DataListCommandEventArgs e)
@@ -258,7 +247,7 @@ namespace ASWebFramework.ordenes_compra
             {
                 case "Edit":
                     OpenDetail(id);
-                    txbDescripcion.Focus();
+                    txbConcepto.Focus();
                     break;
                 case "Delete":
                     MessageBox.Value = id.ToString();
@@ -326,20 +315,6 @@ namespace ASWebFramework.ordenes_compra
         }
         #endregion
 
-        protected void dlstFacturasProveedor_ItemCommand(object source, DataListCommandEventArgs e)
-        {
-            int id;
-
-            id = Convert.ToInt32(((HiddenField)e.Item.FindControl("hfldID")).Value);
-            switch (e.CommandName)
-            {
-                case "Delete":
-                    MessageBox.Value = id.ToString();
-                    MessageBox.ShowDialog("DeleteFactura", "¿Deseas borrar esta factura?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.DeleteCancel);
-                    break;
-            }
-        }
-
         protected void MessageBox_ButtonClick(object sender, EventArgs e)
         {
             if (MessageBox.ButtonResponse == AntaresSoft.ASUserControls.ASMessageBox.ButtonResponses.Ok ||
@@ -358,10 +333,6 @@ namespace ASWebFramework.ordenes_compra
                     case "DeleteArchivo":
                         DeleteArchivo(Convert.ToInt32(MessageBox.Value));
                         GetArchivos();
-                        break;
-                    case "DeleteFactura":
-                        if (DeleteFactura(Convert.ToInt32(MessageBox.Value)))
-                            ReadHeader();
                         break;
                 }
         }
@@ -452,29 +423,21 @@ namespace ASWebFramework.ordenes_compra
 
             lblMoneda.Visible = !edit;
             lblTipoCambio.Visible = !edit;
-            lblDescripcion.Visible = !edit;
             lblContacto.Visible = !edit;
             lblDireccionEnvio.Visible = !edit;
-            lblTerminosPago.Visible = !edit;
             lblNota.Visible = !edit;
             lblDescuento.Visible = !edit;
             divImpuestoPorcLectura.Visible = !edit;
-            lblOrdenCompraRelacionadaCliente.Visible = !edit;
-            lblOrdenCompraRelacionada.Visible = !edit;
 
             ddlMoneda.Visible = edit;
             txbTipoCambio.Visible = edit;
-            txbDescripcion.Visible = edit;
             BuscarProveedorContacto.Visible = edit;
             ddlDireccionEnvio.Visible = edit;
             ibtnAgregarDireccion.Visible = edit;
             divTipoCambio.Visible = edit || lblMoneda.Text != Moneda.MonedaLocalClave;
-            txbTerminosPago.Visible = edit;
             txbNota.Visible = edit;
             txbDescuento.Visible = edit;
             divImpuestoPorcEscritura.Visible = edit;
-            txbOrdenCompraRelacionada.Visible = edit;
-            BuscarClienteInline.Visible = edit;
 
             divCambiarProveedor.Visible = edit;
 
@@ -523,8 +486,6 @@ namespace ASWebFramework.ordenes_compra
                 hfldProveedorCorreo.Value = ordenCompra.Proveedor.Direccion.Correo;
                 lblProveedorNumero.Text = ordenCompra.Proveedor.Numero.ToString();
                 lblProveedorNombre.Text = ordenCompra.Proveedor.Nombre;
-                lblDescripcion.Text = ordenCompra.Descripcion;
-                txbDescripcion.Text = ordenCompra.Descripcion;
                 lblContacto.Text = ordenCompra.ProveedorContacto.Contacto;
 
                 if (!IsPostBack)
@@ -541,9 +502,6 @@ namespace ASWebFramework.ordenes_compra
                 lblCanceladoPor.Text = ordenCompra.CanceladoPor.Name;
                 lblFechaCancelado.Text = ordenCompra.FechaCancelado == null ? "-" : AppUtilities.GetFechaEspanol(ordenCompra.FechaCancelado.Value);
                 divCanceladoPor.Visible = ordenCompra.Cancelado;
-
-                if (!IsPostBack)
-                    BuscarClienteInline.Inicializar(EmpresaID);
 
                 lblNota.Text = Helper.FixTextoSaltoLinea(ordenCompra.Nota);
                 txbNota.Text = ordenCompra.Nota;
@@ -582,7 +540,6 @@ namespace ASWebFramework.ordenes_compra
                 // Habilitar botones y paneles según estatus
                 btnGuardar.Visible = !ReadOnly;
                 btnEditar.Visible = ordenCompra.Guardado && !ordenCompra.Aprobado && !ordenCompra.Cancelado;
-                btnRecibir.Visible = ordenCompra.Guardado && !ordenCompra.Cancelado;
                 btnCancelar.Visible = !ordenCompra.Cancelado;
 
                 divTipoCambio.Visible = ordenCompra.Moneda.Clave != MonedaLocal;
@@ -652,7 +609,6 @@ namespace ASWebFramework.ordenes_compra
                 if (ordenCompra.ProveedorID != ProveedorID)
                     ordenCompra.ProveedorID = ProveedorID;
 
-                ordenCompra.Descripcion = txbDescripcion.Text;
                 ordenCompra.ProveedorContactoID = proveedor_contacto_id;
                 ordenCompra.DireccionEnvioID = Convert.ToInt32(ddlDireccionEnvio.SelectedValue) == ordenCompra.Empresa.DireccionID ? -1 : Convert.ToInt32(ddlDireccionEnvio.SelectedValue);
                 ordenCompra.Nota = txbNota.Text;
@@ -1005,27 +961,6 @@ namespace ASWebFramework.ordenes_compra
             {
                 this.SetPageErrorMessage(AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar imprimir orden de compra"));
             }
-        }
-
-        private bool DeleteFactura(int id)
-        {
-            try
-            {
-                if (id == -1)
-                    return false;
-
-                return true;
-            }
-            catch (ASSafeMessageException e)
-            {
-                ShowErrorMessageBox(e.Message);
-            }
-            catch (Exception e)
-            {
-                this.SetPageErrorMessage(AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar borrar la factura"));
-            }
-
-            return false;
         }
 
         #region Archivos
