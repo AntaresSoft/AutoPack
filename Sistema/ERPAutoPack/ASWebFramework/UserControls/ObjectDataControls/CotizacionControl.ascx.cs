@@ -26,11 +26,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             get => (int)(ViewState["ClienteID"] ?? -1);
             set => ViewState.Add("ClienteID", value);
         }
-        private int ClienteContactoID
-        {
-            get => Convert.ToInt32(hfldClienteContactoID.Value);
-            set => hfldClienteContactoID.Value = value.ToString();
-        }
         private string MonedaLocal
         {
             get => ViewState["MonedaLocal"] as string;
@@ -98,9 +93,15 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             SeleccionarCliente(ClienteControl.ClienteID);
         }
 
-        protected void BuscarClienteContacto_Seleccionado(object sender, EventArgs e)
+        protected void BuscarClienteContacto_AgregarNuevo(object sender, EventArgs e)
         {
-            SeleccionarClienteContacto(BuscarClienteContacto.ClienteContactoID);
+            ContactoControl.Add();
+            ContactoControl.SetCliente(ClienteID);
+        }
+
+        protected void ContactoControl_Saved(object sender, EventArgs e)
+        {
+            SeleccionarContacto(ContactoControl.ClienteContactoID);
         }
 
         protected void ddlMoneda_SelectedIndexChanged(object sender, EventArgs e)
@@ -216,7 +217,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         {
             CotizacionID = -1;
             ClienteID = -1;
-            ClienteContactoID = -1;
             lblNombre.Text = "";
             lblTelefono.Text = "";
             lblCorreo.Text = "";
@@ -268,9 +268,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
                 // Contactos
                 BuscarClienteContacto.Inicializar(ClienteID);
-                ClienteContactoID = -1;
-                if (!cliente.Contactos.Any())
-                    BuscarClienteContacto.Agregar(true);
             }
             catch (ASSafeMessageException e)
             {
@@ -287,12 +284,10 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         private bool CrearCotizacion()
         {
             // Guardar datos del objeto
-            int cliente_contacto_id, moneda_id;
+            int moneda_id;
             double tipo_cambio;
             double impuesto;
             Cotizacion cotizacion;
-            Cliente cliente;
-            ClienteContacto clienteContacto;
 
             try
             {
@@ -303,15 +298,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 else
                     impuesto = impuesto / 100;
 
-                // Crear contacto
-                cliente_contacto_id = ClienteContactoID;
-                if (BuscarClienteContacto.Nuevo && !string.IsNullOrWhiteSpace(BuscarClienteContacto.NombreSeleccionado))
-                {
-                    cliente = new Cliente(ClienteID);
-                    clienteContacto = cliente.AgregarContacto(BuscarClienteContacto.NombreSeleccionado);
-                    cliente_contacto_id = clienteContacto.ID;
-                }
-
                 cotizacion = new Cotizacion()
                 {
                     EmpresaID = EmpresaID,
@@ -319,7 +305,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     ImpuestoPorc = impuesto,
                     MonedaID = moneda_id,
                     TipoCambio = tipo_cambio,
-                    ClienteContactoID = cliente_contacto_id,
+                    ClienteContactoID = BuscarClienteContacto.ClienteContactoID,
                     TiempoEntrega = txbTiempoEntrega.Text,
                     TerminosPago = txbTerminosPago.Text
                 };
@@ -355,17 +341,10 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             return false;
         }
 
-        private void BuscarContactos(string buscar)
+        private void SeleccionarContacto(int clienteContactoId)
         {
-            try
-            {
-                BuscarClienteContacto.Buscar(buscar);
-            }
-            catch (Exception e)
-            {
-                lblErrorMessageCrear.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar buscar contacto");
-                return;
-            }
+            BuscarClienteContacto.Inicializar(ClienteID);
+            BuscarClienteContacto.Seleccionar(clienteContactoId);
         }
 
         private void CopiarArchivos(Cotizacion newCotizacion, int copiarDeCotizacionId)
@@ -425,20 +404,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             BuscarClienteContacto.Focus();
         }
 
-        public void SeleccionarClienteContacto(int id)
-        {
-            ClienteContacto contacto;
-
-            contacto = new ClienteContacto(id);
-            ClienteContactoID = contacto.ID;
-        }
-
-        public void CopiarCotizacion(int empresaId, int copiarDecotizacionId)
+        public void CopiarCotizacion(int empresaId, int copiarDeCotizacionId)
         {
             Add(empresaId);
 
             Copiar = true;
-            CopiarDeCotizacionID = copiarDecotizacionId;
+            CopiarDeCotizacionID = copiarDeCotizacionId;
         }
         #endregion
     }

@@ -9,9 +9,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls
     public partial class BuscarClienteContacto : System.Web.UI.UserControl
     {
         #region Event Handlers
-        public event EventHandler Cerrado;
-        public event EventHandler Seleccionado;
-        public event EventHandler NoEncontrado;
+        public event EventHandler AgregarNuevo;
         #endregion
 
         #region Private Properties
@@ -20,26 +18,13 @@ namespace ASWebFramework.UserControls.BuscadoresControls
             get => (int)(ViewState["ClienteID"] ?? -1);
             set => ViewState.Add("ClienteID", value);
         }
-        private int PrevSeleccionadoID
-        {
-            get => (int)(ViewState["PrevSeleccionadoID"] ?? -1);
-            set => ViewState.Add("PrevSeleccionadoID", value);
-        }
         #endregion
 
         #region Public Properties
         public int ClienteContactoID
         {
-            get => (int)(ViewState["ClienteContactoID"] ?? -1);
-            set => ViewState.Add("ClienteContactoID", value);
+            get => Convert.ToInt32(ddlContactos.SelectedValue);
         }
-        public bool Nuevo
-        {
-            get => (bool)(ViewState["Nuevo"] ?? false);
-            set => ViewState.Add("Nuevo", value);
-        }
-        public string NombreSeleccionado => txbSeleccionado.Text.Trim();
-        public bool MostrarNoEncontrado { get; set; }
         #endregion
 
         #region Events
@@ -50,32 +35,19 @@ namespace ASWebFramework.UserControls.BuscadoresControls
 
         protected void ibtnAbrirBusqueda_Click(object sender, System.Web.UI.ImageClickEventArgs e)
         {
-            Abrir();
+            IniciarBuscador();
+            txbBuscar.Focus();
         }
 
         protected void ibtnAgregar_Click(object sender, System.Web.UI.ImageClickEventArgs e)
         {
-            Agregar();
-        }
-
-        protected void ibtnCancelar_Click(object sender, System.Web.UI.ImageClickEventArgs e)
-        {
-            ClearSeleccionado();
-            if (Nuevo && PrevSeleccionadoID != -1)
-                Seleccionar(PrevSeleccionadoID, false);
-            else
-                PrevSeleccionadoID = -1;
-            IniciarBuscador();
+            AgregarNuevo?.Invoke(this, EventArgs.Empty);
         }
 
         protected void btnBuscar_Click(object sender, EventArgs e)
         {
             Buscar(txbBuscar.Text);
-        }
-
-        protected void lbtnCerrar_Click(object sender, EventArgs e)
-        {
-            Cerrar();
+            txbBuscar.Focus();
         }
 
         protected void repResultados_ItemCommand(object source, RepeaterCommandEventArgs e)
@@ -93,83 +65,27 @@ namespace ASWebFramework.UserControls.BuscadoresControls
         #endregion
 
         #region Private Methods
-        private void IniciarBuscador()
+        private void ReadDataSources()
         {
-            Nuevo = false;
-
-            txbBuscar.Text = "";
-
-            ibtnAbrirBusqueda.Visible = true;
-            ibtnAgregar.Visible = true;
-            if (ClienteContactoID == -1)
-                ibtnCancelar.Visible = false;
-
-            divBusqueda.Visible = false;
-            divResultados.Visible = true;
-            divNoResultados.Visible = false;
+            ddlContactos.DataSource = ClienteContacto.GetListByClienteID(ClienteID, true);
+            ddlContactos.DataBind();
         }
 
         private void ClearSeleccionado()
         {
-            ClienteContactoID = -1;
-            txbSeleccionado.Text = "";
-            txbSeleccionado.ReadOnly = true;
+            ddlContactos.SelectedIndex = 0;
         }
 
-        private List<ClienteContacto> BuscarTodos()
+        private void IniciarBuscador()
         {
-            // Regresar lista de todos los objetos;
-
-            return ClienteContacto.GetListByClienteID(ClienteID);
+            txbBuscar.Text = "";
+            divBusqueda.Visible = true;
+            divPanelResultados.Visible = false;
+            divResultados.Visible = false;
+            divNoResultados.Visible = false;
         }
 
-        private void MostrarResultados(List<ClienteContacto> encontrados)
-        {
-            MostrarNoEncontrado = true;
-            if (encontrados.Count == 0)
-            {
-                divResultados.Visible = false;
-                divNoResultados.Visible = true;
-
-                NoEncontrado?.Invoke(this, EventArgs.Empty);
-            }
-
-            repResultados.DataSource = encontrados;
-            repResultados.DataBind();
-
-            if (encontrados.Count > 0 || MostrarNoEncontrado)
-                divBusqueda.Visible = true;
-        }
-        #endregion
-
-        #region Public Methods
-        public void Inicializar(int clienteId)
-        {
-            ClienteID = clienteId;
-            ClearSeleccionado();
-            PrevSeleccionadoID = -1;
-            IniciarBuscador();
-        }
-
-        public void Abrir()
-        {
-            // Abrir buscador mostrando todos los objetos
-            Buscar();
-        }
-
-        public void Cerrar(bool seleccionado = false)
-        {
-            // Cerrar buscador, indicar si se selecciono un objeto
-
-            divBusqueda.Visible = false;
-
-            if (seleccionado)
-                Seleccionado?.Invoke(this, EventArgs.Empty);
-
-            Cerrado?.Invoke(this, EventArgs.Empty);
-        }
-
-        public void Buscar(string buscar = null)
+        private void Buscar(string buscar = null)
         {
             // Buscar contactos
             List<ClienteContacto> encontrados;
@@ -177,7 +93,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls
             IniciarBuscador();
 
             encontrados = null;
-            buscar = buscar != null ? buscar.Trim() : null;
+            buscar = buscar?.Trim();
 
             if (string.IsNullOrWhiteSpace(buscar))
                 encontrados = BuscarTodos();
@@ -185,41 +101,40 @@ namespace ASWebFramework.UserControls.BuscadoresControls
                 encontrados = ClienteContacto.Buscar(ClienteContacto.GetListByClienteID(ClienteID), buscar);
 
             if (encontrados != null)
-                MostrarResultados(encontrados.OrderBy(c => c.Contacto).ToList());
+                MostrarResultados(encontrados.OrderBy(c => c.Nombre).ToList());
         }
 
-        public void Agregar(bool addOnly = false)
+        private List<ClienteContacto> BuscarTodos() => ClienteContacto.GetListByClienteID(ClienteID);
+
+        private void MostrarResultados(List<ClienteContacto> encontrados)
         {
+            divPanelResultados.Visible = true;
+
+            if (encontrados.Count > 0)
+                divResultados.Visible = true;
+            else
+                divNoResultados.Visible = true;
+
+            repResultados.DataSource = encontrados;
+            repResultados.DataBind();
+        }
+        #endregion
+
+        #region Public Methods
+        public void Inicializar(int clienteId)
+        {
+            ClienteID = clienteId;
+            ReadDataSources();
             ClearSeleccionado();
-            IniciarBuscador();
 
-            Nuevo = true;
-            txbSeleccionado.Text = "";
-            txbSeleccionado.ReadOnly = false;
-            txbSeleccionado.Focus();
-
-            ibtnAbrirBusqueda.Visible = false;
-            ibtnAgregar.Visible = false;
-            ibtnCancelar.Visible = !addOnly;
+            repResultados.DataSource = null;
+            repResultados.DataBind();
         }
 
         public void Seleccionar(int id, bool cerrarVentana = true)
         {
-            ClienteContacto seleccionado;
-
-            if (id == -1)
-                ClearSeleccionado();
-            else
-            {
-                seleccionado = new ClienteContacto(id);
-                ClienteContactoID = seleccionado.ID;
-                txbSeleccionado.Text = seleccionado.Contacto;
-                ibtnCancelar.Visible = true;
-            }
-            PrevSeleccionadoID = id;
-
-            if (cerrarVentana)
-                Cerrar(true);
+            if (ddlContactos.Items.FindByValue(id.ToString()) != null)
+                ddlContactos.SelectedValue = id.ToString();
         }
         #endregion
     }

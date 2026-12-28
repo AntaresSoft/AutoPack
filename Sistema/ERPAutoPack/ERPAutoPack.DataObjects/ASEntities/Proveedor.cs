@@ -27,6 +27,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private bool _direccionesLoaded;
         private List<ProveedorContacto> _contactos;
         private bool _contactosLoaded;
+
+        private string _prevNombre;
         #endregion
 
         #region Public Properties
@@ -180,6 +182,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _direccionesLoaded = false;
             _contactos = new List<ProveedorContacto>();
             _contactosLoaded = false;
+
+            _prevNombre = _nombre;
         }
 
         protected override void SetRecordForSave(ASDatabase.ASDBRecord record)
@@ -224,6 +228,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     default: break;
                 }
             }
+
+            _prevNombre = _nombre;
         }
 
         protected override bool BeforeSave()
@@ -232,6 +238,16 @@ namespace ERPAutoPack.DataObjects.ASEntities
             ValidateNotDuplicated(_empresa_id, _rfc, _nombre_fiscal, id);
 
             return base.BeforeSave();
+        }
+
+        protected override void AfterSave()
+        {
+            if (!IsNew && _nombre != _prevNombre)
+            {
+                ProveedorContacto.ActualizarNombreEmpresa(this);
+            }
+
+            base.AfterSave();
         }
         #endregion
 
@@ -400,7 +416,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
             return newDireccion;
         }
-        public ProveedorContacto AgregarContacto(string contacto) => ProveedorContacto.AgregarContactoAProveedorByProveedorID(ID, contacto);
+        public ProveedorContacto AgregarContacto(string nombre, string telefono = null, string correo = null, string departamento = null, string puesto = null)
+            => ProveedorContacto.AgregarContacto(this, nombre, telefono, correo, departamento, puesto);
+        public ProveedorContacto AgregarContacto(Contacto contacto) =>
+            ProveedorContacto.AgregarContactoAProveedor(this, contacto);
 
         public static List<Proveedor> Buscar(List<Proveedor> lista, string textoBuscar)
         {

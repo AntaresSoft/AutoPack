@@ -276,6 +276,7 @@
     <Content Include="UserControls\BuscadoresControls\BuscarProductoSAT.ascx" />
     <Content Include="UserControls\BuscadoresControls\BuscarProveedor.ascx" />
     <Content Include="UserControls\BuscadoresControls\BuscarProveedorContacto.ascx" />
+    <Content Include="UserControls\BuscadoresControls\BuscarProveedorInline.ascx" />
     <Content Include="UserControls\BuscadoresControls\BuscarUnidadMedidaSAT.ascx" />
     <Content Include="UserControls\CustomControls\AdjuntarArchivosControl.ascx" />
     <Content Include="UserControls\CustomControls\AgregarComprobanteCfdiRelacionado.ascx" />
@@ -295,6 +296,7 @@
     <Content Include="UserControls\FrameworkControls\UserMenuControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ClienteControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ComprobanteCFDIControl.ascx" />
+    <Content Include="UserControls\ObjectDataControls\ContactoControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\CotizacionControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\DireccionControl.ascx" />
     <Content Include="UserControls\ObjectDataControls\ObjectDataTemplateControl.ascx" />
@@ -813,6 +815,13 @@
     <Compile Include="UserControls\BuscadoresControls\BuscarProveedorContacto.ascx.designer.cs">
       <DependentUpon>BuscarProveedorContacto.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\BuscadoresControls\BuscarProveedorInline.ascx.cs">
+      <DependentUpon>BuscarProveedorInline.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\BuscadoresControls\BuscarProveedorInline.ascx.designer.cs">
+      <DependentUpon>BuscarProveedorInline.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\BuscadoresControls\BuscarUnidadMedidaSAT.ascx.cs">
       <DependentUpon>BuscarUnidadMedidaSAT.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -945,6 +954,13 @@
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\ComprobanteCFDIControl.ascx.designer.cs">
       <DependentUpon>ComprobanteCFDIControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ObjectDataControls\ContactoControl.ascx.cs">
+      <DependentUpon>ContactoControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ObjectDataControls\ContactoControl.ascx.designer.cs">
+      <DependentUpon>ContactoControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\ObjectDataControls\CotizacionControl.ascx.cs">
       <DependentUpon>CotizacionControl.ascx</DependentUpon>

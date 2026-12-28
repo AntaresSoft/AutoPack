@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.UserControls.ObjectDataControls {
-    
-    
-    public partial class ClienteControl {
-        
+namespace ASWebFramework.UserControls.ObjectDataControls
+{
+
+
+    public partial class ClienteControl
+    {
+
         /// <summary>
         /// upData control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upData;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// pnlData control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlData;
-        
+
         /// <summary>
         /// divNumero control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divNumero;
-        
+
         /// <summary>
         /// lblNumero control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblNumero;
-        
+
         /// <summary>
         /// Tabs control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASTabs Tabs;
-        
+
         /// <summary>
         /// divGeneral control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divGeneral;
-        
+
         /// <summary>
         /// txbNombre control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNombre;
-        
+
         /// <summary>
         /// rfvNombre control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvNombre;
-        
+
         /// <summary>
         /// lblRFCLabel control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRFCLabel;
-        
+
         /// <summary>
         /// txbRFC control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbRFC;
-        
+
         /// <summary>
         /// revRFC control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revRFC;
-        
+
         /// <summary>
         /// divEsExtrangero control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divEsExtrangero;
-        
+
         /// <summary>
         /// chbExtranjero control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chbExtranjero;
-        
+
         /// <summary>
         /// divNumRegIdTrib control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divNumRegIdTrib;
-        
+
         /// <summary>
         /// txbNumRegIdTrib control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNumRegIdTrib;
-        
+
         /// <summary>
         /// revNumRegIdTrib control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revNumRegIdTrib;
-        
+
         /// <summary>
         /// txbNombreFiscal control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNombreFiscal;
-        
+
         /// <summary>
         /// divActivo control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divActivo;
-        
+
         /// <summary>
         /// chbActivo control.
         /// </summary>
@@ -191,70 +193,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chbActivo;
-        
-        /// <summary>
-        /// pnlContactos control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlContactos;
-        
-        /// <summary>
-        /// hfldContactoID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfldContactoID;
-        
-        /// <summary>
-        /// lbxContactos control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ListBox lbxContactos;
-        
-        /// <summary>
-        /// txbContacto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbContacto;
-        
-        /// <summary>
-        /// ibtnGuardarContacto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton ibtnGuardarContacto;
-        
-        /// <summary>
-        /// ibtnBorrarContacto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton ibtnBorrarContacto;
-        
-        /// <summary>
-        /// ibtnCancelarContacto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton ibtnCancelarContacto;
-        
+
         /// <summary>
         /// divDirecciones control.
         /// </summary>
@@ -263,7 +202,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDirecciones;
-        
+
         /// <summary>
         /// divDireccion control.
         /// </summary>
@@ -272,7 +211,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDireccion;
-        
+
         /// <summary>
         /// txbDireccion control.
         /// </summary>
@@ -281,7 +220,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbDireccion;
-        
+
         /// <summary>
         /// txbDireccion2 control.
         /// </summary>
@@ -290,7 +229,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbDireccion2;
-        
+
         /// <summary>
         /// txbCiudad control.
         /// </summary>
@@ -299,7 +238,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbCiudad;
-        
+
         /// <summary>
         /// txbEstado control.
         /// </summary>
@@ -308,7 +247,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbEstado;
-        
+
         /// <summary>
         /// ddlPais control.
         /// </summary>
@@ -317,7 +256,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlPais;
-        
+
         /// <summary>
         /// lblCPLabel control.
         /// </summary>
@@ -326,7 +265,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCPLabel;
-        
+
         /// <summary>
         /// txbCP control.
         /// </summary>
@@ -335,7 +274,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbCP;
-        
+
         /// <summary>
         /// txbTelefono control.
         /// </summary>
@@ -344,7 +283,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbTelefono;
-        
+
         /// <summary>
         /// txbCorreo control.
         /// </summary>
@@ -353,7 +292,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbCorreo;
-        
+
         /// <summary>
         /// revCorreo control.
         /// </summary>
@@ -362,7 +301,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revCorreo;
-        
+
         /// <summary>
         /// divPanelDirecciones control.
         /// </summary>
@@ -371,7 +310,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPanelDirecciones;
-        
+
         /// <summary>
         /// lbtnAgregarDireccion control.
         /// </summary>
@@ -380,7 +319,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnAgregarDireccion;
-        
+
         /// <summary>
         /// lbtnVerListaDirecciones control.
         /// </summary>
@@ -389,7 +328,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnVerListaDirecciones;
-        
+
         /// <summary>
         /// divListaDirecciones control.
         /// </summary>
@@ -398,7 +337,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divListaDirecciones;
-        
+
         /// <summary>
         /// dlstListaDirecciones control.
         /// </summary>
@@ -407,7 +346,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlstListaDirecciones;
-        
+
         /// <summary>
         /// lbtnAgregarDireccion2 control.
         /// </summary>
@@ -416,7 +355,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnAgregarDireccion2;
-        
+
         /// <summary>
         /// lbtnVerListaDireccionesRegresar control.
         /// </summary>
@@ -425,16 +364,169 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnVerListaDireccionesRegresar;
-        
+
         /// <summary>
-        /// divOtros control.
+        /// divContactos control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divOtros;
-        
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divContactos;
+
+        /// <summary>
+        /// pnlContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlContacto;
+
+        /// <summary>
+        /// divDatosContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDatosContacto;
+
+        /// <summary>
+        /// txbContactoNombre control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbContactoNombre;
+
+        /// <summary>
+        /// rfvContactoNombre control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvContactoNombre;
+
+        /// <summary>
+        /// txbContactoTelefono control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbContactoTelefono;
+
+        /// <summary>
+        /// txbContactoCorreo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbContactoCorreo;
+
+        /// <summary>
+        /// revContactoCorreo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revContactoCorreo;
+
+        /// <summary>
+        /// txbContactoDepartamento control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbContactoDepartamento;
+
+        /// <summary>
+        /// txbContactoPuesto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbContactoPuesto;
+
+        /// <summary>
+        /// divContactoButtonsPanel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divContactoButtonsPanel;
+
+        /// <summary>
+        /// btnAddContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddContacto;
+
+        /// <summary>
+        /// btnSaveContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSaveContacto;
+
+        /// <summary>
+        /// btnCancelContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancelContacto;
+
+        /// <summary>
+        /// btnDeleteContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDeleteContacto;
+
+        /// <summary>
+        /// lblErrorMessageContacto control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblErrorMessageContacto;
+
+        /// <summary>
+        /// dlstContactos control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DataList dlstContactos;
+
+        /// <summary>
+        /// divProgramacionPago control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divProgramacionPago;
+
         /// <summary>
         /// txbPeriodoPago control.
         /// </summary>
@@ -443,7 +535,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbPeriodoPago;
-        
+
         /// <summary>
         /// revPeriodoPago control.
         /// </summary>
@@ -452,7 +544,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revPeriodoPago;
-        
+
         /// <summary>
         /// ddlDiaDePago control.
         /// </summary>
@@ -461,7 +553,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlDiaDePago;
-        
+
         /// <summary>
         /// divDatosFiscales control.
         /// </summary>
@@ -470,7 +562,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDatosFiscales;
-        
+
         /// <summary>
         /// divTipoPersona control.
         /// </summary>
@@ -479,7 +571,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTipoPersona;
-        
+
         /// <summary>
         /// rbtnlTipoPersona control.
         /// </summary>
@@ -488,7 +580,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButtonList rbtnlTipoPersona;
-        
+
         /// <summary>
         /// ddlRegimenFiscal control.
         /// </summary>
@@ -497,7 +589,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlRegimenFiscal;
-        
+
         /// <summary>
         /// ddlUsoCFDI control.
         /// </summary>
@@ -506,7 +598,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlUsoCFDI;
-        
+
         /// <summary>
         /// ddlIVAAplicar control.
         /// </summary>
@@ -515,7 +607,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlIVAAplicar;
-        
+
         /// <summary>
         /// btnSave control.
         /// </summary>
@@ -524,7 +616,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-        
+
         /// <summary>
         /// btnCancel control.
         /// </summary>
@@ -533,7 +625,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
-        
+
         /// <summary>
         /// btnDelete control.
         /// </summary>
@@ -542,7 +634,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDelete;
-        
+
         /// <summary>
         /// lblErrorMessage control.
         /// </summary>
@@ -551,7 +643,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessage;
-        
+
         /// <summary>
         /// DireccionControl control.
         /// </summary>

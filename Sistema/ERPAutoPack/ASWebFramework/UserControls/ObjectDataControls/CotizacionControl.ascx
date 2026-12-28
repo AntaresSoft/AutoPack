@@ -3,6 +3,7 @@
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarCliente.ascx" TagPrefix="uc1" TagName="BuscarCliente" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ClienteControl.ascx" TagPrefix="uc1" TagName="ClienteControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarClienteContacto.ascx" TagPrefix="uc1" TagName="BuscarClienteContacto" %>
+<%@ Register Src="~/UserControls/ObjectDataControls/ContactoControl.ascx" TagPrefix="uc1" TagName="ContactoControl" %>
 <div class="control-cotizacion">
     <asp:UpdatePanel ID="upData" runat="server">
         <ContentTemplate>
@@ -58,8 +59,7 @@
                             <div class="as-field contacto">
                                 <div class="as-label">Contacto:</div>
                                 <div class="as-value">
-                                    <asp:HiddenField ID="hfldClienteContactoID" runat="server" Value="-1" />
-                                    <uc1:BuscarClienteContacto runat="server" ID="BuscarClienteContacto" OnSeleccionado="BuscarClienteContacto_Seleccionado" />
+                                    <uc1:BuscarClienteContacto runat="server" ID="BuscarClienteContacto" OnAgregarNuevo="BuscarClienteContacto_AgregarNuevo" />
                                 </div>
                             </div>
                             <div id="divMoneda" runat="server" class="as-field moneda as-required">
@@ -101,7 +101,7 @@
                         </div>
                         <div class="as-buttons-area">
                             <div class="required-fields-note"><span class="indicator">*</span> Campos requeridos</div>
-                            <asp:Button ID="btnCrearCotizacion" runat="server" Text="Guardar" ValidationGroup="Crear" CssClass="as-btn-save" OnClick="btnCrearCotizacion_Click" />
+                            <asp:Button ID="btnCrearCotizacion" runat="server" Text="Crear cotización" ValidationGroup="Crear" CssClass="as-btn-save" OnClick="btnCrearCotizacion_Click" />
                             <asp:Button ID="btnCambiarCliente" runat="server" Text="Seleccionar otro cliente" OnClick="btnCambiarCliente_Click" />
                             <asp:Button ID="btnCancel" runat="server" Text="Cancelar" CssClass="as-btn-cancel" OnClick="btnCancel_Click" />
                             <div class="as-error-message">
@@ -114,3 +114,4 @@
         </ContentTemplate>
     </asp:UpdatePanel>
 </div>
+<uc1:ContactoControl runat="server" ID="ContactoControl" OnSaved="ContactoControl_Saved" />

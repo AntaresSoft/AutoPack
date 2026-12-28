@@ -30,6 +30,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private bool _direccionesLoaded;
         private List<ClienteContacto> _contactos;
         private bool _contactosLoaded;
+
+        private string _prevNombre;
         #endregion
 
         #region Public Properties
@@ -211,6 +213,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _direccionesLoaded = false;
             _contactos = new List<ClienteContacto>();
             _contactosLoaded = false;
+
+            _prevNombre = _nombre;
         }
 
         protected override void SetRecordForSave(ASDatabase.ASDBRecord record)
@@ -261,6 +265,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     default: break;
                 }
             }
+
+            _prevNombre = _nombre;
         }
 
         protected override bool BeforeSave()
@@ -269,6 +275,16 @@ namespace ERPAutoPack.DataObjects.ASEntities
             ValidateNotDuplicated(_empresa_id, _rfc, _nombre_fiscal, id);
 
             return base.BeforeSave();
+        }
+
+        protected override void AfterSave()
+        {
+            if (!IsNew && _nombre != _prevNombre)
+            {
+                ClienteContacto.ActualizarNombreEmpresa(this);
+            }
+
+            base.AfterSave();
         }
         #endregion
 
@@ -437,7 +453,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
             return newDireccion;
         }
-        public ClienteContacto AgregarContacto(string contacto) => ClienteContacto.AgregarContactoAClienteByClienteID(ID, contacto);
+        public ClienteContacto AgregarContacto(string nombre, string telefono = null, string correo = null, string departamento = null, string puesto = null)
+            => ClienteContacto.AgregarContacto(this, nombre, telefono, correo, departamento, puesto);
+        public ClienteContacto AgregarContacto(Contacto contacto) =>
+            ClienteContacto.AgregarContactoACliente(this, contacto);
 
         public static List<Cliente> Buscar(List<Cliente> lista, string textoBuscar)
         {

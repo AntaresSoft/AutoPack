@@ -159,15 +159,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         protected global::System.Web.UI.WebControls.Label lblCreadoPor;
 
         /// <summary>
-        /// hfldProveedorContactoID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfldProveedorContactoID;
-
-        /// <summary>
         /// BuscarProveedorContacto control.
         /// </summary>
         /// <remarks>
@@ -292,5 +283,14 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessageCrear;
+
+        /// <summary>
+        /// ContactoControl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ASWebFramework.UserControls.ObjectDataControls.ContactoControl ContactoControl;
     }
 }

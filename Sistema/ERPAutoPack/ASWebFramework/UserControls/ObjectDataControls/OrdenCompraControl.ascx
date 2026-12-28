@@ -3,6 +3,7 @@
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedor.ascx" TagPrefix="uc1" TagName="BuscarProveedor" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ProveedorControl.ascx" TagPrefix="uc1" TagName="ProveedorControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedorContacto.ascx" TagPrefix="uc1" TagName="BuscarProveedorContacto" %>
+<%@ Register Src="~/UserControls/ObjectDataControls/ContactoControl.ascx" TagPrefix="uc1" TagName="ContactoControl" %>
 <div class="control-orden-compra">
     <asp:UpdatePanel ID="upData" runat="server">
         <ContentTemplate>
@@ -58,8 +59,7 @@
                             <div class="as-field contacto">
                                 <div class="as-label">Contacto:</div>
                                 <div class="as-value">
-                                    <asp:HiddenField ID="hfldProveedorContactoID" runat="server" Value="-1" />
-                                    <uc1:BuscarProveedorContacto runat="server" ID="BuscarProveedorContacto" OnSeleccionado="BuscarProveedorContacto_Seleccionado" />
+                                    <uc1:BuscarProveedorContacto runat="server" ID="BuscarProveedorContacto" OnAgregarNuevo="BuscarProveedorContacto_AgregarNuevo" />
                                 </div>
                             </div>
                             <div id="divMoneda" runat="server" class="as-field moneda as-required">
@@ -106,3 +106,4 @@
         </ContentTemplate>
     </asp:UpdatePanel>
 </div>
+<uc1:ContactoControl runat="server" ID="ContactoControl" OnSaved="ContactoControl_Saved" />

@@ -69,6 +69,15 @@ namespace ASWebFramework.ordenes_compra
         protected global::System.Web.UI.WebControls.Button btnImprimir;
 
         /// <summary>
+        /// btnCopiar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCopiar;
+
+        /// <summary>
         /// btnCancelar control.
         /// </summary>
         /// <remarks>
@@ -123,6 +132,15 @@ namespace ASWebFramework.ordenes_compra
         protected global::ASWebFramework.UserControls.CustomControls.SeleccionarProveedorControl SeleccionarProveedorControl;
 
         /// <summary>
+        /// ContactoControl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ASWebFramework.UserControls.ObjectDataControls.ContactoControl ContactoControl;
+
+        /// <summary>
         /// ProveedorControl control.
         /// </summary>
         /// <remarks>
@@ -148,6 +166,15 @@ namespace ASWebFramework.ordenes_compra
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.DireccionControl DireccionControl;
+
+        /// <summary>
+        /// OrdenCompraControl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ASWebFramework.UserControls.ObjectDataControls.OrdenCompraControl OrdenCompraControl;
 
         /// <summary>
         /// pnlHeader control.

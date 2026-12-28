@@ -11,7 +11,6 @@ namespace ASWebFramework.UserControls.BuscadoresControls
         #region Event Handlers
         public event EventHandler Cerrado;
         public event EventHandler Seleccionado;
-        public event EventHandler Cancelado;
         public event EventHandler NuevoCliente;
         public event EventHandler NoEncontrado;
         public event EventHandler Click;
@@ -36,24 +35,8 @@ namespace ASWebFramework.UserControls.BuscadoresControls
         public bool BotonAgregar
         {
             get => (bool)(ViewState["BotonAgregar"] ?? false);
-            set
-            {
-                ViewState.Add("BotonAgregar", value);
-                ibtnAgregar.Visible = value;
-            }
+            set => ViewState.Add("BotonAgregar", value);
         }
-        public bool Enabled
-        {
-            get => (bool)(ViewState["Enabled"] ?? true);
-            set
-            {
-                ViewState.Add("Enabled", value);
-                ibtnAbrirBusqueda.Visible = value;
-                ibtnAgregar.Visible = value;
-                if (!value)
-                    ibtnCancelar.Visible = value;
-            }
-        }   
         #endregion
 
         #region Events
@@ -82,7 +65,6 @@ namespace ASWebFramework.UserControls.BuscadoresControls
             ClearSeleccionado();
             IniciarBuscador();
 
-            Cancelado?.Invoke(this, EventArgs.Empty);
             Click?.Invoke(this, EventArgs.Empty);
         }
 
@@ -121,8 +103,8 @@ namespace ASWebFramework.UserControls.BuscadoresControls
         {
             txbBuscar.Text = "";
 
-            ibtnAbrirBusqueda.Visible = Enabled;
-            ibtnAgregar.Visible = BotonAgregar && Enabled;
+            ibtnAbrirBusqueda.Visible = true;
+            ibtnAgregar.Visible = BotonAgregar;
             if (ClienteID == -1)
                 ibtnCancelar.Visible = false;
 
@@ -136,8 +118,6 @@ namespace ASWebFramework.UserControls.BuscadoresControls
             ClienteID = -1;
             txbSeleccionado.Text = "";
             txbSeleccionado.ReadOnly = true;
-            ibtnAgregar.Visible = BotonAgregar && Enabled;
-            ibtnCancelar.Visible = false;
         }
 
         private List<Cliente> BuscarTodos()
@@ -222,7 +202,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls
                 seleccionado = new Cliente(id);
                 ClienteID = seleccionado.ID;
                 txbSeleccionado.Text = seleccionado.Nombre;
-                ibtnCancelar.Visible = Enabled;
+                ibtnCancelar.Visible = true;
             }
 
             if (cerrarVentana)

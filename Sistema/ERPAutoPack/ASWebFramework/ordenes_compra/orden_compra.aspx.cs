@@ -1,6 +1,7 @@
 ﻿using AntaresSoft;
 using AntaresSoft.AppEventArgs;
 using AntaresSoft.ASWebFrameworkLib;
+using ASWebFramework.UserControls.ObjectDataControls;
 using ERPAutoPack.DataObjects.ASEntities;
 using System;
 using System.Collections.Generic;
@@ -95,6 +96,11 @@ namespace ASWebFramework.ordenes_compra
             Imprimir();
         }
 
+        protected void btnCopiar_Click(object sender, EventArgs e)
+        {
+            OrdenCompraControl.CopiarOrdenCompra(EmpresaID, OrdenCompraID);
+        }
+
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
             MessageBox.ShowDialog("Cancelar", "¿Deseas cancelar esta orden de compra?",
@@ -121,8 +127,13 @@ namespace ASWebFramework.ordenes_compra
             SeleccionarProducto(new Producto(ProductoControl.ProductoID));
         }
 
-        #region Header
+        protected void OrdenCompraControl_Created(object sender, EventArgs e)
+        {
+            Response.Redirect(string.Format("orden_compra.aspx?id={0}", OrdenCompraControl.OrdenCompraID), false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
 
+        #region Header
         protected void lbtnCambiarProveedor_Click(object sender, EventArgs e)
         {
             SeleccionarProveedorControl.Abrir(EmpresaID);
@@ -148,6 +159,16 @@ namespace ASWebFramework.ordenes_compra
             SeleccionarProveedorControl.Abrir(EmpresaID);
         }
 
+        protected void BuscarProveedorContacto_AgregarNuevo(object sender, EventArgs e)
+        {
+            ContactoControl.Add();
+            ContactoControl.SetProveedor(ProveedorID);
+        }
+
+        protected void ContactoControl_Saved(object sender, EventArgs e)
+        {
+            SeleccionarContacto(ContactoControl.ProveedorContactoID);
+        }
         protected void btnCambiarProveedor_Click(object sender, EventArgs e)
         {
 
@@ -486,7 +507,7 @@ namespace ASWebFramework.ordenes_compra
                 hfldProveedorCorreo.Value = ordenCompra.Proveedor.Direccion.Correo;
                 lblProveedorNumero.Text = ordenCompra.Proveedor.Numero.ToString();
                 lblProveedorNombre.Text = ordenCompra.Proveedor.Nombre;
-                lblContacto.Text = ordenCompra.ProveedorContacto.Contacto;
+                lblContacto.Text = ordenCompra.ProveedorContacto.Nombre;
 
                 if (!IsPostBack)
                     ReadDireccionesEnvio();
@@ -532,14 +553,13 @@ namespace ASWebFramework.ordenes_compra
 
                 // Contactos
                 BuscarProveedorContacto.Inicializar(ordenCompra.ProveedorID);
-                if (!ordenCompra.Proveedor.Contactos.Any())
-                    BuscarProveedorContacto.Agregar(true);
-                else if (ordenCompra.ProveedorContactoID != -1)
+                if (ordenCompra.ProveedorContactoID != -1)
                     BuscarProveedorContacto.Seleccionar(ordenCompra.ProveedorContactoID);
 
                 // Habilitar botones y paneles según estatus
                 btnGuardar.Visible = !ReadOnly;
                 btnEditar.Visible = ordenCompra.Guardado && !ordenCompra.Aprobado && !ordenCompra.Cancelado;
+                btnCopiar.Visible = ordenCompra.Guardado && !ordenCompra.Cancelado;
                 btnCancelar.Visible = !ordenCompra.Cancelado;
 
                 divTipoCambio.Visible = ordenCompra.Moneda.Clave != MonedaLocal;
@@ -585,9 +605,7 @@ namespace ASWebFramework.ordenes_compra
 
         private bool SaveHeader()
         {
-            int proveedor_contacto_id;
             OrdenCompra ordenCompra;
-            ProveedorContacto proveedorContacto;
 
             if (ReadOnly)
                 return false;
@@ -598,18 +616,10 @@ namespace ASWebFramework.ordenes_compra
                 if (ordenCompra == null || ordenCompra.NotSet)
                     return false;
 
-                // Crear contacto
-                proveedor_contacto_id = BuscarProveedorContacto.ProveedorContactoID;
-                if (BuscarProveedorContacto.Nuevo && !string.IsNullOrWhiteSpace(BuscarProveedorContacto.NombreSeleccionado))
-                {
-                    proveedorContacto = ordenCompra.Proveedor.AgregarContacto(BuscarProveedorContacto.NombreSeleccionado);
-                    proveedor_contacto_id = proveedorContacto.ID;
-                }
-
                 if (ordenCompra.ProveedorID != ProveedorID)
                     ordenCompra.ProveedorID = ProveedorID;
 
-                ordenCompra.ProveedorContactoID = proveedor_contacto_id;
+                ordenCompra.ProveedorContactoID = BuscarProveedorContacto.ProveedorContactoID;
                 ordenCompra.DireccionEnvioID = Convert.ToInt32(ddlDireccionEnvio.SelectedValue) == ordenCompra.Empresa.DireccionID ? -1 : Convert.ToInt32(ddlDireccionEnvio.SelectedValue);
                 ordenCompra.Nota = txbNota.Text;
                 ordenCompra.MonedaID = Convert.ToInt32(ddlMoneda.SelectedValue);
@@ -630,6 +640,12 @@ namespace ASWebFramework.ordenes_compra
             }
 
             return false;
+        }
+
+        private void SeleccionarContacto(int proveedorContactoId)
+        {
+            BuscarProveedorContacto.Inicializar(ProveedorID);
+            BuscarProveedorContacto.Seleccionar(proveedorContactoId);
         }
 
         private bool SetGuardado(bool guardar = true)

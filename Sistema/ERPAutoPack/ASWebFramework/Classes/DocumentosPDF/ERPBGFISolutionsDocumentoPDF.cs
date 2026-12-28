@@ -342,7 +342,7 @@ namespace AntaresSoft
 
             font = new XFont(fontNameDefault, 10, XFontStyle.Regular);
             rect = new XRect(marginLeft + 10, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
-            tf.DrawString(cotizacion.ClienteContacto?.Contacto ?? "", font, brushDefault, rect);
+            tf.DrawString(cotizacion.ClienteContacto?.Nombre ?? "", font, brushDefault, rect);
             rect = new XRect(centralX + 160, topHeader2 + 115, rectWidth - 10, altoTexto);
             tf.DrawString(cotizacion.TiempoEntrega ?? "", font, brushDefault, rect);
             rect = new XRect(centralX + 160, topHeader2 + altoTexto + 115, rectWidth - 10, altoTexto);
@@ -541,7 +541,7 @@ namespace AntaresSoft
 
             // Encabezados
             PrintDatosEmpresa(ordenCompra.Empresa, empresaMexicana ? "Facturar a:" : "Bill To:");
-            PrintDatosProveedor(ordenCompra.Proveedor, empresaMexicana ? "Fabricante:" : "Provider:", ordenCompra.ProveedorContacto?.Contacto);
+            PrintDatosProveedor(ordenCompra.Proveedor, empresaMexicana ? "Fabricante:" : "Provider:", ordenCompra.ProveedorContacto?.Nombre);
             PrintDatosDireccion(empresaMexicana ? "Dirección de Envío:" : "Ship To:",
                 ordenCompra.DireccionEnvio.NotSet ? ordenCompra.Empresa.Direccion : ordenCompra.DireccionEnvio, empresaMexicana, true, topHeader2 + 110, true);
 

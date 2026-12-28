@@ -692,6 +692,32 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 throw ASUtilities.ThrowASException(e, "Error al intentar cancelar orden de compra.");
             }
         }
+        public void Copiar(int copiarDeOrdenCompraId)
+        {
+            OrdenCompra ordenCompra;
+            OrdenCompraDetalle ocDetalle;
+
+            ordenCompra = new OrdenCompra(copiarDeOrdenCompraId);
+
+            foreach (OrdenCompraDetalle detalle in ordenCompra.Detalle)
+            {
+                ocDetalle = new OrdenCompraDetalle();
+                ocDetalle.OrdenCompraID = ID;
+                ocDetalle.Sort = detalle.Sort;
+                ocDetalle.ProductoID = detalle.ProductoID;
+                ocDetalle.Concepto = detalle.Concepto;
+                ocDetalle.CodigoProveedor = detalle.CodigoProveedor;
+                ocDetalle.Cantidad = detalle.Cantidad;
+                ocDetalle.UnidadMedidaID = detalle.UnidadMedidaID;
+                ocDetalle.UnidadMedida = detalle.UnidadMedida;
+                ocDetalle.PrecioUnitario = detalle.PrecioUnitario;
+                ocDetalle.EsNota = detalle.EsNota;
+                ocDetalle.Save();
+            }
+
+            foreach (Comentario comentario in ordenCompra.Comentarios)
+                AgregarComentario(comentario.ComentarioText);
+        }
 
         public Archivo AdjuntarArchivo(string path)
         {

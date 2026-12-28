@@ -8,6 +8,7 @@
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarClienteContacto.ascx" TagPrefix="AntaresSoft" TagName="BuscarClienteContacto" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/CotizacionControl.ascx" TagPrefix="AntaresSoft" TagName="CotizacionControl" %>
+<%@ Register Src="~/UserControls/ObjectDataControls/ContactoControl.ascx" TagPrefix="AntaresSoft" TagName="ContactoControl" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="cphTitlePageIcon" runat="server">
@@ -46,6 +47,7 @@
                     OnArchivoAdjuntado="AdjuntarArchivosControl_ArchivoAdjuntado" OnMessageReturned="AdjuntarArchivosControl_MessageReturned" />
                 <uc1:SeleccionarClienteControl runat="server" ID="SeleccionarClienteControl" OnClienteSeleccionado="SeleccionarClienteControl_ClienteSeleccionado" 
                     OnNuevoCliente="SeleccionarClienteControl_NuevoCliente" />
+                <AntaresSoft:ContactoControl runat="server" ID="ContactoControl" OnSaved="ContactoControl_Saved" />
                 <uc1:ClienteControl runat="server" ID="ClienteControl" OnSaved="ClienteControl_Saved" OnCanceled="ClienteControl_Canceled" />
                 <AntaresSoft:UnidadMedidaControl runat="server" ID="UnidadMedidaControl" OnUpdated="UnidadMedidaControl_Updated" />
                 <AntaresSoft:CotizacionControl runat="server" ID="CotizacionControl" OnCreated="CotizacionControl_Created" />
@@ -82,7 +84,7 @@
                             <div class="as-label">Contacto:</div>
                             <div class="as-value">
                                 <asp:Label ID="lblContacto" runat="server"></asp:Label>
-                                <AntaresSoft:BuscarClienteContacto runat="server" ID="BuscarClienteContacto" />
+                                <AntaresSoft:BuscarClienteContacto runat="server" ID="BuscarClienteContacto" OnAgregarNuevo="BuscarClienteContacto_AgregarNuevo" />
                             </div>
                         </div>
                         <div class="as-data-spacer"></div>
@@ -99,7 +101,7 @@
                                 <div class="as-value">
                                     <asp:Label ID="lblTerminosPago" runat="server"></asp:Label>
                                     <asp:TextBox ID="txbTerminosPago" runat="server" MaxLength="50"></asp:TextBox>
-                                </div>
+                            </div>
                             </div>
                         </div>
                         <div class="as-header-row">

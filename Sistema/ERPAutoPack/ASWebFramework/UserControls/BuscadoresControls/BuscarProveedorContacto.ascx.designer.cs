@@ -7,20 +7,22 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.UserControls.BuscadoresControls {
-    
-    
-    public partial class BuscarProveedorContacto {
-        
+namespace ASWebFramework.UserControls.BuscadoresControls
+{
+
+
+    public partial class BuscarProveedorContacto
+    {
+
         /// <summary>
-        /// txbSeleccionado control.
+        /// ddlContactos control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbSeleccionado;
-        
+        protected global::System.Web.UI.WebControls.DropDownList ddlContactos;
+
         /// <summary>
         /// ibtnAbrirBusqueda control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ibtnAbrirBusqueda;
-        
+
         /// <summary>
         /// ibtnAgregar control.
         /// </summary>
@@ -38,16 +40,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ibtnAgregar;
-        
-        /// <summary>
-        /// ibtnCancelar control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.ImageButton ibtnCancelar;
-        
+
         /// <summary>
         /// divBusqueda control.
         /// </summary>
@@ -56,16 +49,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divBusqueda;
-        
-        /// <summary>
-        /// lbtnCerrarBottom control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lbtnCerrarBottom;
-        
+
         /// <summary>
         /// pnlBuscar control.
         /// </summary>
@@ -74,7 +58,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlBuscar;
-        
+
         /// <summary>
         /// txbBuscar control.
         /// </summary>
@@ -83,7 +67,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbBuscar;
-        
+
         /// <summary>
         /// btnBuscar control.
         /// </summary>
@@ -92,7 +76,25 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBuscar;
-        
+
+        /// <summary>
+        /// btnCancelarBusqueda control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancelarBusqueda;
+
+        /// <summary>
+        /// divPanelResultados control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPanelResultados;
+
         /// <summary>
         /// divResultados control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divResultados;
-        
+
         /// <summary>
         /// repResultados control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.UserControls.BuscadoresControls {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater repResultados;
-        
+
         /// <summary>
         /// divNoResultados control.
         /// </summary>

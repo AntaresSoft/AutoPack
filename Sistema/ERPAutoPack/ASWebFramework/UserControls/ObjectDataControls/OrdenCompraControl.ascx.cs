@@ -26,20 +26,20 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             get => (int)(ViewState["ProveedorID"] ?? -1);
             set => ViewState.Add("ProveedorID", value);
         }
-        private int ProveedorContactoID
-        {
-            get => Convert.ToInt32(hfldProveedorContactoID.Value);
-            set => hfldProveedorContactoID.Value = value.ToString();
-        }
-        private bool OtroContacto
-        {
-            get => (bool)(ViewState["OtroContacto"] ?? false);
-            set => ViewState.Add("OtroContacto", value);
-        }
         private string MonedaLocal
         {
             get => ViewState["MonedaLocal"] as string;
             set => ViewState.Add("MonedaLocal", value);
+        }
+        private bool Copiar
+        {
+            get => (bool)(ViewState["Copiar"] ?? false);
+            set => ViewState.Add("Copiar", value);
+        }
+        public int CopiarDeOrdenCompraID
+        {
+            get => Convert.ToInt32(ViewState["CopiarDeOrdenCompraID"] ?? -1);
+            set => ViewState.Add("CopiarDeOrdenCompraID", value);
         }
         #endregion
 
@@ -93,9 +93,15 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             SeleccionarProveedor(ProveedorControl.ProveedorID);
         }
 
-        protected void BuscarProveedorContacto_Seleccionado(object sender, EventArgs e)
+        protected void BuscarProveedorContacto_AgregarNuevo(object sender, EventArgs e)
         {
-            SeleccionarProveedorContacto(BuscarProveedorContacto.ProveedorContactoID);
+            ContactoControl.Add();
+            ContactoControl.SetProveedor(ProveedorID);
+        }
+
+        protected void ContactoControl_Saved(object sender, EventArgs e)
+        {
+            SeleccionarContacto(ContactoControl.ProveedorContactoID);
         }
 
         protected void ddlMoneda_SelectedIndexChanged(object sender, EventArgs e)
@@ -211,7 +217,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         {
             OrdenCompraID = -1;
             ProveedorID = -1;
-            ProveedorContactoID = -1;
             lblNombre.Text = "";
             lblTelefono.Text = "";
             lblCorreo.Text = "";
@@ -263,9 +268,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
                 // Contactos
                 BuscarProveedorContacto.Inicializar(ProveedorID);
-                ProveedorContactoID = -1;
-                if (!proveedor.Contactos.Any())
-                    BuscarProveedorContacto.Agregar(true);
             }
             catch (ASSafeMessageException e)
             {
@@ -282,12 +284,10 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         private bool CrearOrdenCompra()
         {
             // Guardar datos del objeto
-            int proveedor_contacto_id, moneda_id;
+            int moneda_id;
             double tipo_cambio;
             double impuesto;
             OrdenCompra ordenCompra;
-            Proveedor proveedor;
-            ProveedorContacto proveedotContacto;
 
             try
             {
@@ -297,16 +297,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     impuesto = 0;
                 else
                     impuesto = impuesto / 100;
-
-                // Crear contacto
-                proveedor_contacto_id = ProveedorContactoID;
-                if (BuscarProveedorContacto.Nuevo && !string.IsNullOrWhiteSpace(BuscarProveedorContacto.NombreSeleccionado))
-                {
-                    proveedor = new Proveedor(ProveedorID);
-                    proveedotContacto = proveedor.AgregarContacto(BuscarProveedorContacto.NombreSeleccionado);
-                    proveedor_contacto_id = proveedotContacto.ID;
-                }
-
                 ordenCompra = new OrdenCompra()
                 {
                     EmpresaID = EmpresaID,
@@ -314,7 +304,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     ImpuestoPorc = impuesto,
                     MonedaID = moneda_id,
                     TipoCambio = tipo_cambio,
-                    ProveedorContactoID = proveedor_contacto_id
+                    ProveedorContactoID = BuscarProveedorContacto.ProveedorContactoID
                 };
                 ordenCompra.Save();
 
@@ -333,6 +323,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     ordenCompra.Proveedor.Save();
                 }
 
+                if (Copiar)
+                {
+                    ordenCompra.Copiar(CopiarDeOrdenCompraID);
+                    CopiarArchivos(ordenCompra, CopiarDeOrdenCompraID);
+                }
+
                 Created?.Invoke(this, EventArgs.Empty);
 
                 return true;
@@ -347,6 +343,39 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             }
 
             return false;
+        }
+
+        private void SeleccionarContacto(int proveedorContactoId)
+        {
+            BuscarProveedorContacto.Inicializar(ProveedorID);
+            BuscarProveedorContacto.Seleccionar(proveedorContactoId);
+        }
+
+        private void CopiarArchivos(OrdenCompra newOrdenCompra, int copiarDeOrdenCompraId)
+        {
+            string savedPath;
+            OrdenCompra fromOrdenCompra;
+
+            try
+            {
+                fromOrdenCompra = new OrdenCompra(copiarDeOrdenCompraId);
+                foreach (Archivo archivo in fromOrdenCompra.Folder.Archivos)
+                {
+                    FrameworkUtilities.GetSaveFilePath(
+                        string.Format("{0}/{1}", LocalConstants.FolderNames.ArchivosOrdenesCompra, newOrdenCompra.ID.ToString()),
+                        System.IO.Path.GetFileName(archivo.Path),
+                        out savedPath,
+                        true);
+
+                    Helper.CopiarArchivo(archivo.Path, savedPath);
+
+                    newOrdenCompra.AdjuntarArchivo(savedPath);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ASException("Ocurrió un error al intentar copiar los archivos de la orden de compra", e);
+            }
         }
         #endregion
 
@@ -378,12 +407,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             BuscarProveedorContacto.Focus();
         }
 
-        public void SeleccionarProveedorContacto(int id)
+        public void CopiarOrdenCompra(int empresaId, int copiarDeOrdenCompraId)
         {
-            ProveedorContacto contacto;
+            Add(empresaId);
 
-            contacto = new ProveedorContacto(id);
-            ProveedorContactoID = contacto.ID;
+            Copiar = true;
+            CopiarDeOrdenCompraID = copiarDeOrdenCompraId;
         }
         #endregion
     }

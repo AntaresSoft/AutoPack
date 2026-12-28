@@ -162,7 +162,6 @@ namespace ASWebFramework
             reporte.AddColumna("Número", 60, 20, Reporte.AlineacionCelda.Centro);
             reporte.AddColumna("Fecha", 60, 20, Reporte.AlineacionCelda.Centro, esFecha: true);
             reporte.AddColumna("Cliente", 120, 50, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
-            reporte.AddColumna("Descripción", 150, 70, Reporte.AlineacionCelda.Centro, Reporte.AlineacionCelda.Izquierda);
             reporte.AddColumna("Total", 60, 15, Reporte.AlineacionCelda.Centro, esNumerico: true);
             reporte.AddColumna("Moneda", 20, 6, Reporte.AlineacionCelda.Centro, tituloVisible: false);
             reporte.AddColumna("Estatus", 30, 12, Reporte.AlineacionCelda.Centro);
@@ -174,7 +173,6 @@ namespace ASWebFramework
                 reporte.AddRenglonColumna(cotizacion.Numero);
                 reporte.AddRenglonColumna(cotizacion.Fecha.ToString(AppConstants.StringFormats.GenericDateFormat));
                 reporte.AddRenglonColumna(cotizacion.ClienteNombre ?? "");
-                reporte.AddRenglonColumna(cotizacion.Descripcion ?? "");
                 reporte.AddRenglonColumna(cotizacion.Total.ToString("#,##0.00##"));
                 reporte.AddRenglonColumna(cotizacion.MonedaClave ?? "");
                 reporte.AddRenglonColumna(cotizacion.Estatus ?? "");

@@ -81,6 +81,7 @@
     <Compile Include="ASEntities\ComprobantePagoFactura.cs" />
     <Compile Include="ASEntities\ComprobantePagoImpuesto.cs" />
     <Compile Include="ASEntities\ComprobanteRelacionado.cs" />
+    <Compile Include="ASEntities\Contacto.cs" />
     <Compile Include="ASEntities\ControlFolio.cs" />
     <Compile Include="ASEntities\Cotizacion.cs" />
     <Compile Include="ASEntities\CotizacionComentario.cs" />

@@ -1654,28 +1654,35 @@ body {
         margin-top: 60px;
     }
 
+    /* Control Contacto */
+.control-contacto {
+}
+    .control-contacto .as-data-area {
+        width: 470px;
+    }
+
 /* Control Cliente */
 .control-cliente {
 }
-    .control-cliente .as-data-area .numero input[type=text] {
-        width: 100px;
+    .control-cliente .as-data-area {
+        width: 650px;
     }
-    .control-cliente .as-data-area .nombre input[type=text] {
-        width: 200px;
-    }
-    .control-cliente .as-data-area .nombre textarea {
-        width: 300px;
-        height: 100px;
-    }
-    .control-cliente .as-data-area .cuenta input[type=text] {
-        width: 150px;
-    }
-    .control-cliente .as-data-area .periodo-pago input[type=text] {
-        width: 50px;
-    }
-    .control-cliente .as-data-area .lista-direcciones {
-        min-width: 500px;
-    }
+        .control-cliente .as-data-area .numero input[type=text] {
+            width: 100px;
+        }
+        .control-cliente .as-data-area .nombre input[type=text] {
+            width: 200px;
+        }
+        .control-cliente .as-data-area .nombre textarea {
+            width: 300px;
+            height: 100px;
+        }
+        .control-cliente .as-data-area .cuenta input[type=text] {
+            width: 150px;
+        }
+        .control-cliente .as-data-area .periodo-pago input[type=text] {
+            width: 50px;
+        }
         .control-cliente .as-data-area .lista-direcciones .as-data-grid {
             width: 100%;
         }
@@ -1686,34 +1693,45 @@ body {
             .control-cliente .as-data-area .lista-direcciones .as-data-grid .as-grid-row .direccion {
                 text-align: left;
             }
-    .control-cliente .as-data-area .contacto input[type=text],
-    .control-cliente .as-data-area .contacto select {
-        width: 200px;
-    }
+        .control-cliente .as-data-area .as-container-panel-horizontal .as-field {
+            margin-right: 5px;
+        }
+        .control-cliente .as-data-area .as-container-panel-horizontal .as-label,
+        .control-cliente .as-data-area .as-container-panel-horizontal .as-value {
+            width: auto;
+            min-width: 0;
+        }
 
 /* Control Proveedor */
 .control-proveedor {
 }
-    .control-proveedor .as-data-area .numero input[type=text] {
-        width: 100px;
+    .control-proveedor .as-data-area {
+        width: 650px;
     }
-    .control-proveedor .as-data-area .nombre input[type=text] {
-        width: 200px;
-    }
-    .control-proveedor .as-data-area .nombre textarea {
-        width: 300px;
-        height: 100px;
-    }
-    .control-proveedor .as-data-area .cuenta input[type=text] {
-        width: 150px;
-    }
-    .control-proveedor .as-data-area .periodo-pago input[type=text] {
-        width: 50px;
-    }
-    .control-proveedor .as-data-area .contacto input[type=text],
-    .control-proveedor .as-data-area .contacto select {
-        width: 200px;
-    }
+        .control-proveedor .as-data-area .numero input[type=text] {
+            width: 100px;
+        }
+        .control-proveedor .as-data-area .nombre input[type=text] {
+            width: 200px;
+        }
+        .control-proveedor .as-data-area .nombre textarea {
+            width: 300px;
+            height: 100px;
+        }
+        .control-proveedor .as-data-area .cuenta input[type=text] {
+            width: 150px;
+        }
+        .control-proveedor .as-data-area .periodo-pago input[type=text] {
+            width: 50px;
+        }
+        .control-proveedor .as-data-area .as-container-panel-horizontal .as-field {
+            margin-right: 5px;
+        }
+        .control-proveedor .as-data-area .as-container-panel-horizontal .as-label,
+        .control-proveedor .as-data-area .as-container-panel-horizontal .as-value {
+            width: auto;
+            min-width: 0;
+        }
 
 /* Control Cotización */
 .control-cotizacion {
@@ -2572,11 +2590,27 @@ body {
             width: 85%;
         }
 
+/* Buscador proveedor (inline) */
+.control-buscador-proveedor-inline {
+}
+    .control-buscador-proveedor-inline .busqueda {
+        width: 610px;
+    }
+        .control-buscador-proveedor-inline .busqueda .buscador-resultado .resultado-numero {
+            width: 15%;
+            text-align: center;
+        }
+        .control-buscador-proveedor-inline .busqueda .buscador-resultado .resultado-nombre {
+            width: 85%;
+        }
+
 /* Buscador cliente contactos */
 .control-buscador-cliente-contactos {
 }
     .control-buscador-cliente-contactos .busqueda {
-        width: 350px;
+        width: 400px;
+        height: auto;
+        padding: 10px 3px;
     }
         .control-buscador-cliente-contactos .busqueda .buscador-resultado .resultado-contacto {
             width: 100%;
@@ -2586,7 +2620,9 @@ body {
 .control-buscador-proveedor-contactos {
 }
     .control-buscador-proveedor-contactos .busqueda {
-        width: 350px;
+        width: 400px;
+        height: auto;
+        padding: 10px 3px;
     }
         .control-buscador-proveedor-contactos .busqueda .buscador-resultado .resultado-contacto {
             width: 100%;

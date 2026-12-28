@@ -9,45 +9,59 @@ namespace ERPAutoPack.DataObjects.ASEntities
     public class ClienteContacto : ASEObject
     {
         #region Private Fields
-        private bool _deleted;
         private int _cliente_id;
-        private string _contacto;
+        private int _contacto_id;
+        private string _nombre;
         private string _telefono;
         private string _correo;
+        private string _empresa;
+        private string _departamento;
         private string _puesto;
 
         private Cliente _cliente;
+        private Contacto _contacto;
         #endregion
 
         #region Public Properties
-        public bool Deleted
-        {
-            get => _deleted;
-            private set => _deleted = value;
-        }
         public int ClienteID
         {
             get => _cliente_id;
+            private set => _cliente_id = value;
         }
-        public string Contacto
+        public int ContactoID
         {
-            get => _contacto;
-            set => _contacto = value;
+            get => _contacto_id;
+            private set => _contacto_id = value;
+        }
+        public string Nombre
+        {
+            get => _nombre;
+            private set => _nombre = value;
         }
         public string Telefono
         {
             get => _telefono;
-            set => _telefono = value;
+            private set => _telefono = value;
         }
         public string Correo
         {
             get => _correo;
-            set => _correo = value;
+            private set => _correo = value;
+        }
+        public string Empresa
+        {
+            get => _empresa;
+            private set => _empresa = value;
+        }
+        public string Departamento
+        {
+            get => _departamento;
+            private set => _departamento = value;
         }
         public string Puesto
         {
             get => _puesto;
-            set => _puesto = value;
+            private set => _puesto = value;
         }
 
         public Cliente Cliente
@@ -59,6 +73,17 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 if (_cliente_id != -1 && _cliente.NotSet)
                     _cliente.Read(_cliente_id);
                 return _cliente;
+            }
+        }
+        public Contacto Contacto
+        {
+            get
+            {
+                if (_contacto == null)
+                    _contacto = new Contacto();
+                if (_contacto_id != -1 && _contacto.NotSet)
+                    _contacto.Read(_contacto_id);
+                return _contacto;
             }
         }
         #endregion
@@ -74,33 +99,31 @@ namespace ERPAutoPack.DataObjects.ASEntities
         {
             tblName = "tbl_cliente_contactos";
             objName = "ClienteContacto";
-            sqlSelect = "SELECT * FROM " + tblName + " WHERE id=@id";
-            sqlInsert = "INSERT INTO " + tblName + @"(cliente_id, contacto, telefono, correo, puesto) 
-                VALUES (@cliente_id, @contacto, @telefono, @correo, @puesto)";
-            sqlUpdate = "UPDATE " + tblName + " SET contacto=@contacto, telefono=@telefono, correo=@correo, puesto=@puesto WHERE id=@id";
-            sqlDelete = "UPDATE " + tblName + " SET deleted=1 WHERE id=@id";
+            sqlSelect = "SELECT cc.id, cc.cliente_id, cc.contacto_id, c.nombre, c.telefono, c.correo, c.empresa, c.departamento, c.puesto FROM " +
+                tblName + " cc INNER JOIN " + Contacto.TblName + " c ON cc.contacto_id=c.id WHERE cc.id=@id";
+            sqlInsert = "INSERT INTO " + tblName + "(cliente_id, contacto_id) VALUES (@cliente_id, @contacto_id)";
         }
 
         public override void Initialize()
         {
             base.Initialize();
-            _deleted = false;
             _cliente_id = -1;
-            _contacto = null;
+            _contacto_id = -1;
+            _nombre = null;
             _telefono = null;
             _correo = null;
+            _empresa = null;
+            _departamento = null;
             _puesto = null;
 
             _cliente = null;
+            _contacto = null;
         }
 
         protected override void SetRecordForSave(ASDatabase.ASDBRecord record)
         {
             record.AddColumn("cliente_id", _cliente_id);
-            record.AddColumn("contacto", _contacto);
-            record.AddColumn("telefono", _telefono);
-            record.AddColumn("correo", _correo);
-            record.AddColumn("puesto", _puesto);
+            record.AddColumn("contacto_id", _contacto_id);
         }
 
         protected override void ReadFieldsFromRecord(ASDatabase.ASDBRecord record)
@@ -109,11 +132,13 @@ namespace ERPAutoPack.DataObjects.ASEntities
             {
                 switch (field.Name)
                 {
-                    case "deleted": _deleted = field.ValueBoolean(); break;
                     case "cliente_id": _cliente_id = field.ValueInt32(); break;
-                    case "contacto": _contacto = field.ValueString(); break;
+                    case "contacto_id": _contacto_id = field.ValueInt32(); break;
+                    case "nombre": _nombre = field.ValueString(); break;
                     case "telefono": _telefono = field.ValueString(); break;
                     case "correo": _correo = field.ValueString(); break;
+                    case "empresa": _empresa = field.ValueString(); break;
+                    case "departamento": _departamento = field.ValueString(); break;
                     case "puesto": _puesto = field.ValueString(); break;
                     default: break;
                 }
@@ -122,22 +147,61 @@ namespace ERPAutoPack.DataObjects.ASEntities
 
         public static void Delete(int id)
         {
-            ClienteContacto obj = new ClienteContacto();
-            Delete(id, obj.sqlDelete, obj.objName);
+            ClienteContacto obj = new ClienteContacto(id);
+            obj.Contacto.Delete();
         }
         #endregion
 
         #region Private Methods
-        internal static ClienteContacto AgregarContactoAClienteByClienteID(int clienteId, string contacto)
+        internal static string TblName => new ClienteContacto().tblName;
+
+        internal static ClienteContacto AgregarContacto(Cliente cliente,
+            string nombre, string telefono, string correo, string departamento, string puesto)
+        {
+            Contacto contacto;
+            ClienteContacto clienteContacto;
+
+            contacto = Contacto.AgregarContacto(cliente.EmpresaID, "Cliente",
+                nombre, telefono, correo, departamento, puesto);
+
+            clienteContacto = AgregarContactoACliente(cliente, contacto);
+
+            return clienteContacto;
+        }
+        internal static ClienteContacto AgregarContactoACliente(Cliente cliente, Contacto contacto)
         {
             ClienteContacto clienteContacto;
 
-            clienteContacto = new ClienteContacto();
-            clienteContacto._cliente_id = clienteId;
-            clienteContacto._contacto = contacto;
+            clienteContacto = new ClienteContacto()
+            {
+                ClienteID = cliente.ID,
+                ContactoID = contacto.ID
+            };
             clienteContacto.Save();
 
+            contacto.EmpresaNombre = cliente.Nombre;
+            contacto.Save();
+
+            clienteContacto.Read(clienteContacto.ID);
             return clienteContacto;
+        }
+
+        internal static void ActualizarNombreEmpresa(Cliente cliente)
+        {
+            string sql;
+
+            try
+            {
+                sql = "UPDATE " + Contacto.TblName + " SET empresa=@empresa " +
+                    " FROM " + Contacto.TblName + " c INNER JOIN " + TblName + " cc ON c.id=cc.contacto_id WHERE cc.cliente_id=@cliente_id";
+                ASDatabase.ExecuteNonQuery(sql,
+                    ASDatabase.ASDBParameter.CreateParameter("empresa", cliente.Nombre),
+                    ASDatabase.ASDBParameter.CreateParameter("cliente_id", cliente.ID));
+            }
+            catch (Exception e)
+            {
+                throw ASUtilities.ThrowASException(e, "Ocurrió un error al intentar actualizar nombre de empresa de contactos");
+            }
         }
         #endregion
 
@@ -150,7 +214,9 @@ namespace ERPAutoPack.DataObjects.ASEntities
             ASDatabase.ASDBTable asTable;
 
             itemList = new List<ClienteContacto>();
-            sql = @"SELECT * FROM " + new ClienteContacto().tblName + " WHERE deleted=0 AND cliente_id=@cliente_id ORDER BY id";
+            sql = @"SELECT cc. id, cc.cliente_id, cc.contacto_id, c.nombre, c.telefono, c.correo, c.empresa, c.departamento, c.puesto FROM " +
+                    TblName + " cc INNER JOIN " + Contacto.TblName + @" c ON cc.contacto_id=c.id 
+                WHERE cc.cliente_id=@cliente_id AND c.borrado=0";
             try
             {
                 asTable = ASDatabase.FillTable(sql,
@@ -177,7 +243,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             textoBuscar = textoBuscar.ToLower().Trim();
             if (!string.IsNullOrEmpty(textoBuscar))
                 lista = lista.Where(cto =>
-                    cto.Contacto.ToLower().Contains(textoBuscar)).ToList();
+                    cto.Nombre.ToLower().Contains(textoBuscar)).ToList();
 
             return lista;
         }

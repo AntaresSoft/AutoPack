@@ -7,7 +7,9 @@
 <%@ Register Src="~/UserControls/ObjectDataControls/ProveedorControl.ascx" TagPrefix="uc1" TagName="ProveedorControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProveedorContacto.ascx" TagPrefix="AntaresSoft" TagName="BuscarProveedorContacto" %>
+<%@ Register Src="~/UserControls/ObjectDataControls/OrdenCompraControl.ascx" TagPrefix="AntaresSoft" TagName="OrdenCompraControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/DireccionControl.ascx" TagPrefix="AntaresSoft" TagName="DireccionControl" %>
+<%@ Register Src="~/UserControls/ObjectDataControls/ContactoControl.ascx" TagPrefix="AntaresSoft" TagName="ContactoControl" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="cphTitlePageIcon" runat="server">
@@ -28,6 +30,7 @@
             <asp:Button ID="btnGuardar" runat="server" Text="Guardar" CssClass="as-btn-save" OnClick="btnGuardar_Click" />
             <asp:Button ID="btnEditar" runat="server" Text="Editar" OnClick="btnEditar_Click" />
             <asp:Button ID="btnImprimir" runat="server" Text="Imprimir" OnClick="btnImprimir_Click" />
+            <asp:Button ID="btnCopiar" runat="server" Text="Copiar" OnClick="btnCopiar_Click" />
             <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="as-btn-delete" OnClick="btnCancelar_Click" />
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -45,9 +48,11 @@
                     OnArchivoAdjuntado="AdjuntarArchivosControl_ArchivoAdjuntado" OnMessageReturned="AdjuntarArchivosControl_MessageReturned" />
                 <uc1:SeleccionarProveedorControl runat="server" ID="SeleccionarProveedorControl" OnProveedorSeleccionado="SeleccionarProveedorControl_ProveedorSeleccionado" 
                     OnNuevoProveedor="SeleccionarProveedorControl_NuevoProveedor" />
+                <AntaresSoft:ContactoControl runat="server" ID="ContactoControl" OnSaved="ContactoControl_Saved" />
                 <uc1:ProveedorControl runat="server" ID="ProveedorControl" OnSaved="ProveedorControl_Saved" OnCanceled="ProveedorControl_Canceled" />
                 <AntaresSoft:UnidadMedidaControl runat="server" ID="UnidadMedidaControl" OnUpdated="UnidadMedidaControl_Updated" />
                 <AntaresSoft:DireccionControl runat="server" ID="DireccionControl" OnSaved="DireccionControl_Saved" />
+                <AntaresSoft:OrdenCompraControl runat="server" ID="OrdenCompraControl" OnCreated="OrdenCompraControl_Created" />
                 <asp:Panel ID="pnlHeader" runat="server" CssClass="as-data-header" DefaultButton="btnSaveHeader">
                     <div class="as-data-area">
                         <div class="fechas">
@@ -79,18 +84,19 @@
                             <div class="as-label">Contacto:</div>
                             <div class="as-value">
                                 <asp:Label ID="lblContacto" runat="server"></asp:Label>
-                                <AntaresSoft:BuscarProveedorContacto runat="server" ID="BuscarProveedorContacto" />
-                            </div>
-                            <div class="as-field direccion-envio icon-button">
-                                <div class="as-label">Dirección de envío:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblDireccionEnvio" runat="server"></asp:Label>
-                                    <asp:DropDownList ID="ddlDireccionEnvio" runat="server" DataTextField="DireccionCompleta" DataValueField="ID"></asp:DropDownList>
-                                    <asp:ImageButton ID="ibtnAgregarDireccion" runat="server" ImageUrl="~/resources/images/add-icon.png" ToolTip="Agregar"
-                                        OnClick="ibtnAgregarDireccion_Click"/>
-                                </div>
+                                <AntaresSoft:BuscarProveedorContacto runat="server" ID="BuscarProveedorContacto" OnAgregarNuevo="BuscarProveedorContacto_AgregarNuevo" />
                             </div>
                         </div>
+                        <div class="as-field direccion-envio icon-button">
+                            <div class="as-label">Dirección de envío:</div>
+                            <div class="as-value">
+                                <asp:Label ID="lblDireccionEnvio" runat="server"></asp:Label>
+                                <asp:DropDownList ID="ddlDireccionEnvio" runat="server" DataTextField="DireccionCompleta" DataValueField="ID"></asp:DropDownList>
+                                <asp:ImageButton ID="ibtnAgregarDireccion" runat="server" ImageUrl="~/resources/images/add-icon.png" ToolTip="Agregar"
+                                    OnClick="ibtnAgregarDireccion_Click"/>
+                            </div>
+                        </div>
+                        <div class="as-data-spacer"></div>
                         <div class="as-header-row">
                             <div class="as-field nombre">
                                 <div class="as-label">Creado por:</div>

@@ -51,30 +51,17 @@
                             <div class="as-value"><asp:CheckBox ID="chbActivo" runat="server" Text="Activo" /></div>
                         </div>
                         <div class="as-data-spacer"></div>
-                        <asp:Panel ID="pnlContactos" runat="server" DefaultButton="ibtnGuardarContacto">
-                            <div class="as-field contacto">
-                                <div class="as-label">Contactos:</div>
-                                <div class="as-value">
-                                    <asp:HiddenField ID="hfldContactoID" runat="server" />
-                                    <asp:ListBox ID="lbxContactos" runat="server" DataTextField="Contacto" DataValueField="ID" 
-                                        AutoPostBack="true" OnSelectedIndexChanged="lbxContactos_SelectedIndexChanged"></asp:ListBox>
-                                </div>
+                        <div class="as-field porcentaje">
+                            <div class="as-label">Porcentaje <asp:Label ID="lblImpuestoLabel" runat="server"></asp:Label>:</div>
+                            <div class="as-value">
+                                <asp:TextBox ID="txbIVA" runat="server"></asp:TextBox> %
+                                <asp:RegularExpressionValidator ID="revIVA" runat="server" ControlToValidate="txbIVA" Display="Dynamic" SetFocusOnError="True"
+                                    ErrorMessage="Valor inválido" CssClass="error-message"  ValidationGroup="Data"
+                                    ValidationExpression="(100|\d\d|\d)(\.\d{1,2})?" ></asp:RegularExpressionValidator>
                             </div>
-                            <div class="as-field contacto icon-button">
-                                <div class="as-label">&nbsp;</div>
-                                <div class="as-value">
-                                    <asp:TextBox ID="txbContacto" runat="server" MaxLength="2555"></asp:TextBox>
-                                    <asp:ImageButton ID="ibtnGuardarContacto" runat="server" ImageUrl="~/resources/images/ok-icon.png" ToolTip="Guardar"
-                                        OnClick="ibtnGuardarContacto_Click" />
-                                    <asp:ImageButton ID="ibtnBorrarContacto" runat="server" ImageUrl="~/resources/images/remove-icon.png" ToolTip="Borrar"
-                                        OnClick="ibtnBorrarContacto_Click" />
-                                    <asp:ImageButton ID="ibtnCancelarContacto" runat="server" ImageUrl="~/resources/images/cancel-icon.png" ToolTip="Cancelar"
-                                        OnClick="ibtnCancelarContacto_Click" />
-                                </div>
-                            </div>
-                        </asp:Panel>
+                        </div>
                     </div>
-                    <div id="divDirecciones" runat="server" visible="false">
+                    <div id="divDirecciones" runat="server" visible="false" class="as-data-section">
                         <div class="as-field direccion">
                             <div class="as-label">Dirección:</div>
                             <div class="as-value"><asp:TextBox ID="txbDireccion" runat="server" MaxLength="255"></asp:TextBox></div>
@@ -113,43 +100,120 @@
                             </div>
                         </div>
                     </div>
-                    <div id="divOtros" runat="server" visible="false">
-                        <div class="as-data-section">
-                            <div class="as-field periodo-pago">
-                                <div class="as-label">Periodo de Pago:</div>
-                                <div class="as-value">
-                                    <asp:TextBox ID="txbPeriodoPago" runat="server"></asp:TextBox>
-                                    <asp:RegularExpressionValidator ID="revPeriodoPago" runat="server" ControlToValidate="txbPeriodoPago" Display="Dynamic" SetFocusOnError="True"
-                                        ErrorMessage="Número inválido" ValidationGroup="Datos" CssClass="as-error-message" 
-                                        ValidationExpression="\d*"></asp:RegularExpressionValidator>
-                                    <div class="as-input-notes">Dias para programar pago</div>
+                    <div id="divContactos" runat="server" visible="false" class="as-data-section">
+                        <asp:Panel ID="pnlContacto" runat="server" DefaultButton="btnSaveContacto">
+                            <div id="divDatosContacto" runat="server">
+                                <div class="as-container-panel-horizontal">
+                                    <div class="as-field contacto as-required">
+                                        <div class="as-label">Nombre:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbContactoNombre" runat="server" MaxLength="255"></asp:TextBox>
+                                            <asp:RequiredFieldValidator ID="rfvContactoNombre" runat="server" ControlToValidate="txbContactoNombre" Display="Dynamic" SetFocusOnError="True"
+                                                ErrorMessage="El nombre del contacto es requerido" ValidationGroup="Contacto" CssClass="as-error-message"></asp:RequiredFieldValidator>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="as-container-panel-horizontal">
+                                    <div class="as-field telefono">
+                                        <div class="as-label">Teléfono:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbContactoTelefono" runat="server" MaxLength="20"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                    <div class="as-field correo">
+                                        <div class="as-label">Correo:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbContactoCorreo" runat="server" MaxLength="255"></asp:TextBox>
+                                            <asp:RegularExpressionValidator ID="revContactoCorreo" runat="server" ControlToValidate="txbContactoCorreo" Display="Dynamic" SetFocusOnError="True" 
+                                                ErrorMessage="Dirección de correo inválida" CssClass="as-error-message" ValidationGroup="Contacto"
+                                                ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ></asp:RegularExpressionValidator>
+                                        </div>
+                                    </div>
+                                    <div class="as-field contacto-departamento">
+                                        <div class="as-label">Departamento:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbContactoDepartamento" runat="server" MaxLength="100"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                    <div class="as-field contacto-puesto">
+                                        <div class="as-label">Puesto:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbContactoPuesto" runat="server" MaxLength="100"></asp:TextBox>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="as-field periodo-pago">
-                                <div class="as-label">Día de Pago:</div>
-                                <div class="as-value field">
-                                    <asp:DropDownList ID="ddlDiaDePago" runat="server">
-                                        <asp:ListItem Text="Seleccionar dia de pago" Value="-1"></asp:ListItem>
-                                        <asp:ListItem Text="Domingo" Value="0"></asp:ListItem>
-                                        <asp:ListItem Text="Lunes" Value="1"></asp:ListItem>
-                                        <asp:ListItem Text="Martes" Value="2"></asp:ListItem>
-                                        <asp:ListItem Text="Miercoles" Value="3"></asp:ListItem>
-                                        <asp:ListItem Text="Jueves" Value="4"></asp:ListItem>
-                                        <asp:ListItem Text="Viernes" Value="5"></asp:ListItem>
-                                        <asp:ListItem Text="Sábado" Value="6"></asp:ListItem>
-                                    </asp:DropDownList>
+                            <div id="divContactoButtonsPanel" runat="server" class="as-field">
+                                <div class="as-buttons-area">
+                                    <asp:Button ID="btnAddContacto" runat="server" Text="Agregar contacto" OnClick="btnAddContacto_Click" />
+                                    <asp:Button ID="btnSaveContacto" runat="server" Text="Guardar" ValidationGroup="Contacto" CssClass="as-btn-save" OnClick="btnSaveContacto_Click" />
+                                    <asp:Button ID="btnCancelContacto" runat="server" Text="Cancelar" CssClass="as-btn-cancel" OnClick="btnCancelContacto_Click" />
+                                    <asp:Button ID="btnDeleteContacto" runat="server" Text="Borrar" CssClass="as-btn-delete" OnClick="btnDeleteContacto_Click" />
+                                    <div class="as-error-message">
+                                        <asp:Label ID="lblErrorMessageContacto" runat="server"></asp:Label>
+                                    </div>
                                 </div>
+                            </div>
+                        </asp:Panel>
+                        <div class="as-data-content as-scroll-panel">
+                            <asp:DataList ID="dlstContactos" runat="server" CssClass="as-data-grid"
+                                OnItemCommand="dlstContactos_ItemCommand">
+                                <HeaderStyle CssClass="as-grid-header" />
+                                <ItemStyle CssClass="as-grid-detail as-grid-row-normal" />
+                                <AlternatingItemStyle CssClass="as-grid-detail as-grid-row-alternate" />
+                                <HeaderTemplate>
+                                    <div class="as-grid-row">
+                                        <div class="as-grid-column contacto">Nombre</div>
+                                        <div class="as-grid-column telefono">Teléfono</div>
+                                        <div class="as-grid-column correo">Correo</div>
+                                    </div>
+                                </HeaderTemplate>
+                                <ItemTemplate>
+                                    <asp:LinkButton ID="lbtnSelect" runat="server" CommandName="Edit">
+                                        <div class="as-grid-row">
+                                            <asp:HiddenField ID="hfldID" runat="server" Value='<%# Eval("ID") %>'></asp:HiddenField>
+                                            <div class="as-grid-column contacto">
+                                                <div class="as-label">Nombre:</div>
+                                                <div class="as-value"><asp:Label ID="lblNombre" runat="server" Text='<%# Eval("Nombre") %>'></asp:Label></div>
+                                            </div>
+                                            <div class="as-grid-column telefono">
+                                                <div class="as-label">Teléfono:</div>
+                                                <div class="as-value"><asp:Label ID="lblTelefono" runat="server" Text='<%# Eval("Telefono") %>'></asp:Label></div>
+                                            </div>
+                                            <div class="as-grid-column correo">
+                                                <div class="as-label">Correo:</div>
+                                                <div class="as-value"><asp:Label ID="lblCorreo" runat="server" Text='<%# Eval("Correo") %>'></asp:Label></div>
+                                            </div>
+                                        </div>
+                                    </asp:LinkButton>
+                                </ItemTemplate>
+                            </asp:DataList>
+                        </div>
+                    </div>
+                    <div id="divProgramacionPago" runat="server" visible="false" class="as-data-section">
+                        <div class="as-field periodo-pago">
+                            <div class="as-label">Periodo de Pago:</div>
+                            <div class="as-value">
+                                <asp:TextBox ID="txbPeriodoPago" runat="server"></asp:TextBox>
+                                <asp:RegularExpressionValidator ID="revPeriodoPago" runat="server" ControlToValidate="txbPeriodoPago" Display="Dynamic" SetFocusOnError="True"
+                                    ErrorMessage="Número inválido" ValidationGroup="Datos" CssClass="as-error-message" 
+                                    ValidationExpression="\d*"></asp:RegularExpressionValidator>
+                                <div class="as-input-notes">Dias para programar pago</div>
                             </div>
                         </div>
-                        <div class="as-data-section">
-                            <div class="as-field porcentaje">
-                                <div class="as-label">Porcentaje <asp:Label ID="lblImpuestoLabel" runat="server"></asp:Label>:</div>
-                                <div class="as-value">
-                                    <asp:TextBox ID="txbIVA" runat="server"></asp:TextBox> %
-                                    <asp:RegularExpressionValidator ID="revIVA" runat="server" ControlToValidate="txbIVA" Display="Dynamic" SetFocusOnError="True"
-                                        ErrorMessage="Valor inválido" CssClass="error-message"  ValidationGroup="Data"
-                                        ValidationExpression="(100|\d\d|\d)(\.\d{1,2})?" ></asp:RegularExpressionValidator>
-                                </div>
+                        <div class="as-field periodo-pago">
+                            <div class="as-label">Día de Pago:</div>
+                            <div class="as-value field">
+                                <asp:DropDownList ID="ddlDiaDePago" runat="server">
+                                    <asp:ListItem Text="Seleccionar dia de pago" Value="-1"></asp:ListItem>
+                                    <asp:ListItem Text="Domingo" Value="0"></asp:ListItem>
+                                    <asp:ListItem Text="Lunes" Value="1"></asp:ListItem>
+                                    <asp:ListItem Text="Martes" Value="2"></asp:ListItem>
+                                    <asp:ListItem Text="Miercoles" Value="3"></asp:ListItem>
+                                    <asp:ListItem Text="Jueves" Value="4"></asp:ListItem>
+                                    <asp:ListItem Text="Viernes" Value="5"></asp:ListItem>
+                                    <asp:ListItem Text="Sábado" Value="6"></asp:ListItem>
+                                </asp:DropDownList>
                             </div>
                         </div>
                     </div>

@@ -1,6 +1,7 @@
 ﻿using AntaresSoft;
 using AntaresSoft.AppEventArgs;
 using AntaresSoft.ASWebFrameworkLib;
+using ASWebFramework.UserControls.ObjectDataControls;
 using ERPAutoPack.DataObjects.ASEntities;
 using System;
 using System.Collections.Generic;
@@ -141,6 +142,17 @@ namespace ASWebFramework.cotizaciones
         protected void ClienteControl_Canceled(object sender, EventArgs e)
         {
             SeleccionarClienteControl.Abrir(EmpresaID);
+        }
+
+        protected void BuscarClienteContacto_AgregarNuevo(object sender, EventArgs e)
+        {
+            ContactoControl.Add();
+            ContactoControl.SetCliente(ClienteID);
+        }
+
+        protected void ContactoControl_Saved(object sender, EventArgs e)
+        {
+            SeleccionarContacto(ContactoControl.ClienteContactoID);
         }
 
         protected void ddlMoneda_SelectedIndexChanged(object sender, EventArgs e)
@@ -480,7 +492,7 @@ namespace ASWebFramework.cotizaciones
                 hfldClienteCorreo.Value = cotizacion.Cliente.Direccion.Correo;
                 lblClienteNumero.Text = cotizacion.Cliente.Numero.ToString();
                 lblClienteNombre.Text = cotizacion.Cliente.Nombre;
-                lblContacto.Text = cotizacion.ClienteContacto.Contacto;
+                lblContacto.Text = cotizacion.ClienteContacto.Nombre;
                 lblTiempoEntrega.Text = cotizacion.TiempoEntrega;
                 txbTiempoEntrega.Text = cotizacion.TiempoEntrega;
                 lblTerminosPago.Text = cotizacion.TerminosPago;
@@ -521,9 +533,7 @@ namespace ASWebFramework.cotizaciones
 
                 // Contactos
                 BuscarClienteContacto.Inicializar(cotizacion.ClienteID);
-                if (!cotizacion.Cliente.Contactos.Any())
-                    BuscarClienteContacto.Agregar(true);
-                else if (cotizacion.ClienteContactoID != -1)
+                if (cotizacion.ClienteContactoID != -1)
                     BuscarClienteContacto.Seleccionar(cotizacion.ClienteContactoID);
 
                 // Habilitar botones y paneles según estatus
@@ -577,9 +587,7 @@ namespace ASWebFramework.cotizaciones
 
         private bool SaveHeader()
         {
-            int cliente_contacto_id;
             Cotizacion cotizacion;
-            ClienteContacto clienteContacto;
 
             if (ReadOnly)
                 return false;
@@ -590,18 +598,10 @@ namespace ASWebFramework.cotizaciones
                 if (cotizacion == null || cotizacion.NotSet)
                     return false;
 
-                // Crear contacto
-                cliente_contacto_id = BuscarClienteContacto.ClienteContactoID;
-                if (BuscarClienteContacto.Nuevo && !string.IsNullOrWhiteSpace(BuscarClienteContacto.NombreSeleccionado))
-                {
-                    clienteContacto = cotizacion.Cliente.AgregarContacto(BuscarClienteContacto.NombreSeleccionado);
-                    cliente_contacto_id = clienteContacto.ID;
-                }
-
                 if (cotizacion.ClienteID != ClienteID)
                     cotizacion.ClienteID = ClienteID;
 
-                cotizacion.ClienteContactoID = cliente_contacto_id;
+                cotizacion.ClienteContactoID = BuscarClienteContacto.ClienteContactoID;
                 cotizacion.TiempoEntrega = txbTiempoEntrega.Text;
                 cotizacion.TerminosPago = txbTerminosPago.Text;
                 cotizacion.Nota = txbNota.Text;
@@ -626,6 +626,12 @@ namespace ASWebFramework.cotizaciones
             }
 
             return false;
+        }
+
+        private void SeleccionarContacto(int clienteContactoId)
+        {
+            BuscarClienteContacto.Inicializar(ClienteID);
+            BuscarClienteContacto.Seleccionar(clienteContactoId);
         }
 
         private bool SetGuardado(bool guardar = true)

@@ -39,6 +39,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             get => ViewState["EmpresaPais"] as string;
             set => ViewState.Add("EmpresaPais", value);
         }
+
+        private int ClienteContactoID
+        {
+            get => (int)(ViewState["ClienteContactoID"] ?? -1);
+            set => ViewState.Add("ClienteContactoID", value);
+        }
         #endregion
 
         #region Public Properties
@@ -69,12 +75,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
         protected void Tabs_Selected(object sender, EventArgs e)
         {
-            Page.Validate();
+            Show();
+            Page.Validate("Data");
             if (Page.IsValid)
-                CambiarSeccion(Tabs.SelectedID);
+                SelectPanel();
             else
                 Tabs.SelectID(Tabs.PrevID);
-            Show();
         }
 
         protected void chbExtranjero_CheckedChanged(object sender, EventArgs e)
@@ -101,6 +107,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             Show();
         }
 
+        #region Direcciones
         protected void lbtnVerListaDirecciones_Click(object sender, EventArgs e)
         {
             ViewListaDirecciones();
@@ -139,6 +146,59 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             }
             Show();
         }
+        #endregion
+
+        #region Contactos
+        protected void btnAddContacto_Click(object sender, EventArgs e)
+        {
+            ShowContactoPanel(true);
+            ClearFieldsContacto();
+            Show();
+            txbContactoNombre.Focus();
+        }
+
+        protected void btnSaveContacto_Click(object sender, EventArgs e)
+        {
+            if (SaveContacto())
+            {
+                ReadContactos();
+                ClearFieldsContacto();
+                ShowContactoPanel(false);
+            }
+            Show();
+        }
+
+        protected void btnCancelContacto_Click(object sender, EventArgs e)
+        {
+            ShowContactoPanel(false);
+            Show();
+        }
+
+        protected void btnDeleteContacto_Click(object sender, EventArgs e)
+        {
+            MessageBox.Value = ClienteContactoID.ToString();
+            MessageBox.ShowDialog("DeleteContacto", "¿Deseas borrar este contacto?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.DeleteCancel);
+            Show();
+        }
+
+        protected void dlstContactos_ItemCommand(object source, DataListCommandEventArgs e)
+        {
+            int id;
+
+            id = Convert.ToInt32(((HiddenField)e.Item.FindControl("hfldID")).Value);
+            switch (e.CommandName)
+            {
+                case "Edit":
+                    if (ReadContacto(id))
+                    {
+                        ShowContactoPanel(true);
+                        txbContactoNombre.Focus();
+                    }
+                    break;
+            }
+            Show();
+        }
+        #endregion
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -187,7 +247,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                         Close();
                         break;
                     case "DeleteContacto":
-                        BorrarContacto();
+                        if (DeleteContacto(Convert.ToInt32(MessageBox.Value)))
+                        {
+                            ReadContactos();
+                            ClearFieldsContacto();
+                            ShowContactoPanel(false);
+                        }
                         Show();
                         break;
                     default:
@@ -197,40 +262,13 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             else
                 Show();
         }
-
-        #region Contactos
-        protected void lbxContactos_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ReadContacto(Convert.ToInt32(lbxContactos.SelectedValue));
-            Show();
-            lbxContactos.SelectedIndex = -1;
-            txbContacto.Focus();
-        }
-
-        protected void ibtnGuardarContacto_Click(object sender, System.Web.UI.ImageClickEventArgs e)
-        {
-            GuardarContacto();
-            Show();
-        }
-
-        protected void ibtnBorrarContacto_Click(object sender, System.Web.UI.ImageClickEventArgs e)
-        {
-            MessageBox.ShowDialog("DeleteContacto", "¿Deseas borrar este contacto?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.DeleteCancel);
-            Show();
-        }
-
-        protected void ibtnCancelarContacto_Click(object sender, System.Web.UI.ImageClickEventArgs e)
-        {
-            ClearFieldsContacto();
-            Show();
-        }
-        #endregion
         #endregion
 
         #region Private Methods
         private void ClearMessages()
         {
             lblErrorMessage.Text = "";
+            lblErrorMessageContacto.Text = "";
         }
 
         private void HidePanels()
@@ -238,6 +276,34 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             if (IsPostBack)
             {
                 pnlData.Visible = false;
+            }
+        }
+
+        private void SelectPanel()
+        {
+            divGeneral.Visible = false;
+            divDirecciones.Visible = false;
+            divContactos.Visible = false;
+            divProgramacionPago.Visible = false;
+            divDatosFiscales.Visible = false;
+
+            switch (Tabs.SelectedLabel)
+            {
+                case "General":
+                    divGeneral.Visible = true;
+                    break;
+                case "Dirección":
+                    divDirecciones.Visible = true;
+                    break;
+                case "Contactos":
+                    divContactos.Visible = true;
+                    break;
+                case "Programación Pago":
+                    divProgramacionPago.Visible = true;
+                    break;
+                case "Datos Fiscales":
+                    divDatosFiscales.Visible = true;
+                    break;
             }
         }
 
@@ -251,7 +317,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         {
             try
             {
-                Tabs.AddTabs("General", "Direccion", "Otros");
+                Tabs.AddTabs("General", "Dirección", "Contactos", "Programación Pago", "Datos Fiscales");
 
                 ddlPais.DataSource = CatPais.GetCatalogo(true).OrderBy(p => p.Descripcion);
                 ddlPais.DataBind();
@@ -287,20 +353,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             ddlUsoCFDI.DataBind();
         }
 
-        private void CambiarSeccion(int seccion)
-        {
-            divGeneral.Visible = false;
-            divDirecciones.Visible = false;
-            divOtros.Visible = false;
-
-            switch (seccion)
-            {
-                case 0: divGeneral.Visible = true; break;
-                case 1: divDirecciones.Visible = true; break;
-                case 2: divOtros.Visible = true; break;
-            }
-        }
-
         private void Open()
         {
             Show();
@@ -329,8 +381,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             chbExtranjero.Checked = false;
             txbNumRegIdTrib.Text = "";
             txbNombreFiscal.Text = "";
-            lbxContactos.Items.Clear();
-            pnlContactos.Visible = false;
             txbDireccion.Text = "";
             txbDireccion2.Text = "";
             txbCiudad.Text = "";
@@ -352,31 +402,27 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 ddlUsoCFDI.SelectedIndex = 0;
             ddlIVAAplicar.SelectedValue = "0";
 
-            AjusteExtranjero(false);
+            dlstContactos.DataSource = null;
+            dlstContactos.DataBind();
 
+            AjusteExtranjero(false);
             ClearFieldsContacto();
+            ShowContactoPanel(true);
+
+            Tabs.SelectID(0);
+            SelectPanel();
 
             divActivo.Visible = false;
             divDireccion.Visible = true;
             divListaDirecciones.Visible = false;
             divPanelDirecciones.Visible = false;
-
+            divContactoButtonsPanel.Visible = false;
             btnSave.Text = "Agregar";
             btnDelete.Visible = false;
+
             btnSave.Enabled = true;
             btnCancel.Enabled = true;
             btnDelete.Enabled = true;
-
-            Tabs.SelectID(0, true);
-        }
-        private void ClearFieldsContacto()
-        {
-            hfldContactoID.Value = "-1";
-            txbContacto.Text = "";
-
-            ibtnGuardarContacto.ImageUrl = "~/resources/images/add-icon.png";
-            ibtnBorrarContacto.Visible = false;
-            ibtnCancelarContacto.Visible = false;
         }
 
         private void SetEmpresa(int empresaId)
@@ -393,7 +439,10 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 revRFC.Enabled = EmpresaMexicana;
                 lblCPLabel.Text = EmpresaMexicana ? "C.P." : "ZIP";
                 divEsExtrangero.Visible = EmpresaMexicana;
-                divDatosFiscales.Visible = EmpresaMexicana;
+                if (EmpresaMexicana)
+                    Tabs.ShowTab("Datos Fiscales");
+                else
+                    Tabs.HideTab("Datos Fiscales");
             }
         }
 
@@ -436,6 +485,10 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 ddlIVAAplicar.SelectedValue = !cliente.IVAAplicar ? "3" : cliente.IVAGravado ? "1" : cliente.IVAExento ? "2" : "0";
 
                 AjusteExtranjero(cliente.EsExtranjero);
+                ShowContactoPanel(false);
+
+                ReadContactos(cliente);
+
                 if (cliente.EsPublicoEnGeneral)
                 {
                     btnSave.Enabled = false;
@@ -443,13 +496,9 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     btnDelete.Enabled = false;
                 }
 
-                lbxContactos.DataSource = cliente.Contactos.OrderBy(c => c.Contacto);
-                lbxContactos.DataBind();
-                pnlContactos.Visible = true;
-                pnlContactos.DefaultButton = "ibtnGuardarContacto";
-
                 divActivo.Visible = true;
                 divPanelDirecciones.Visible = true;
+                divContactoButtonsPanel.Visible = !cliente.EsPublicoEnGeneral;
             }
             catch (Exception e)
             {
@@ -457,52 +506,17 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 Show();
             }
         }
-        private void ReadContactos(Cliente cliente = null)
-        {
-            if (cliente == null)
-                cliente = new Cliente(ClienteID);
-
-            lbxContactos.DataSource = cliente.Contactos;
-            lbxContactos.DataBind();
-        }
-
-        private bool ReadDireccion(Cliente cliente = null)
-        {
-            try
-            {
-                if (cliente == null)
-                    cliente = new Cliente(ClienteID);
-
-                txbDireccion.Text = cliente.Direccion.Direcciones;
-                txbDireccion2.Text = cliente.Direccion.Direcciones2;
-                txbCiudad.Text = cliente.Direccion.Ciudad;
-                txbEstado.Text = cliente.Direccion.Estado;
-                if (ddlPais.Items.FindByValue(cliente.Direccion.ClavePais) != null)
-                    ddlPais.SelectedValue = cliente.Direccion.ClavePais;
-                txbCP.Text = cliente.Direccion.CP;
-                txbTelefono.Text = cliente.Direccion.Telefono;
-                txbCorreo.Text = cliente.Direccion.Correo;
-
-                dlstListaDirecciones.DataSource = cliente.Direcciones;
-                dlstListaDirecciones.DataBind();
-
-                return true;
-            }
-            catch (Exception e)
-            {
-                lblErrorMessage.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al leer la dirección del cliente");
-            }
-
-            return false;
-        }
 
         private void SaveObject()
         {
+            bool addingNew;
             Cliente cliente;
             ClienteConfigCFDI configCfdi;
 
             try
             {
+                addingNew = ClienteID == -1;
+
                 if (ClienteID == -1)
                     cliente = new Cliente() { EmpresaID = EmpresaID };
                 else
@@ -534,6 +548,9 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 cliente.Direccion.Telefono = txbTelefono.Text;
                 cliente.Direccion.Correo = txbCorreo.Text;
                 cliente.Direccion.Save();
+
+                if (addingNew && !string.IsNullOrWhiteSpace(txbContactoNombre.Text))
+                    SaveContacto();
 
                 configCfdi = cliente.ConfigCFDI();
                 configCfdi.NumRegIdTrib = txbNumRegIdTrib.Text;
@@ -590,6 +607,37 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             }
             else
                 ddlPais.Enabled = true;
+        }
+
+        #region Direcciones
+        private bool ReadDireccion(Cliente cliente = null)
+        {
+            try
+            {
+                if (cliente == null)
+                    cliente = new Cliente(ClienteID);
+
+                txbDireccion.Text = cliente.Direccion.Direcciones;
+                txbDireccion2.Text = cliente.Direccion.Direcciones2;
+                txbCiudad.Text = cliente.Direccion.Ciudad;
+                txbEstado.Text = cliente.Direccion.Estado;
+                if (ddlPais.Items.FindByValue(cliente.Direccion.ClavePais) != null)
+                    ddlPais.SelectedValue = cliente.Direccion.ClavePais;
+                txbCP.Text = cliente.Direccion.CP;
+                txbTelefono.Text = cliente.Direccion.Telefono;
+                txbCorreo.Text = cliente.Direccion.Correo;
+
+                dlstListaDirecciones.DataSource = cliente.Direcciones;
+                dlstListaDirecciones.DataBind();
+
+                return true;
+            }
+            catch (Exception e)
+            {
+                lblErrorMessage.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al leer la dirección del cliente");
+            }
+
+            return false;
         }
 
         private bool AddDireccion(int direccionId)
@@ -655,77 +703,127 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 lblErrorMessage.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar leer la lista de direcciones");
             }
         }
+        #endregion
 
         #region Contactos
-        private void ReadContacto(int contactoId)
+        private void ReadContactos(Cliente cliente = null)
+        {
+            if (cliente == null)
+                cliente = new Cliente(ClienteID);
+
+            dlstContactos.DataSource = cliente.Contactos.OrderBy(c => c.Nombre);
+            dlstContactos.DataBind();
+        }
+
+        private void ShowContactoPanel(bool visible)
+        {
+            divDatosContacto.Visible = visible;
+            btnAddContacto.Visible = !visible;
+            btnSaveContacto.Visible = visible;
+            btnCancelContacto.Visible = visible;
+            if (visible == false)
+                btnDeleteContacto.Visible = false;
+        }
+
+        private void ClearFieldsContacto()
+        {
+            ClienteContactoID = -1;
+            txbContactoNombre.Text = "";
+            txbContactoTelefono.Text = "";
+            txbContactoCorreo.Text = "";
+            txbContactoDepartamento.Text = "";
+            txbContactoPuesto.Text = "";
+
+            btnSaveContacto.Text = "Agregar";
+            btnDeleteContacto.Visible = false;
+        }
+
+        private bool ReadContacto(int contactoId)
         {
             ClienteContacto contacto;
 
             try
             {
+                ClearFieldsContacto();
                 contacto = new ClienteContacto(contactoId);
-                if (contacto != null && !contacto.NotSet)
-                {
-                    hfldContactoID.Value = contacto.ID.ToString();
-                    txbContacto.Text = contacto.Contacto;
+                if (contacto == null || contacto.NotSet)
+                    throw new ASSafeMessageException("Contacto no encontrado");
+                ClienteContactoID = contacto.ID;
+                txbContactoNombre.Text = contacto.Nombre;
+                txbContactoTelefono.Text = contacto.Telefono;
+                txbContactoCorreo.Text = contacto.Correo;
+                txbContactoDepartamento.Text = contacto.Departamento;
+                txbContactoPuesto.Text = contacto.Puesto;
 
-                    ibtnGuardarContacto.ImageUrl = "~/resources/images/ok-icon.png";
-                    ibtnBorrarContacto.Visible = true;
-                    ibtnCancelarContacto.Visible = true;
-                }
+                btnSaveContacto.Text = "Guardar";
+                btnDeleteContacto.Visible = true;
+
+                return true;
             }
             catch (Exception e)
             {
-                lblErrorMessage.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar leer los contactos");
+                lblErrorMessageContacto.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al leer el contacto");
             }
+
+            return false;
         }
 
-        private void GuardarContacto()
+        private bool SaveContacto()
         {
             Cliente cliente;
-            ClienteContacto contacto;
-
-            if (string.IsNullOrWhiteSpace(txbContacto.Text))
-                return;
+            ClienteContacto clienteContacto;
 
             try
             {
                 cliente = new Cliente(ClienteID);
-                if (hfldContactoID.Value == "-1")
-                    cliente.AgregarContacto(txbContacto.Text);
+                if (ClienteContactoID == -1)
+                    cliente.AgregarContacto(
+                        txbContactoNombre.Text,
+                        txbContactoTelefono.Text,
+                        txbContactoCorreo.Text,
+                        txbContactoDepartamento.Text,
+                        txbContactoPuesto.Text);
                 else
                 {
-                    contacto = new ClienteContacto(Convert.ToInt32(hfldContactoID.Value));
-                    contacto.Contacto = txbContacto.Text;
-                    contacto.Save();
+                    clienteContacto = new ClienteContacto(ClienteContactoID);
+                    clienteContacto.Contacto.Nombre = txbContactoNombre.Text;
+                    clienteContacto.Contacto.Telefono = txbContactoTelefono.Text;
+                    clienteContacto.Contacto.Correo = txbContactoCorreo.Text;
+                    clienteContacto.Contacto.Departamento = txbContactoDepartamento.Text;
+                    clienteContacto.Contacto.Puesto = txbContactoPuesto.Text;
+                    clienteContacto.Contacto.Save();
                 }
 
-                ClearFieldsContacto();
-                ReadContactos(cliente);
+                return true;
             }
             catch (Exception e)
             {
-                lblErrorMessage.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar guardar el contacto");
-                Show();
+                lblErrorMessageContacto.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar agregar contacto");
             }
+
+            return false;
         }
 
-        private void BorrarContacto()
+        private bool DeleteContacto(int contactoId)
         {
             try
             {
-                ClienteContacto.Delete(Convert.ToInt32(hfldContactoID.Value));
-
-                ClearFieldsContacto();
-                ReadContactos();
+                ClienteContacto.Delete(contactoId);
+                return true;
+            }
+            catch (ASSafeMessageException e)
+            {
+                ShowErrorMessageBox(e.Message);
             }
             catch (Exception e)
             {
-                lblErrorMessage.Text = FrameworkUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar borrar contacto");
-                Show();
+                lblErrorMessageContacto.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar borrar contacto");
             }
+
+            return false;
         }
         #endregion
+
         #endregion
 
         #region Public Methods
