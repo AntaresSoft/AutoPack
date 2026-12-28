@@ -1319,6 +1319,30 @@ body {
         border-bottom: solid 1px;
         margin-bottom: 10px;
     }
+    .page-comprobante-pago .as-data-header .totales {
+    }
+        .page-comprobante-pago .as-data-header .totales .impuestos {
+            border: none;
+            margin-top: 10px;
+            text-align: left;
+            font-size: 0.75em;
+        }
+            .page-comprobante-pago .as-data-header .totales .impuestos .titulo {
+                font-weight: bold;
+            }
+            .page-comprobante-pago .as-data-header .totales .impuestos .impuesto-row {
+                display: table;
+                width: 100%;
+            }
+            .page-comprobante-pago .as-data-header .totales .impuestos .impuesto-col {
+                display: table-cell;
+                width: 40%;
+            }
+            .page-comprobante-pago .as-data-header .totales .impuestos .impuesto-col-importe {
+                display: table-cell;
+                width: 30%;
+                text-align: right;
+            }
     .page-comprobante-pago .as-data-grid {
         margin-top: 10px;
     }

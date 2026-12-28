@@ -139,6 +139,49 @@
                                 <div class="as-label">Total Pago MXN:</div>
                                 <div class="as-value"><asp:Label ID="lblTotal" runat="server"></asp:Label></div>
                             </div>
+                            <div class="impuestos">
+                                <div class="impuesto-row titulo">TOTAL IMPUESTOS:</div>
+                                <div class="impuesto-row">
+                                    <div class="impuesto-col titulo">Impuesto:</div>
+                                    <div class="impuesto-col-importe titulo">Base:</div>
+                                    <div class="impuesto-col-importe titulo">Importe:</div>
+                                </div>
+                                <div id="divImpRetISR" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Ret ISR:</div>
+                                    <div class="impuesto-col-importe">&nbsp;</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpRetISRImporte" runat="server"></asp:Label></div>
+                                </div>
+                                <div id="divImpRetIVA" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Ret IVA:</div>
+                                    <div class="impuesto-col-importe">&nbsp;</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpRetIVAImporte" runat="server"></asp:Label></div>
+                                </div>
+                                <div id="divImpRetIEPS" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Ret IEPS:</div>
+                                    <div class="impuesto-col-importe">&nbsp;</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpRetIEPSImporte" runat="server"></asp:Label></div>
+                                </div>
+                                <div id="divImpTrasIVA16" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Tras IVA 16:</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVA16Base" runat="server"></asp:Label></div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVA16Importe" runat="server"></asp:Label></div>
+                                </div>
+                                <div id="divImpTrasIVA8" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Tras IVA 8:</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVA8Base" runat="server"></asp:Label></div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVA8Importe" runat="server"></asp:Label></div>
+                                </div>
+                                <div id="divImpTrasIVA0" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Tras IVA 0:</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVA0Base" runat="server"></asp:Label></div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVA0Importe" runat="server"></asp:Label></div>
+                                </div>
+                                <div id="divImpTrasIVAExento" runat="server" visible="false" class="impuesto-row">
+                                    <div class="impuesto-col">Tras IVA Exento:</div>
+                                    <div class="impuesto-col-importe"><asp:Label ID="lblImpTrasIVAExentoBase" runat="server"></asp:Label></div>
+                                    <div class="impuesto-col-importe">&nbsp;</div>
+                                </div>
+                            </div>
                         </div>
                         <div id="divHeaderControls" runat="server" class="as-buttons-area">
                             <asp:Button ID="btnEditHeader" runat="server" Text="Editar" OnClick="btnEditHeader_Click" />

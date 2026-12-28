@@ -53,11 +53,6 @@ namespace ASWebFramework.facturacion
             get => (bool)(ViewState["AgregarNota"] ?? false);
             set => ViewState.Add("AgregarNota", value);
         }
-        private bool InventarioParcial
-        {
-            get => (bool)(ViewState["InventarioParcial"] ?? false);
-            set => ViewState.Add("InventarioParcial", value);
-        }
         #endregion
 
         #region Events
@@ -98,19 +93,9 @@ namespace ASWebFramework.facturacion
 
         }
 
-        protected void btnProcesarInventario_Click(object sender, EventArgs e)
-        {
-            MessageBox.ShowDialog("ProcesarInventario", "¿Deseas procesar el inventario de esta factura?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.YesNo);
-        }
-
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
             MessageBox.ShowDialog("Cancelar", "¿Deseas cancelar esta factura?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.YesNo);
-        }
-
-        protected void btnTerminosCondiciones_Click(object sender, EventArgs e)
-        {
-            TerminosCondicionesControl.Open(FacturaID);
         }
 
         #region Header
@@ -359,7 +344,6 @@ namespace ASWebFramework.facturacion
             lblDireccionEnvio.Visible = !edit;
             lblMoneda.Visible = !edit;
             lblTipoCambio.Visible = !edit;
-            lblOrdenCompra.Visible = !edit;
             lblNota.Visible = !edit;
 
             txbFecha.Visible = edit;
@@ -368,7 +352,6 @@ namespace ASWebFramework.facturacion
             ibtnAgregarDireccion.Visible = edit;
             ddlMoneda.Visible = edit;
             txbTipoCambio.Visible = edit;
-            txbOrdenCompraFactura.Visible = edit;
             txbNota.Visible = edit;
             divTaxExempt.Visible = edit;
 
@@ -377,7 +360,6 @@ namespace ASWebFramework.facturacion
             btnEditHeader.Visible = !edit;
             btnSaveHeader.Visible = edit;
             btnCancelHeader.Visible = edit;
-            btnTerminosCondiciones.Visible = !edit;
 
             btnGuardar.Enabled = !edit;
 
@@ -637,13 +619,8 @@ namespace ASWebFramework.facturacion
             ddlUnidadMedida.SelectedIndex = 0;
             txbPrecioUnit.Text = "";
             txbDescuento.Text = "";
-            txbOrdenCompra.Text = "";
 
             txbConceptoNota.Text = "";
-
-            divInventarios.Visible = false;
-            lblProductoExistencia.Text = "";
-            lblProductoExistenciaUM.Text = "";
 
             SetModoAgregarNota(false);
             btnSaveDetail.Text = "Agregar";
@@ -851,8 +828,6 @@ namespace ASWebFramework.facturacion
                 if (ddlUnidadMedida.Items.FindByValue(producto.UnidadMedidaSalidaID.ToString()) != null)
                     ddlUnidadMedida.SelectedValue = producto.UnidadMedidaSalidaID.ToString();
                 txbPrecioUnit.Text = precioUnit.ToString("#,##0.00##");
-
-                divInventarios.Visible = producto.AplicarInventario;
             }
             catch (Exception e)
             {

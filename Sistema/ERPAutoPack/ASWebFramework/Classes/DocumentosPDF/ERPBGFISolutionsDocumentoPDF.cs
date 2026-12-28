@@ -1493,14 +1493,6 @@ namespace AntaresSoft
                     reporteColumnas.AddRenglonColumna("");
                     if (!String.IsNullOrEmpty(detalle.Codigo)) reporteColumnas.AddRenglonColumna(detalle.Concepto);
                     else reporteColumnas.AddRenglonColumna("");
-
-                    // Orden de Compra
-                    if (detalle.TieneOrdenCompra)
-                    {
-                        reporteColumnas.AddRenglonSubRenglon();
-                        reporteColumnas.AddRenglonColumna("Orden de Compra:", new Reporte.CeldaPropiedades { font = fontSmallBold });
-                        reporteColumnas.AddRenglonColumna(detalle.OrdenCompra, new Reporte.CeldaPropiedades { font = fontSmall });
-                    }
                 }
             }
 
@@ -1687,10 +1679,13 @@ namespace AntaresSoft
             double posY, posYTotales, altoTexto;
             XFont font, fontDetalle, fontSmall, fontBold, fontSmallBold, fontHeader;
             XRect rect;
-            Reporte pagosColumnas;
+            Reporte pagosColumnas, impuestosDRColumnas, impuestosPRetColumnas, impuestosPTrasColumnas;
 
             reporteColumnas = new Reporte();
             pagosColumnas = new Reporte();
+            impuestosDRColumnas = new Reporte();
+            impuestosPRetColumnas = new Reporte();
+            impuestosPTrasColumnas = new Reporte();
 
             this.preview = preview;
             Configuracion(TipoDocumento.ComprobantePago);
@@ -1728,6 +1723,27 @@ namespace AntaresSoft
             reporteColumnas.AddColumna("Saldo Anterior", 70, Reporte.AlineacionCelda.Izquierda, esNumerico: true);
             reporteColumnas.AddColumna("Pago", 40, Reporte.AlineacionCelda.Izquierda, esNumerico: true);
             reporteColumnas.AddColumna("Saldo Insoluto", 70, Reporte.AlineacionCelda.Izquierda, esNumerico: true);
+
+            // Definir columnas de los impuestos del documentos relacionados
+            impuestosDRColumnas.AddColumna("", 160);
+            impuestosDRColumnas.AddColumna("Tipo", 60);
+            impuestosDRColumnas.AddColumna("Base", 60);
+            impuestosDRColumnas.AddColumna("Impuesto", 60);
+            impuestosDRColumnas.AddColumna("Tipo Factor", 60);
+            impuestosDRColumnas.AddColumna("Tasa o Cuota", 60);
+            impuestosDRColumnas.AddColumna("Importe", 60);
+
+            // Definir columnas de los impuestos del pago
+            impuestosPRetColumnas.AddColumna("", 30);
+            impuestosPRetColumnas.AddColumna("Impuesto", 60);
+            impuestosPRetColumnas.AddColumna("Importe", 60);
+
+            impuestosPTrasColumnas.AddColumna("", 200);
+            impuestosPTrasColumnas.AddColumna("Base", 60);
+            impuestosPTrasColumnas.AddColumna("Impuesto", 60);
+            impuestosPTrasColumnas.AddColumna("Tipo Factor", 60);
+            impuestosPTrasColumnas.AddColumna("Tasa o Cuota", 60);
+            impuestosPTrasColumnas.AddColumna("Importe", 60);
 
             // Imprimir plantilla
             PrintPlantilla(comprobantePago);
@@ -1817,9 +1833,11 @@ namespace AntaresSoft
                 posY++;
 
                 // Imprimir datos de documentos relacionados
-                reporteColumnas.Renglones.Clear();
                 foreach (ComprobantePagoFactura pagoFactura in detalle.Facturas)
                 {
+                    reporteColumnas.Renglones.Clear();
+                    impuestosDRColumnas.Renglones.Clear();
+
                     reporteColumnas.AddRenglon();
                     reporteColumnas.AddRenglonColumna();
                     reporteColumnas.AddRenglonColumna(pagoFactura.Factura.UUID);
@@ -1840,10 +1858,89 @@ namespace AntaresSoft
                     reporteColumnas.AddRenglonColumna(pagoFactura.SaldoAnterior.ToString("#,##0.00"));
                     reporteColumnas.AddRenglonColumna((pagoFactura.Importe * pagoFactura.TipoCambio).ToString("#,##0.00"));
                     reporteColumnas.AddRenglonColumna(pagoFactura.SaldoInsoluto.ToString("#,##0.00"));
+
+                    posY = PrintColumnasDetalle(reporteColumnas, fontSmall, brushDefault, posY, obj: comprobantePago, printLogoAll: true);
+                    posY += 2;
+
+                    // Impuestos documento relacionado
+                    rect = new XRect(marginLeft + 160, posY - 2, 300, 10);
+                    tf.DrawString("Impuestos del Documento Relacionado:", fontSmallBold, brushDefault, rect);
+                    posY += 4;
+
+                    foreach (ComprobantePagoImpuesto impuestoDR in pagoFactura.Impuestos.OrderByDescending(imp => imp.TipoImp).ThenBy(imp => imp.Impuesto))
+                    {
+                        impuestosDRColumnas.AddRenglon();
+                        impuestosDRColumnas.AddRenglonColumna();
+                        impuestosDRColumnas.AddRenglonColumna(ASFacturas.Utilities.GetTipoImpuestoByClave(impuestoDR.TipoImp));
+                        impuestosDRColumnas.AddRenglonColumna(impuestoDR.Base.ToString("#,##0.00"));
+                        impuestosDRColumnas.AddRenglonColumna(ASFacturas.Utilities.GetImpuestoByClave(impuestoDR.Impuesto));
+                        impuestosDRColumnas.AddRenglonColumna(impuestoDR.TipoFactor);
+                        if (impuestoDR.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa)
+                            impuestosDRColumnas.AddRenglonColumna(impuestoDR.TasaCuota.ToString("0.000000"));
+                        else if (impuestoDR.TipoFactor == ASFacturas.Constants.TiposFactor.Cuota)
+                            impuestosDRColumnas.AddRenglonColumna(impuestoDR.TasaCuota.ToString("#,##0.00"));
+                        else
+                            impuestosDRColumnas.AddRenglonColumna("-");
+                        impuestosDRColumnas.AddRenglonColumna(impuestoDR.Importe.ToString("#,##0.00"));
+                    }
+
+                    posY = PrintColumnasEncabezado(impuestosDRColumnas, fontSmallBold, brushDefault, posY, 10, false, obj: comprobantePago, printLogoAll: true);
+                    posY = PrintColumnasDetalle(impuestosDRColumnas, fontSmall, brushDefault, posY, obj: comprobantePago, printLogoAll: true);
+                }
+                posY = IncrementarPosYValidarPaginaNueva(posY, 0, 30, obj: comprobantePago);
+
+                // Imprimir encabezado de impuestos de pago
+                rect = new XRect(marginLeft + 30, posY - 2, 300, 10);
+                tf.DrawString("Impuestos del Pago:", fontBold, brushDefault, rect);
+                posY += 10;
+
+                rect = new XRect(marginLeft + 30, posY - 2, 300, 10);
+                tf.DrawString("Retenciones:", fontBold, brushDefault, rect);
+                rect = new XRect(marginLeft + 200, posY - 2, 300, 10);
+                tf.DrawString("Traslados:", fontBold, brushDefault, rect);
+
+                gfx.DrawLine(penBlack, 50, posY + 9, marginLeft + 150, posY + 9);
+                gfx.DrawLine(penBlack, 50, posY + 19, marginLeft + 150, posY + 19);
+
+                gfx.DrawLine(penBlack, marginLeft + 200, posY + 9, pdfPage.Width - 50, posY + 9);
+                gfx.DrawLine(penBlack, marginLeft + 200, posY + 19, pdfPage.Width - 50, posY + 19);
+                posY += 10;
+
+                PrintColumnasEncabezado(impuestosPRetColumnas, fontSmallBold, brushDefault, posY - 1, 10, false, obj: comprobantePago, printLogoAll: true);
+                posY = PrintColumnasEncabezado(impuestosPTrasColumnas, fontSmallBold, brushDefault, posY - 1, 10, false, obj: comprobantePago, printLogoAll: true);
+                posY++;
+
+                impuestosPRetColumnas.Renglones.Clear();
+                impuestosPTrasColumnas.Renglones.Clear();
+
+                foreach (ComprobantePagoImpuesto impuestoDR in detalle.Impuestos.Where(imp => imp.TipoImp == ASFacturas.Constants.TiposImpuesto.Retencion).OrderBy(imp => imp.Impuesto))
+                {
+                    impuestosPRetColumnas.AddRenglon();
+                    impuestosPRetColumnas.AddRenglonColumna();
+                    impuestosPRetColumnas.AddRenglonColumna(ASFacturas.Utilities.GetImpuestoByClave(impuestoDR.Impuesto));
+                    impuestosPRetColumnas.AddRenglonColumna(impuestoDR.Importe.ToString("#,##0.00"));
                 }
 
-                posY = PrintColumnasDetalle(reporteColumnas, fontSmall, brushDefault, posY, obj: comprobantePago, printLogoAll: true);
-                posY += 20;
+                foreach (ComprobantePagoImpuesto impuestoDR in detalle.Impuestos.Where(imp => imp.TipoImp == ASFacturas.Constants.TiposImpuesto.Traslado).OrderBy(imp => imp.Impuesto))
+                {
+                    impuestosPTrasColumnas.AddRenglon();
+                    impuestosPTrasColumnas.AddRenglonColumna();
+                    impuestosPTrasColumnas.AddRenglonColumna(impuestoDR.Base.ToString("#,##0.00"));
+                    impuestosPTrasColumnas.AddRenglonColumna(ASFacturas.Utilities.GetImpuestoByClave(impuestoDR.Impuesto));
+                    impuestosPTrasColumnas.AddRenglonColumna(impuestoDR.TipoFactor);
+                    if (impuestoDR.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa)
+                        impuestosPTrasColumnas.AddRenglonColumna(impuestoDR.TasaCuota.ToString("0.000000"));
+                    else if (impuestoDR.TipoFactor == ASFacturas.Constants.TiposFactor.Cuota)
+                        impuestosPTrasColumnas.AddRenglonColumna(impuestoDR.TasaCuota.ToString("#,##0.00"));
+                    else
+                        impuestosPTrasColumnas.AddRenglonColumna("-");
+                    impuestosPTrasColumnas.AddRenglonColumna(impuestoDR.Importe.ToString("#,##0.00"));
+                }
+
+                PrintColumnasDetalle(impuestosPRetColumnas, fontSmall, brushDefault, posY, obj: comprobantePago, printLogoAll: true);
+                posY = PrintColumnasDetalle(impuestosPTrasColumnas, fontSmall, brushDefault, posY, obj: comprobantePago, printLogoAll: true);
+
+                posY += 10;
             }
 
             // Imprimir total

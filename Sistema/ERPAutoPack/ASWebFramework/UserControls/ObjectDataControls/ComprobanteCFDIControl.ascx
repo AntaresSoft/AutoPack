@@ -143,16 +143,6 @@
                                         ErrorMessage="Selecciona el tipo de relación de la nota de crédito" CssClass="as-error-message" ValidationGroup="Crear"></asp:RequiredFieldValidator>
                                 </div>
                             </div>
-                            <div class="as-data-spacer"></div>
-                            <div id="divVendedor" runat="server" class="as-field vendedor">
-                                <div class="as-label">Vendedor:</div>
-                                <div class="as-value"><asp:DropDownList ID="ddlVendedor" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList></div>
-                            </div>
-                            <div id="divOrdenCompra" runat="server" class="as-field orden-compra">
-                                <div class="as-data-spacer"></div>
-                                <div class="as-label">Orden de compra:</div>
-                                <div class="as-value"><asp:TextBox ID="txbOrdenCompra" runat="server" MaxLength="100"></asp:TextBox></div>
-                            </div>
                         </div>
                         <div class="as-buttons-area">
                             <div class="required-fields-note"><span class="indicator">*</span> Campos requeridos</div>

@@ -24,7 +24,9 @@
             <asp:Button ID="btnAddFactura" runat="server" Text="Nueva Factura" OnClick="btnAddFactura_Click" />
             <asp:Button ID="btnAddNotaCredito" runat="server" Text="Nueva Nota de Crédito" OnClick="btnAddNotaCredito_Click" />
             <asp:Button ID="btnAddComprobantePago" runat="server" Text="Nuevo Comprobante de Pago" OnClick="btnAddComprobantePago_Click" />
+            <div class="separator"></div>
             <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" OnClick="btnActualizar_Click" />
+            <div class="separator"></div>
             <asp:Button ID="btnReporte" runat="server" Text="Reporte" OnClick="btnReporte_Click" />
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -39,7 +41,7 @@
                 <AntaresSoft:ASPanelAbrirBuscar runat="server" ID="ASPanelAbrirBuscar" TipoPanel="AbrirBuscador" BotonTodos="true"
                     OnAbrir="ASPanelAbrirBuscar_Abrir" OnBuscar="ASPanelAbrirBuscar_Buscar" OnTodos="ASPanelAbrirBuscar_Todos"/>
                 <asp:Panel ID="pnlFiltros" runat="server" CssClass="as-filters-panel" DefaultButton="lbtnAplicarFiltros">
-                    <AntaresSoft:ASPanelBotonFiltros runat="server" ID="ASPanelBotonFiltros" TamañoPanel="165" />
+                    <AntaresSoft:ASPanelBotonFiltros runat="server" ID="ASPanelBotonFiltros" TamañoPanel="120" />
                     <div id="SearchFilters" class="as-filters-panel-as-fields">
                         <div class="as-filter-row">
                             <div class="as-filter-column">
@@ -76,22 +78,6 @@
                                             <asp:ListItem Text="Sin Timbrar" Value="2"></asp:ListItem>
                                         </asp:RadioButtonList>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as-filter-row">
-                            <div class="as-filter-column">
-                                <div class="as-field as-filter orden-compra">
-                                    <div class="as-label">Orden Compra:</div>
-                                    <div class="as-value"><asp:TextBox ID="txbFiltroOrdenCompra" runat="server"></asp:TextBox></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="as-filter-row" runat="server" visible="false">
-                            <div class="as-filter-column">
-                                <div class="as-field as-filter">
-                                    <div class="as-label">&nbsp;</div>
-                                    <div class="as-value"><asp:CheckBox ID="chbFiltroInventarioPendiente" Text="Inventario pendiente" runat="server" /></div>
                                 </div>
                             </div>
                         </div>
@@ -132,7 +118,6 @@
                                     <div class="as-grid-column moneda"></div>
                                     <div class="as-grid-column tipo-cambio">Tipo cambio</div>
                                     <div class="as-grid-column estatus"></div>
-                                    <div class="as-grid-column estatus-inv"></div>
                                 </div>
                             </HeaderTemplate>
                             <ItemTemplate>
@@ -196,14 +181,6 @@
                                                 <asp:Image ID="imgCancelado" runat="server" ImageUrl="~/resources/images/aswf_images/inactive-icon.png" ToolTip="Cancelado" Visible='<%# Convert.ToBoolean(Eval("Cancelado")) && !Convert.ToBoolean(Eval("CancelacionPendiente")) %>' />
                                                 <asp:Image ID="imgCancelacionPendiente" runat="server" ImageUrl="~/resources/images/cancel-pend-small.png" Visible='<%# Convert.ToBoolean(Eval("Cancelado")) && Convert.ToBoolean(Eval("CancelacionPendiente")) %>' ToolTip="Cancelación pendiente" />
                                                 <asp:Image ID="imgCancelacionRechazada" runat="server" ImageUrl="~/resources/images/cancel-rech-small.png" Visible='<%# !Convert.ToBoolean(Eval("Cancelado")) && Convert.ToBoolean(Eval("CancelacionPendiente")) %>' ToolTip="Cancelación rechazada por el receptor" />
-                                            </div>
-                                        </div>
-                                        <div class="as-grid-column estatus-inv">
-                                            <div class="as-label"></div>
-                                            <div class="as-value">
-                                                <asp:Image ID="imgAplicarInventario" runat="server" ImageUrl="~/resources/images/inv-no-procesado.png" 
-                                                    Visible='<%# Convert.ToBoolean(Eval("AplicarInventario")) && !Convert.ToBoolean(Eval("InventarioProcesado")) %>' ToolTip="Inventario Pendiente" />
-                                                <asp:Image ID="imgInventarioProcesado" runat="server" ImageUrl="~/resources/images/inv-procesado.png" Visible='<%# Eval("InventarioProcesado") %>' ToolTip="Inventario Procesado" />
                                             </div>
                                         </div>
                                     </div>

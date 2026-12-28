@@ -901,6 +901,15 @@ namespace ASWebFramework.configuration
                 nuevaEmpresa.Direccion.Correo = txbNuevaEmpresaCorreo.Text;
                 nuevaEmpresa.Direccion.Save();
 
+                UnidadMedida um = new UnidadMedida()
+                {
+                    EmpresaID = nuevaEmpresa.ID,
+                    Nombre = "Actividad",
+                    Abreviacion = "ACT",
+                    CatClaveUnidad = "ACT"
+                };
+                um.Save();
+
                 return true;
             }
             catch (Exception e)

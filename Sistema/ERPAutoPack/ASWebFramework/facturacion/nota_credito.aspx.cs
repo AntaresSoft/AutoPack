@@ -61,10 +61,11 @@ namespace ASWebFramework.facturacion
             HidePanels();
             if (!IsPostBack)
             {
-                EmpresaInfo.GetEmpresaSeleccionadaID();
+                EmpresaID = EmpresaInfo.GetEmpresaSeleccionadaID();
 
                 ReadDataSources();
                 ReadHeader();
+                ClearFieldsDetail();
             }
         }
 
@@ -225,6 +226,11 @@ namespace ASWebFramework.facturacion
         {
             SeleccionarProducto(BuscarProducto.Producto);
             txbProducto.Text = "";
+        }
+
+        protected void ddlUnidadMedida_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            GetClaveUnidad();
         }
 
         protected void btnSaveDetail_Click(object sender, EventArgs e)
@@ -773,10 +779,12 @@ namespace ASWebFramework.facturacion
             lblProductoCodigo.Text = "-";
             txbConcepto.Text = "";
             txbCantidad.Text = "";
-            ddlUnidadMedida.SelectedIndex = 0;
+            if (ddlUnidadMedida.Items.FindByText("ACT") != null)
+                ddlUnidadMedida.SelectedValue = ddlUnidadMedida.Items.FindByText("ACT").Value;
+            else
+                ddlUnidadMedida.SelectedIndex = 0;
             txbPrecioUnit.Text = "";
             txbDescuento.Text = "";
-            txbOrdenCompra.Text = "";
 
             lblClaveProdServ.Text = "84111506";
             lblClaveUnidad.Text = "ACT";
@@ -811,7 +819,6 @@ namespace ASWebFramework.facturacion
                         ddlUnidadMedida.SelectedValue = detalle.UnidadMedidaID.ToString();
                     txbPrecioUnit.Text = detalle.PrecioUnitario.ToString("#,##0.####");
                     txbDescuento.Text = detalle.Descuento.ToString("#,##0.####");
-                    txbOrdenCompra.Text = detalle.OrdenCompra;
 
                     lblClaveProdServ.Text = detalle.ClaveProdServ;
                     lblClaveUnidad.Text = detalle.ClaveUnidad;
@@ -877,7 +884,8 @@ namespace ASWebFramework.facturacion
                         detalle.UnidadMedida = ddlUnidadMedida.SelectedItem.Text;
                         detalle.PrecioUnitario = precio_unit;
                         detalle.Descuento = descuento;
-                        detalle.OrdenCompra = txbOrdenCompra.Text.Trim();
+                        detalle.ClaveProdServ = lblClaveProdServ.Text;
+                        detalle.ClaveUnidad = lblClaveUnidad.Text;
                         detalle.EsNota = false;
                     }
                     else
@@ -947,7 +955,7 @@ namespace ASWebFramework.facturacion
             }
         }
 
-            private void BuscarProductos(string codigo)
+        private void BuscarProductos(string codigo)
         {
             Producto producto;
 
@@ -997,10 +1005,35 @@ namespace ASWebFramework.facturacion
                 if (ddlUnidadMedida.Items.FindByValue(producto.UnidadMedidaSalidaID.ToString()) != null)
                     ddlUnidadMedida.SelectedValue = producto.UnidadMedidaSalidaID.ToString();
                 txbPrecioUnit.Text = precioUnit.ToString("#,##0.00##");
+
+                if (!string.IsNullOrWhiteSpace(producto.ConfigCFDI()?.CatClaveProdServ))
+                    lblClaveProdServ.Text = producto.ConfigCFDI()?.CatClaveProdServ;
+                else
+                    lblClaveProdServ.Text = "84111506";
+                if (!string.IsNullOrWhiteSpace(producto.UnidadMedidaEntrada?.CatClaveUnidad))
+                    lblClaveUnidad.Text = producto.UnidadMedidaEntrada?.CatClaveUnidad;
+                else
+                    lblClaveUnidad.Text = "ACT";
             }
             catch (Exception e)
             {
                 lblErrorMessageDetail.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar seleccionar producto");
+            }
+        }
+
+        private void GetClaveUnidad()
+        {
+            UnidadMedida unidadMedida;
+
+            try
+            {
+                unidadMedida = new UnidadMedida(ddlUnidadMedida.SelectedValue);
+                if (unidadMedida != null && !unidadMedida.NotSet && !string.IsNullOrWhiteSpace(unidadMedida.CatClaveUnidad))
+                    lblClaveUnidad.Text = unidadMedida.CatClaveUnidad;
+            }
+            catch (Exception e)
+            {
+                lblErrorMessageDetail.Text = AppUtilities.HandleExceptionMessage(e, "Ocurrió un error al intentar seleccionar unidad de medida");
             }
         }
 

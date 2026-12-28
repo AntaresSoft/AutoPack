@@ -231,17 +231,17 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 impuestoBase = impuesto.Sum(d => d.Total) * proporcionPago;
                 if (impuestoBase > 0)
                     if (impuesto.Key > 0)
-                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
+                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
                     else if (impuesto.Key == 0)
                     {
                         // IVA 0
                         impuestoBase = Factura.FacturaDetalle.Where(d => d.IVAPorc == 0 && (d.ProductoConfigCFDI?.IVAGravado).GetValueOrDefault()).Sum(d => d.Total) * proporcionPago;
                         if (impuestoBase > 0)
-                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, 0);
+                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, 0);
                         // IVA Exento
                         impuestoBase = Factura.FacturaDetalle.Where(d => d.IVAPorc == 0 && (d.ProductoConfigCFDI?.IVAExento).GetValueOrDefault()).Sum(d => d.Total) * proporcionPago;
                         if (impuestoBase > 0)
-                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Exento, 0);
+                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Exento, 0);
                     }
             }
             // IEPS
@@ -250,19 +250,19 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 impuestoBase = impuesto.Sum(d => d.Total) * proporcionPago;
                 if (impuestoBase > 0)
                     if (impuesto.Key.IEPSPorc > 0 && !impuesto.Key.IEPSCuota)
-                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key.IEPSPorc);
+                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key.IEPSPorc);
                     else if (impuesto.Key.IEPSPorc > 0 && impuesto.Key.IEPSCuota)
-                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Cuota, impuesto.Key.IEPSPorc);
+                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Cuota, impuesto.Key.IEPSPorc);
                     else if (impuesto.Key.IEPSPorc == 0)
                     {
                         // IEPS 0
                         impuestoBase = Factura.FacturaDetalle.Where(d => d.IEPSPorc == 0 && (d.ProductoConfigCFDI?.IEPSAplicar).GetValueOrDefault()).Sum(d => d.Total) * proporcionPago;
                         if (impuestoBase > 0)
-                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, 0);
+                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, 0);
                         // IEPS Exento
                         impuestoBase = Factura.FacturaDetalle.Where(d => d.IEPSPorc == 0 && (d.ProductoConfigCFDI?.IEPSExento).GetValueOrDefault()).Sum(d => d.Total) * proporcionPago;
                         if (impuestoBase > 0)
-                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Exento, 0);
+                            impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaTraslado(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Exento, 0);
                     }
             }
 
@@ -273,7 +273,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 {
                     impuestoBase = impuesto.Sum(d => d.Total) * proporcionPago;
                     if (impuestoBase > 0)
-                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaRetencion(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.ISR, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
+                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaRetencion(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.ISR, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
                 }
             // IVA
             if (Factura.FacturaDetalle.Any(d => d.RetIVA > 0))
@@ -281,7 +281,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 {
                     impuestoBase = impuesto.Sum(d => d.Total) * proporcionPago;
                     if (impuestoBase > 0)
-                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaRetencion(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
+                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaRetencion(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
                 }
             // IEPS
             if (Factura.FacturaDetalle.Any(d => d.RetIEPS > 0))
@@ -289,7 +289,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 {
                     impuestoBase = impuesto.Sum(d => d.Total) * proporcionPago;
                     if (impuestoBase > 0)
-                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaRetencion(ID, impuestoBase, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
+                        impuestoDr = ComprobantePagoImpuesto.AddImpuestoFacturaRetencion(ID, impuestoBase, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, impuesto.Key);
                 }
 
             ComprobantePagoDetalle.CalcularImpuestos();

@@ -254,26 +254,26 @@ namespace ERPAutoPack.DataObjects.ASEntities
                         detalle.Factura.Cliente.IVAAplicar && ((detalle.ProductoConfigCFDI?.IVAGravado).GetValueOrDefault() || (detalle.ProductoConfigCFDI?.IVAExento).GetValueOrDefault()) ||
                         detalle.Factura.Cliente.IVAGravado || detalle.Factura.Cliente.IVAExento)
                         if (!(detalle.ProductoConfigCFDI?.IVAExento).GetValueOrDefault() && !detalle.Factura.Cliente.IVAExento)
-                            cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.IVAPorc);
+                            cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.IVAPorc);
                         else
-                            cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Exento);
+                            cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Exento);
                     if (detalle.IEPS > 0 ||
                         (detalle.ProductoConfigCFDI?.IEPSAplicar).GetValueOrDefault() || (detalle.ProductoConfigCFDI?.IEPSExento).GetValueOrDefault())
                         if (!(detalle.ProductoConfigCFDI?.IEPSExento).GetValueOrDefault())
                             if ((!detalle.ProductoConfigCFDI?.IEPSCuota).GetValueOrDefault())
-                                cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
+                                cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
                             else
-                                cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Cuota, detalle.IEPSPorc);
+                                cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Cuota, detalle.IEPSPorc);
                         else
-                            cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Exento);
+                            cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Exento);
 
                     // Retenciones
                     if (detalle.RetISR > 0)
-                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.TiposImpuesto.ISR, ASFacturas.Constants.TiposFactor.Tasa, detalle.ISRPorc);
+                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.ClavesImpuesto.ISR, ASFacturas.Constants.TiposFactor.Tasa, detalle.ISRPorc);
                     if (detalle.RetIVA > 0)
-                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.RetIVA / (concepto.Importe - concepto.Descuento));
+                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.RetIVA / (concepto.Importe - concepto.Descuento));
                     if (detalle.RetIEPS > 0)
-                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
+                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
                 }
             }
             catch (Exception e)
@@ -369,9 +369,33 @@ namespace ERPAutoPack.DataObjects.ASEntities
             else
                 PagoPendiente -= pago;
             Parcialidad = parcialidad;
+            if (Pago < 0)
+                Pago = 0;
+            if (PagoPendiente < 0)
+                PagoPendiente = 0;
 
             IgnoreLogRegistryHeader = true;
             Save();
+            AddRegistryHeaderLog("Pago cancelado");
+        }
+        internal void AgregarEgreso(double importeEgreso)
+        {
+            Pago += importeEgreso;
+
+            IgnoreLogRegistryHeader = true;
+            Save();
+
+            AddRegistryHeaderLog("Nota de crédito relacionada");
+        }
+        internal void CancelarEgreso(double importeEgreso)
+        {
+            Pago -= importeEgreso;
+            if (Pago < 0)
+                Pago = 0;
+
+            IgnoreLogRegistryHeader = true;
+            Save();
+            AddRegistryHeaderLog("Nota de crédito cancelada");
         }
         private DateTime? GetFechaProgramacionPago(Cliente cliente = null)
         {
@@ -398,13 +422,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
         #endregion
 
         #region Public Methods
-        public static List<Factura> GetFacturasEmitidas(int empresaId, bool addEmpty = false, bool incluir_cancelados = false, string buscarOrdenCompra = null)
+        public static List<Factura> GetFacturasEmitidas(int empresaId, bool addEmpty = false, bool incluir_cancelados = false)
         {
             string sql;
             Factura item;
             List<Factura> itemList;
             ASDatabase.ASDBTable asTable;
-            List<ASDatabase.ASDBParameter> parameters;
 
             itemList = new List<Factura>();
             sql = @"SELECT
@@ -415,15 +438,10 @@ namespace ERPAutoPack.DataObjects.ASEntities
 	                INNER JOIN tbl_clientes c ON cfdi.cliente_id=c.id
 	                INNER JOIN tbl_monedas m ON cfdi.moneda_id=m.id
                 WHERE cfdi.empresa_id=@empresa_id AND cfdi.emitido_recibido='E' AND cfdi.borrado=0" + (!incluir_cancelados ? " AND cfdi.cancelado=0" : "");
-            if (!string.IsNullOrEmpty(buscarOrdenCompra))
-                sql += " AND (f.orden_compra=@orden_compra OR cfdi.id IN (SELECT factura_id FROM tbl_factura_detalle WHERE orden_compra=@orden_compra))";
             try
             {
-                parameters = new List<ASDatabase.ASDBParameter>();
-                parameters.Add(ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId));
-                if (!string.IsNullOrEmpty(buscarOrdenCompra))
-                    parameters.Add(ASDatabase.ASDBParameter.CreateParameter("orden_compra", buscarOrdenCompra));
-                asTable = ASDatabase.FillTable(sql, parameters.ToArray());
+                asTable = ASDatabase.FillTable(sql,
+                    ASDatabase.ASDBParameter.CreateParameter("empresa_id", empresaId));
                 if (addEmpty)
                     itemList.Add(new Factura(ComprobanteCFDIEmitidoRecibido.Emitido));
                 foreach (ASDatabase.ASDBRecord record in asTable)

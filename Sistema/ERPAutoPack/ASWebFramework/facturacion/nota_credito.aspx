@@ -294,7 +294,8 @@
                             <div class="as-field unidad-medida">
                                 <div class="as-label">UM</div>
                                 <div class="as-value">
-                                    <asp:DropDownList ID="ddlUnidadMedida" runat="server" DataValueField="ID" DataTextField="Abreviacion"></asp:DropDownList>
+                                    <asp:DropDownList ID="ddlUnidadMedida" runat="server" DataValueField="ID" DataTextField="Abreviacion"
+                                        AutoPostBack="true" OnSelectedIndexChanged="ddlUnidadMedida_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
                             </div>
                             <div class="as-field importe as-required">
@@ -317,10 +318,6 @@
                                         ErrorMessage="Valor inválido" ValidationGroup="Detail" CssClass="as-error-message"
                                         ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)(\.\d{1,4})?$" ></asp:RegularExpressionValidator>
                                 </div>
-                            </div>
-                            <div class="as-field orden-compra">
-                                <div class="as-label">Orden de Compra:</div>
-                                <div class="as-value"><asp:TextBox ID="txbOrdenCompra" runat="server" MaxLength="50"></asp:TextBox></div>
                             </div>
                             <div id="divDatosSAT" runat="server" class="datos-sat">
                                 <div class="as-field">
@@ -426,10 +423,6 @@
                                     <div class="as-grid-column nombre">
                                         <div class="as-title">Unidad Medida SAT:</div>
                                         <asp:Label ID="lblClaveUnidad" runat="server" Text='<%# Eval("ClaveUnidad") %>'></asp:Label>
-                                    </div>
-                                    <div id="divOrdenCompra" runat="server" visible='<%# Eval("TieneOrdenCompra") %>' class="as-grid-column nombre">
-                                        <div class="as-title">Orden de Compra:</div>
-                                        <asp:Label ID="lblOrdenCompra" runat="server" Text='<%# Eval("OrdenCompra") %>'></asp:Label>
                                     </div>
                                 </div>
                             </asp:LinkButton>

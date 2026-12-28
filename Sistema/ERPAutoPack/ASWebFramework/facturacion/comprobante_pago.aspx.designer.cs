@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.facturacion {
-    
-    
-    public partial class comprobante_pago {
-        
+namespace ASWebFramework.facturacion
+{
+
+
+    public partial class comprobante_pago
+    {
+
         /// <summary>
         /// upActions control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upActions;
-        
+
         /// <summary>
         /// btnBack control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBack;
-        
+
         /// <summary>
         /// btnGuardar control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnGuardar;
-        
+
         /// <summary>
         /// btnEditar control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditar;
-        
+
         /// <summary>
         /// btnSellar control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSellar;
-        
+
         /// <summary>
         /// btnImprimir control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnImprimir;
-        
+
         /// <summary>
         /// btnXml control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnXml;
-        
+
         /// <summary>
         /// btnXmlPreview control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnXmlPreview;
-        
+
         /// <summary>
         /// btnAcuseCancelacion control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAcuseCancelacion;
-        
+
         /// <summary>
         /// btnNotaCredito control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnNotaCredito;
-        
+
         /// <summary>
         /// btnEnviar control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEnviar;
-        
+
         /// <summary>
         /// btnCancelar control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelar;
-        
+
         /// <summary>
         /// upContent control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upContent;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// ClavePrivadaCSDControl control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.ClavePrivadaCSDControl ClavePrivadaCSDControl;
-        
+
         /// <summary>
         /// CancelarComprobanteCfdiControl control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.CancelarComprobanteCfdiControl CancelarComprobanteCfdiControl;
-        
+
         /// <summary>
         /// AgregarComprobanteCfdiRelacionado control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.AgregarComprobanteCfdiRelacionado AgregarComprobanteCfdiRelacionado;
-        
+
         /// <summary>
         /// AgregarPagoFacturaControl control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.AgregarPagoFacturaControl AgregarPagoFacturaControl;
-        
+
         /// <summary>
         /// SeleccionarClienteControl control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.CustomControls.SeleccionarClienteControl SeleccionarClienteControl;
-        
+
         /// <summary>
         /// ClienteControl control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.ClienteControl ClienteControl;
-        
+
         /// <summary>
         /// pnlHeader control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlHeader;
-        
+
         /// <summary>
         /// divSustituyeA control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divSustituyeA;
-        
+
         /// <summary>
         /// lblSustituyeA control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSustituyeA;
-        
+
         /// <summary>
         /// lblEmpresa control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblEmpresa;
-        
+
         /// <summary>
         /// lblFecha control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFecha;
-        
+
         /// <summary>
         /// txbFecha control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbFecha;
-        
+
         /// <summary>
         /// htxbFecha control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASHoraTextBox htxbFecha;
-        
+
         /// <summary>
         /// lblComprobantePagoNumero control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblComprobantePagoNumero;
-        
+
         /// <summary>
         /// hfldClienteCorreo control.
         /// </summary>
@@ -272,7 +274,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hfldClienteCorreo;
-        
+
         /// <summary>
         /// lblCliente control.
         /// </summary>
@@ -281,7 +283,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCliente;
-        
+
         /// <summary>
         /// divCambiarCliente control.
         /// </summary>
@@ -290,7 +292,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCambiarCliente;
-        
+
         /// <summary>
         /// lbtnCambiarCliente control.
         /// </summary>
@@ -299,7 +301,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lbtnCambiarCliente;
-        
+
         /// <summary>
         /// lblLugarExpedicion control.
         /// </summary>
@@ -308,7 +310,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblLugarExpedicion;
-        
+
         /// <summary>
         /// txbLugarExpedicion control.
         /// </summary>
@@ -317,7 +319,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbLugarExpedicion;
-        
+
         /// <summary>
         /// lblNota control.
         /// </summary>
@@ -326,7 +328,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblNota;
-        
+
         /// <summary>
         /// txbNota control.
         /// </summary>
@@ -335,7 +337,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNota;
-        
+
         /// <summary>
         /// lblEstatus control.
         /// </summary>
@@ -344,7 +346,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblEstatus;
-        
+
         /// <summary>
         /// divDatosCancelacion control.
         /// </summary>
@@ -353,7 +355,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divDatosCancelacion;
-        
+
         /// <summary>
         /// lblFechaCancelacion control.
         /// </summary>
@@ -362,7 +364,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFechaCancelacion;
-        
+
         /// <summary>
         /// lblMotivoCancelacion control.
         /// </summary>
@@ -371,7 +373,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMotivoCancelacion;
-        
+
         /// <summary>
         /// divTimbradaPor control.
         /// </summary>
@@ -380,7 +382,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTimbradaPor;
-        
+
         /// <summary>
         /// lblUsuarioTimbra control.
         /// </summary>
@@ -389,7 +391,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUsuarioTimbra;
-        
+
         /// <summary>
         /// divCanceladaPor control.
         /// </summary>
@@ -398,7 +400,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divCanceladaPor;
-        
+
         /// <summary>
         /// lblUsuarioCancela control.
         /// </summary>
@@ -407,7 +409,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUsuarioCancela;
-        
+
         /// <summary>
         /// divTotalesDesglozados control.
         /// </summary>
@@ -416,7 +418,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divTotalesDesglozados;
-        
+
         /// <summary>
         /// repTotal control.
         /// </summary>
@@ -425,7 +427,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater repTotal;
-        
+
         /// <summary>
         /// lblTotal control.
         /// </summary>
@@ -434,7 +436,160 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTotal;
-        
+
+        /// <summary>
+        /// divImpRetISR control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpRetISR;
+
+        /// <summary>
+        /// lblImpRetISRImporte control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpRetISRImporte;
+
+        /// <summary>
+        /// divImpRetIVA control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpRetIVA;
+
+        /// <summary>
+        /// lblImpRetIVAImporte control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpRetIVAImporte;
+
+        /// <summary>
+        /// divImpRetIEPS control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpRetIEPS;
+
+        /// <summary>
+        /// lblImpRetIEPSImporte control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpRetIEPSImporte;
+
+        /// <summary>
+        /// divImpTrasIVA16 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpTrasIVA16;
+
+        /// <summary>
+        /// lblImpTrasIVA16Base control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVA16Base;
+
+        /// <summary>
+        /// lblImpTrasIVA16Importe control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVA16Importe;
+
+        /// <summary>
+        /// divImpTrasIVA8 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpTrasIVA8;
+
+        /// <summary>
+        /// lblImpTrasIVA8Base control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVA8Base;
+
+        /// <summary>
+        /// lblImpTrasIVA8Importe control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVA8Importe;
+
+        /// <summary>
+        /// divImpTrasIVA0 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpTrasIVA0;
+
+        /// <summary>
+        /// lblImpTrasIVA0Base control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVA0Base;
+
+        /// <summary>
+        /// lblImpTrasIVA0Importe control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVA0Importe;
+
+        /// <summary>
+        /// divImpTrasIVAExento control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divImpTrasIVAExento;
+
+        /// <summary>
+        /// lblImpTrasIVAExentoBase control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblImpTrasIVAExentoBase;
+
         /// <summary>
         /// divHeaderControls control.
         /// </summary>
@@ -443,7 +598,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divHeaderControls;
-        
+
         /// <summary>
         /// btnEditHeader control.
         /// </summary>
@@ -452,7 +607,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnEditHeader;
-        
+
         /// <summary>
         /// btnSaveHeader control.
         /// </summary>
@@ -461,7 +616,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveHeader;
-        
+
         /// <summary>
         /// btnCancelHeader control.
         /// </summary>
@@ -470,7 +625,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelHeader;
-        
+
         /// <summary>
         /// btnAgregarComprobanteRelacionado control.
         /// </summary>
@@ -479,7 +634,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAgregarComprobanteRelacionado;
-        
+
         /// <summary>
         /// lblErrorMessageHeader control.
         /// </summary>
@@ -488,7 +643,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessageHeader;
-        
+
         /// <summary>
         /// divComprobantesRelacionados control.
         /// </summary>
@@ -497,7 +652,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divComprobantesRelacionados;
-        
+
         /// <summary>
         /// lblTipoRelacion control.
         /// </summary>
@@ -506,7 +661,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTipoRelacion;
-        
+
         /// <summary>
         /// ddlTipoRelacion control.
         /// </summary>
@@ -515,7 +670,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlTipoRelacion;
-        
+
         /// <summary>
         /// repComprobantesRelacionados control.
         /// </summary>
@@ -524,7 +679,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater repComprobantesRelacionados;
-        
+
         /// <summary>
         /// divAgregarConcepto control.
         /// </summary>
@@ -533,7 +688,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAgregarConcepto;
-        
+
         /// <summary>
         /// btnAgregarPago control.
         /// </summary>
@@ -542,7 +697,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnAgregarPago;
-        
+
         /// <summary>
         /// btnUnirPagos control.
         /// </summary>
@@ -551,7 +706,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnUnirPagos;
-        
+
         /// <summary>
         /// btnCancelarUnirPagos control.
         /// </summary>
@@ -560,7 +715,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelarUnirPagos;
-        
+
         /// <summary>
         /// lblErrorMessageDetail control.
         /// </summary>
@@ -569,7 +724,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessageDetail;
-        
+
         /// <summary>
         /// dlstDetail control.
         /// </summary>
@@ -578,7 +733,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DataList dlstDetail;
-        
+
         /// <summary>
         /// divSellos control.
         /// </summary>
@@ -587,7 +742,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divSellos;
-        
+
         /// <summary>
         /// divQR control.
         /// </summary>
@@ -596,7 +751,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divQR;
-        
+
         /// <summary>
         /// imgQRCode control.
         /// </summary>
@@ -605,7 +760,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgQRCode;
-        
+
         /// <summary>
         /// lblCertificadoSAT control.
         /// </summary>
@@ -614,7 +769,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCertificadoSAT;
-        
+
         /// <summary>
         /// lblUUID control.
         /// </summary>
@@ -623,7 +778,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUUID;
-        
+
         /// <summary>
         /// lblFechaCertificacion control.
         /// </summary>
@@ -632,7 +787,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFechaCertificacion;
-        
+
         /// <summary>
         /// divAcuseCancelacion control.
         /// </summary>
@@ -641,7 +796,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divAcuseCancelacion;
-        
+
         /// <summary>
         /// lblAcuseCancelacionFechaCancelacion control.
         /// </summary>
@@ -650,7 +805,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblAcuseCancelacionFechaCancelacion;
-        
+
         /// <summary>
         /// lblAcuseCancelacionMotivoCancelacion control.
         /// </summary>
@@ -659,7 +814,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblAcuseCancelacionMotivoCancelacion;
-        
+
         /// <summary>
         /// lblAcuseCancelacionFolioRelacion control.
         /// </summary>
@@ -668,7 +823,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblAcuseCancelacionFolioRelacion;
-        
+
         /// <summary>
         /// lblCadenaOriginalTimbre control.
         /// </summary>
@@ -677,7 +832,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblCadenaOriginalTimbre;
-        
+
         /// <summary>
         /// lblSelloDigitalCFD control.
         /// </summary>
@@ -686,7 +841,7 @@ namespace ASWebFramework.facturacion {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSelloDigitalCFD;
-        
+
         /// <summary>
         /// lblSelloDigitalSAT control.
         /// </summary>

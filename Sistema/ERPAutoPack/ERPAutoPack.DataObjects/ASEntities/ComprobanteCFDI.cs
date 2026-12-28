@@ -206,7 +206,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
         }
         public string SerieNumero
         {
-            get => string.IsNullOrEmpty(Serie) ? Numero : $"{Serie}-{Numero}";
+            get => $"{Serie}{Numero}";
         }
         public string EmisorRFC
         {
@@ -958,19 +958,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
             if (tipoFolio == ControlFolio.TipoFolio.None)
                 return;
 
-            if (comprobante.Empresa.Direccion.ClavePais == "MEX")
-            {
-                comprobante.Serie = ControlFolio.GetSerieSingleSerie(comprobante.EmpresaID, tipoFolio);
-                comprobante.Numero = ControlFolio.GetSigFolio(comprobante.EmpresaID, tipoFolio, actualizar, true).ToString();
-            }
-            else
-            {
-                int? serie;
-                int numero;
-                ControlFolio.GetSigFolioInvoice(comprobante.EmpresaID, comprobante.tblNombreComprobante, true, true, true, out serie, out numero);
-                comprobante.Serie = serie?.ToString();
-                comprobante.Numero = numero.ToString();
-            }
+            comprobante.Serie = ControlFolio.GetSerieSingleSerie(comprobante.EmpresaID, tipoFolio);
+            comprobante.Numero = ControlFolio.GetSigFolio(comprobante.EmpresaID, tipoFolio, actualizar, true).ToString();
         }
         private void GetComprobantesRelacionados()
         {

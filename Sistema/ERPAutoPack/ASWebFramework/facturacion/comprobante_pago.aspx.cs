@@ -56,7 +56,7 @@ namespace ASWebFramework.facturacion
             HidePanels();
             if (!IsPostBack)
             {
-                EmpresaInfo.GetEmpresaSeleccionadaID();
+                EmpresaID = EmpresaInfo.GetEmpresaSeleccionadaID();
 
                 ReadDataSources();
                 ReadHeader();
@@ -686,6 +686,52 @@ namespace ASWebFramework.facturacion
 
                 dlstDetail.DataSource = comprobantePago.ComprobantePagoDetalle;
                 dlstDetail.DataBind();
+
+                divImpRetISR.Visible = false;
+                divImpRetIVA.Visible = false;
+                divImpRetIEPS.Visible = false;
+                divImpTrasIVA16.Visible = false;
+                divImpTrasIVA8.Visible = false;
+                divImpTrasIVA0.Visible = false;
+                divImpTrasIVAExento.Visible = false;
+                if (comprobantePago.TotalRetISR > 0)
+                {
+                    divImpRetISR.Visible = true;
+                    lblImpRetISRImporte.Text = comprobantePago.TotalRetISR.ToString("#,##0.00");
+                }
+                if (comprobantePago.TotalRetIVA > 0)
+                {
+                    divImpRetIVA.Visible = true;
+                    lblImpRetIVAImporte.Text = comprobantePago.TotalRetIVA.ToString("#,##0.00");
+                }
+                if (comprobantePago.TotalRetIEPS > 0)
+                {
+                    divImpRetIEPS.Visible = true;
+                    lblImpRetIEPSImporte.Text = comprobantePago.TotalRetIEPS.ToString("#,##0.00");
+                }
+                if (comprobantePago.TotalIVA16Base > 0)
+                {
+                    divImpTrasIVA16.Visible = true;
+                    lblImpTrasIVA16Base.Text = comprobantePago.TotalIVA16Base.ToString("#,##0.00");
+                    lblImpTrasIVA16Importe.Text = comprobantePago.TotalIVA16.ToString("#,##0.00");
+                }
+                if (comprobantePago.TotalIVA8Base > 0)
+                {
+                    divImpTrasIVA8.Visible = true;
+                    lblImpTrasIVA8Base.Text = comprobantePago.TotalIVA8Base.ToString("#,##0.00");
+                    lblImpTrasIVA8Importe.Text = comprobantePago.TotalIVA8.ToString("#,##0.00");
+                }
+                if (comprobantePago.TotalIVA0Base > 0)
+                {
+                    divImpTrasIVA0.Visible = true;
+                    lblImpTrasIVA0Base.Text = comprobantePago.TotalIVA0Base.ToString("#,##0.00");
+                    lblImpTrasIVA0Importe.Text = comprobantePago.TotalIVA0.ToString("#,##0.00");
+                }
+                if (comprobantePago.TotalIVAExentoBase > 0)
+                {
+                    divImpTrasIVAExento.Visible = true;
+                    lblImpTrasIVAExentoBase.Text = comprobantePago.TotalIVAExentoBase.ToString("#,##0.00");
+                }
             }
             catch (Exception e)
             {

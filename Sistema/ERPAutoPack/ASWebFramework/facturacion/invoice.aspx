@@ -2,11 +2,8 @@
 <%@ Register Src="~/UserControls/ASUserControls/ASHoraTextBox.ascx" TagPrefix="AntaresSoft" TagName="ASHoraTextBox" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProducto.ascx" TagPrefix="uc1" TagName="BuscarProducto" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ProductoControl.ascx" TagPrefix="uc1" TagName="ProductoControl" %>
-<%@ Register Src="~/UserControls/BuscadoresControls/BuscarProductoSAT.ascx" TagPrefix="uc1" TagName="BuscarProductoSAT" %>
-<%@ Register Src="~/UserControls/BuscadoresControls/BuscarUnidadMedidaSAT.ascx" TagPrefix="uc1" TagName="BuscarUnidadMedidaSAT" %>
 <%@ Register Src="~/UserControls/CustomControls/SeleccionarClienteControl.ascx" TagPrefix="uc1" TagName="SeleccionarClienteControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ClienteControl.ascx" TagPrefix="uc1" TagName="ClienteControl" %>
-<%@ Register Src="~/UserControls/ObjectDataControls/TerminosCondicionesControl.ascx" TagPrefix="uc1" TagName="TerminosCondicionesControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/UnidadMedidaControl.ascx" TagPrefix="AntaresSoft" TagName="UnidadMedidaControl" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/DireccionControl.ascx" TagPrefix="AntaresSoft" TagName="DireccionControl" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="cphHeadSection" runat="server">
@@ -31,7 +28,6 @@
             <asp:Button ID="btnImprimirProforma" runat="server" Text="Proforma Invoice" CommandName="Proforma" OnClick="btnImprimir_Click" />
             <asp:Button ID="btnImprimirInvoice" runat="server" Text="Invoice" CommandName="Invoice" OnClick="btnImprimir_Click" />
             <asp:Button ID="btnEnviar" runat="server" Text="Enviar correo" OnClick="btnEnviar_Click" Visible="false" />
-            <asp:Button ID="btnProcesarInventario" runat="server" Text="Procesar Inventario" OnClick="btnProcesarInventario_Click" />
             <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="as-btn-delete" OnClick="btnCancelar_Click" />
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -46,7 +42,6 @@
                     OnNuevoCliente="SeleccionarClienteControl_NuevoCliente" />
                 <uc1:ClienteControl runat="server" ID="ClienteControl" OnSaved="ClienteControl_Saved" OnCanceled="ClienteControl_Canceled" />
                 <AntaresSoft:DireccionControl runat="server" ID="DireccionControl" OnSaved="DireccionControl_Saved" />
-                <uc1:TerminosCondicionesControl runat="server" id="TerminosCondicionesControl" TipoTerminoCondicion="Factura" />
                 <AntaresSoft:UnidadMedidaControl runat="server" ID="UnidadMedidaControl" OnUpdated="UnidadMedidaControl_Updated" />
                 <asp:Panel ID="pnlHeader" runat="server" CssClass="as-data-header comprobanteEncabezado" DefaultButton="btnSaveHeader">
                     <div class="as-data-area">
@@ -108,13 +103,6 @@
                                         ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)?(\.\d{1,6})?$" ></asp:RegularExpressionValidator>
                                 </div>
                             </div>
-                            <div class="as-field orden-compra">
-                                <div class="as-label">Orden de Compra:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblOrdenCompra" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txbOrdenCompraFactura" runat="server" MaxLength="100"></asp:TextBox>
-                                </div>
-                            </div>
                         </div>
                         <div class="as-field nota">
                             <div class="as-label">Nota:</div>
@@ -127,8 +115,6 @@
                             <div class="as-label">Estatus:</div>
                             <div class="as-value">
                                 <asp:Label ID="lblEstatus" runat="server"></asp:Label>
-                                <asp:Image ID="imgAplicarInventario" runat="server" ImageUrl="~/resources/images/inv-no-procesado.png" ToolTip="Inventario Pendiente" />
-                                <asp:Image ID="imgInventarioProcesado" runat="server" ImageUrl="~/resources/images/inv-procesado.png" ToolTip="Inventario Procesado" />
                             </div>
                         </div>
                         <div id="divDatosCancelacion" runat="server" class="datos-cancelacion">
@@ -173,7 +159,6 @@
                             <asp:Button ID="btnEditHeader" runat="server" Text="Editar" OnClick="btnEditHeader_Click" />
                             <asp:Button ID="btnSaveHeader" runat="server" Text="Guardar" CssClass="as-btn-save" OnClick="btnSaveHeader_Click" />
                             <asp:Button ID="btnCancelHeader" runat="server" Text="Cancelar" CssClass="as-btn-cancel" OnClick="btnCancelHeader_Click" />
-                            <asp:Button ID="btnTerminosCondiciones" runat="server" Text="Términos y condiciones" OnClick="btnTerminosCondiciones_Click" />
                             <div class="as-error-message">
                                 <asp:Label ID="lblErrorMessageHeader" runat="server"></asp:Label>
                             </div>
@@ -247,29 +232,6 @@
                                     <asp:RegularExpressionValidator ID="rfvDescuento" runat="server" ControlToValidate="txbDescuento" Display="Dynamic" SetFocusOnError="True"
                                         ErrorMessage="Valor inválido" ValidationGroup="Detail" CssClass="as-error-message"
                                         ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)(\.\d{1,4})?$" ></asp:RegularExpressionValidator>
-                                </div>
-                            </div>
-                            <div class="as-field orden-compra">
-                                <div class="as-label">Orden de Compra:</div>
-                                <div class="as-value">
-                                    <asp:TextBox ID="txbOrdenCompra" runat="server" MaxLength="50"></asp:TextBox>
-                                    <div class="as-input-notes">Ingresa número de órden de compra si se requiere especificar por línea</div>
-                                </div>
-                            </div>
-                            <div id="divInventarios" runat="server" visible="false">
-                                <div class="as-field">
-                                    <div class="as-label">Existencia:</div>
-                                    <div class="as-value">
-                                        <asp:Label ID="lblProductoExistencia" runat="server"></asp:Label>
-                                        <asp:Label ID="lblProductoExistenciaUM" runat="server"></asp:Label>
-                                    </div>
-                                </div>
-                                <div class="as-field">
-                                    <div class="as-label">Almacén:</div>
-                                    <div class="as-value">
-                                        <asp:DropDownList ID="ddlConsultaAlmacen" runat="server" DataTextField="Nombre" DataValueField="ID"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ddlConsultaAlmacen_SelectedIndexChanged"></asp:DropDownList>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -348,20 +310,6 @@
                                     </div>
                                     <div class="as-grid-column as-buttons-area">
                                         <asp:Button ID="btnDelete" runat="server" Text="Borrar" CommandName="Delete" CssClass="as-btn-delete" Visible='<%# !ReadOnly %>' />
-                                    </div>
-                                </div>
-                                <div id="divDatosSat" runat="server" class="as-grid-row datos-sat" visible='<%# !Convert.ToBoolean(Eval("EsNota")) %>'>
-                                    <div id="divOrdenCompra" runat="server" visible='<%# Eval("TieneOrdenCompra") %>' class="as-grid-column nombre">
-                                        <div class="as-title">Orden de Compra:</div>
-                                        <asp:Label ID="lblOrdenCompra" runat="server" Text='<%# Eval("OrdenCompra") %>'></asp:Label>
-                                    </div>
-                                </div>
-                                <div id="divDtlInventario" runat="server" class="as-grid-row inventario" visible='<%# Eval("AplicarInventario") %>'>
-                                    <div class="as-grid-column estatus">
-                                        <asp:Image ID="imgDtlAplicarInventario" runat="server" ImageUrl="~/resources/images/inv-no-procesado.png" 
-                                            Visible='<%# !Convert.ToBoolean(Eval("InventarioProcesado")) %>' ToolTip="Inventario Pendiente" />
-                                        <asp:Image ID="imgDtlInventarioProcesado" runat="server" ImageUrl="~/resources/images/inv-procesado.png" 
-                                            Visible='<%# Eval("InventarioProcesado") %>' ToolTip="Inventario Procesado" />
                                     </div>
                                 </div>
                             </asp:LinkButton>

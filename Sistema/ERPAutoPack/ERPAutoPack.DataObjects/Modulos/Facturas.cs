@@ -44,7 +44,12 @@ namespace AntaresSoft.Modulos
                 public const string Nomina = "N";
                 public const string Traslado = "T";
             }
-            public abstract class TiposImpuesto
+            public static class TiposImpuesto
+            {
+                public const string Traslado = "T";
+                public const string Retencion = "R";
+            }
+            public abstract class ClavesImpuesto
             {
                 public const string ISR = "001";
                 public const string IVA = "002";
@@ -73,6 +78,30 @@ namespace AntaresSoft.Modulos
                     public const string TimbradosMes = "TimbradosMes";
                     public const string TimbradosMesAnt = "TimbradosMesAnt";
                     public const string TimbradosMesActual = "TimbradosMesActual";
+                }
+            }
+        }
+
+        public static class Utilities
+        {
+            public static string GetTipoImpuestoByClave(string clave)
+            {
+                switch (clave)
+                {
+                    case "T": return "Traslado";
+                    case "R": return "Retención";
+                    default: return null;
+                }
+            }
+
+            public static string GetImpuestoByClave(string clave)
+            {
+                switch (clave)
+                {
+                    case Constants.ClavesImpuesto.ISR: return "ISR";
+                    case Constants.ClavesImpuesto.IVA: return "IVA";
+                    case Constants.ClavesImpuesto.IEPS: return "IEPS";
+                    default: return null;
                 }
             }
         }
@@ -679,10 +708,10 @@ namespace AntaresSoft.Modulos
             switch (tipoComprobante)
             {
                 case Constants.TiposComprobante.Ingreso:
-                    tiposRelacion = tiposRelacion.FindAll(tr => string.IsNullOrEmpty(tr.Clave) || tr.Clave == "01" || tr.Clave == "02" || tr.Clave == "03" || tr.Clave == "04" || tr.Clave == "06");
+                    tiposRelacion = tiposRelacion.FindAll(tr => string.IsNullOrEmpty(tr.Clave) || tr.Clave == "01" || tr.Clave == "02" || tr.Clave == "03" || tr.Clave == "04" || tr.Clave == "06" || tr.Clave == "07");
                     break;
                 case Constants.TiposComprobante.Egreso:
-                    tiposRelacion = tiposRelacion.FindAll(tr => string.IsNullOrEmpty(tr.Clave) || tr.Clave == "01" || tr.Clave == "02" || tr.Clave == "03" || tr.Clave == "04" || tr.Clave == "06" || tr.Clave == "07");
+                    tiposRelacion = tiposRelacion.FindAll(tr => string.IsNullOrEmpty(tr.Clave) || tr.Clave == "01" || tr.Clave == "03" || tr.Clave == "04" || tr.Clave == "06" || tr.Clave == "07");
                     break;
                 case Constants.TiposComprobante.Pago:
                     tiposRelacion = tiposRelacion.FindAll(tr => string.IsNullOrEmpty(tr.Clave) || tr.Clave == "01" || tr.Clave == "02" || tr.Clave == "03" || tr.Clave == "04");

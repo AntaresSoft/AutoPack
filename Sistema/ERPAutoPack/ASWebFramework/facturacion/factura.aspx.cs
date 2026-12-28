@@ -52,16 +52,6 @@ namespace ASWebFramework.facturacion
             get => (bool)(ViewState["AgregarNota"] ?? false);
             set => ViewState.Add("AgregarNota", value);
         }
-        private bool InventarioParcial
-        {
-            get => (bool)(ViewState["InventarioParcial"] ?? false);
-            set => ViewState.Add("InventarioParcial", value);
-        }
-        protected bool NoAgregarProductos
-        {
-            get => (bool)(ViewState["NoAgregarProductos"] ?? false);
-            set => ViewState.Add("NoAgregarProductos", value);
-        }
         #endregion
 
         #region Events
@@ -146,16 +136,6 @@ namespace ASWebFramework.facturacion
         protected void btnEnviar_Click(object sender, EventArgs e)
         {
 
-        }
-
-        protected void btnProcesarInventario_Click(object sender, EventArgs e)
-        {
-            MessageBox.ShowDialog("ProcesarInventario", "¿Deseas procesar el inventario de esta factura?", AntaresSoft.ASUserControls.ASMessageBox.DialogBoxType.YesNo);
-        }
-
-        protected void btnGenerarCostosPendientes_Click(object sender, EventArgs e)
-        {
-            
         }
 
         protected void btnCancelar_Click(object sender, EventArgs e)
@@ -318,10 +298,6 @@ namespace ASWebFramework.facturacion
         protected void BuscarUnidadMedidaSAT_Seleccionado(object sender, EventArgs e)
         {
             lblClaveUnidad.Text = BuscarUnidadMedidaSAT.ClaveUnidad;
-        }
-
-        protected void ddlConsultaAlmacen_SelectedIndexChanged(object sender, EventArgs e)
-        {
         }
 
         protected void btnSaveDetail_Click(object sender, EventArgs e)
@@ -502,12 +478,12 @@ namespace ASWebFramework.facturacion
                 this.SetPageErrorMessage(FrameworkUtilities.HandleExceptionMessage(e, "An error occurred when trying to read data sources"));
             }
         }
-        private void ReadDataSourcesUnidadMedida(bool aplicaInventario = false, int productoId = -1)
+        private void ReadDataSourcesUnidadMedida(int productoId = -1)
         {
             Producto producto;
             List<UnidadMedida> unidadesMedida;
 
-            if (!aplicaInventario || productoId == -1)
+            if (productoId == -1)
                 unidadesMedida = UnidadMedida.GetList(EmpresaID, true);
             else
             {
@@ -558,8 +534,6 @@ namespace ASWebFramework.facturacion
             lblCondicionesPago.Visible = !edit;
             lblExportacion.Visible = !edit;
             lblUsoCFDI.Visible = !edit;
-            lblVendedor.Visible = !edit;
-            lblOrdenCompra.Visible = !edit;
             lblTipoRelacion.Visible = !edit;
             lblLugarExpedicion.Visible = !edit;
             lblNota.Visible = !edit;
@@ -576,8 +550,6 @@ namespace ASWebFramework.facturacion
             txbCondicionesPago.Visible = edit;
             ddlExportacion.Visible = edit;
             ddlUsoCfdi.Visible = edit;
-            ddlVendedor.Visible = edit;
-            txbOrdenCompraFactura.Visible = edit;
             ddlTipoRelacion.Visible = edit;
             txbLugarExpedicion.Visible = edit;
             txbNota.Visible = edit;
@@ -770,8 +742,7 @@ namespace ASWebFramework.facturacion
                 }
 
                 divHeaderControls.Visible = !ReadOnly;
-                pnlDetail.Visible = !ReadOnly && !NoAgregarProductos;
-                pnlBuscarProducto.Visible = !NoAgregarProductos;
+                pnlDetail.Visible = !ReadOnly;
             }
             catch (ASSafeMessageException e)
             {
@@ -786,7 +757,6 @@ namespace ASWebFramework.facturacion
         private bool SaveHeader()
         {
             Factura factura;
-            OrdenCompra ordenCompra;
 
             if (ReadOnly)
                 return false;
@@ -984,7 +954,6 @@ namespace ASWebFramework.facturacion
 
         private void ClearFieldsDetail()
         {
-            pnlDetail.Visible = !NoAgregarProductos;
             SetReadOnlyDetailFields(false);
             ReadDataSources();
 
@@ -994,19 +963,13 @@ namespace ASWebFramework.facturacion
             txbConcepto.Text = "";
             txbCantidad.Text = "";
             ddlUnidadMedida.SelectedIndex = 0;
-            ibtnAgregarUnidadMedida.Enabled = true;
             txbPrecioUnit.Text = "";
             txbDescuento.Text = "";
-            //txbOrdenCompra.Text = hfldOrdenCompraFactura.Value;
 
             lblClaveProdServ.Text = "";
             lblClaveUnidad.Text = "";
 
             txbConceptoNota.Text = "";
-
-            divInventarios.Visible = false;
-            lblProductoExistencia.Text = "";
-            lblProductoExistenciaUM.Text = "";
 
             SetModoAgregarNota(false);
             btnSaveDetail.Text = "Agregar";
@@ -1020,7 +983,6 @@ namespace ASWebFramework.facturacion
             ibtnAgregarUnidadMedida.Visible = !readOnly;
             txbPrecioUnit.Enabled = !readOnly;
             txbDescuento.Enabled = !readOnly;
-            txbOrdenCompra.Enabled = !readOnly;
         }
 
         private void OpenDetail(int id)
@@ -1043,7 +1005,7 @@ namespace ASWebFramework.facturacion
                     lblProductoCodigo.Text = detalle.ProductoID == -1 ? "-" : detalle.Producto.Codigo;
                     txbConcepto.Text = detalle.Concepto;
                     txbCantidad.Text = detalle.Cantidad.ToString("#,##0.##");
-                    ReadDataSourcesUnidadMedida(detalle.Producto.AplicarInventario, detalle.ProductoID);
+                    ReadDataSourcesUnidadMedida(detalle.ProductoID);
                     if (ddlUnidadMedida.Items.FindByValue(detalle.UnidadMedidaID.ToString()) != null)
                         ddlUnidadMedida.SelectedValue = detalle.UnidadMedidaID.ToString();
                     txbPrecioUnit.Text = detalle.PrecioUnitario.ToString("#,##0.####");
@@ -1257,7 +1219,7 @@ namespace ASWebFramework.facturacion
                 precioUnit = Moneda.ConvertirTipoCambio(producto.PrecioUnitario, producto.MonedaPrecioClave, factura.Moneda.Clave, factura.TipoCambio);
 
                 ProductoID = producto.ID;
-                ReadDataSourcesUnidadMedida(producto.AplicarInventario, ProductoID);
+                ReadDataSourcesUnidadMedida(ProductoID);
 
                 lblProductoCodigo.Text = string.IsNullOrEmpty(producto.Codigo) ? "-" : producto.Codigo;
                 txbConcepto.Text = producto.Nombre;
@@ -1267,9 +1229,6 @@ namespace ASWebFramework.facturacion
 
                 lblClaveProdServ.Text = producto.ConfigCFDI()?.CatClaveProdServ;
                 lblClaveUnidad.Text = producto.UnidadMedidaEntrada?.CatClaveUnidad;
-
-                ibtnAgregarUnidadMedida.Enabled = !producto.AplicarInventario;
-                divInventarios.Visible = producto.AplicarInventario;
             }
             catch (Exception e)
             {
@@ -1281,7 +1240,6 @@ namespace ASWebFramework.facturacion
         {
             ProductoID = -1;
             lblProductoCodigo.Text = "-";
-            divInventarios.Visible = false;
 
             txbConcepto.Text = catClaveProd.Descripcion;
             lblClaveProdServ.Text = catClaveProd.Clave;

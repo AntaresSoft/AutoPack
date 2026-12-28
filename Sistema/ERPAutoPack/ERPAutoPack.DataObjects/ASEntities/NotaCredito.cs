@@ -154,7 +154,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             if (UsoCFDI != "G02") throw new ASSafeMessageException("El uso de CFDI debe de ser 'G02' para las notas de crédito.");
             if (string.IsNullOrEmpty(LugarExpedicion)) throw new ASSafeMessageException("No se ha indicado el lugar de expedición de la nota de crédito.");
             if (string.IsNullOrEmpty(TipoRelacion)) throw new ASSafeMessageException("No se ha indicado el tipo de relación con el documento relacionado.");
-            if (TipoRelacion != "01" && TipoRelacion != "03") throw new ASSafeMessageException("El tipo de relacion de la nota de crédito debe ser '01' o '03'.");
+            if (TipoRelacion != "01" && TipoRelacion != "03" && TipoRelacion != "04" && TipoRelacion != "07") throw new ASSafeMessageException("El tipo de relacion de la nota de crédito debe ser '01', '03', '04', o '07'.");
 
             return true;
         }
@@ -182,17 +182,17 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     // Impuestos por concepto
                     // Traslados
                     if (detalle.IVA > 0)
-                        cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.IVAPorc);
+                        cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.IVAPorc);
                     if (detalle.IEPS > 0)
-                        cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
+                        cfd.AddConceptoTraslado(concepto, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
 
                     // Retenciones
                     if (detalle.RetISR > 0)
-                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.TiposImpuesto.ISR, ASFacturas.Constants.TiposFactor.Tasa, detalle.ISRPorc);
+                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.ClavesImpuesto.ISR, ASFacturas.Constants.TiposFactor.Tasa, detalle.ISRPorc);
                     if (detalle.RetIVA > 0)
-                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.TiposImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.RetIVA / (concepto.Importe - concepto.Descuento));
+                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.ClavesImpuesto.IVA, ASFacturas.Constants.TiposFactor.Tasa, detalle.RetIVA / (concepto.Importe - concepto.Descuento));
                     if (detalle.RetIEPS > 0)
-                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.TiposImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
+                        cfd.AddConceptoRetencion(concepto, ASFacturas.Constants.ClavesImpuesto.IEPS, ASFacturas.Constants.TiposFactor.Tasa, detalle.IEPSPorc);
                 }
             }
             catch (Exception e)
@@ -202,6 +202,27 @@ namespace ERPAutoPack.DataObjects.ASEntities
         }
         public override void ValidarParaSellar()
         {
+        }
+
+        internal override void AfterSellado()
+        {
+            base.AfterSellado();
+
+            foreach (Factura factura in ComprobantesRelacionados
+                .Where(comp => comp.Relacionado is Factura)
+                .Select(comp => (Factura)comp.Relacionado)
+                .Where(comp => comp.MetodoPago == "PPD"))
+                factura.AgregarEgreso(Total * TipoCambio);
+        }
+        internal override void AfterCancelado()
+        {
+            base.AfterCancelado();
+
+            foreach (Factura factura in ComprobantesRelacionados
+                .Where(comp => comp.Relacionado is Factura)
+                .Select(comp => (Factura)comp.Relacionado)
+                .Where(comp => comp.MetodoPago == "PPD"))
+                factura.CancelarEgreso(Total * TipoCambio);
         }
         #endregion
 

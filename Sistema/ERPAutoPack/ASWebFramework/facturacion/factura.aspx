@@ -42,8 +42,6 @@
             <asp:Button ID="btnComprobantePago" runat="server" Text="Crear Comprobante de Pago" OnClick="btnComprobantePago_Click" Visible="false" />
             <asp:Button ID="btnNotaCredito" runat="server" Text="Crear Nota de Crédito" OnClick="btnNotaCredito_Click" />
             <asp:Button ID="btnEnviar" runat="server" Text="Enviar correo" OnClick="btnEnviar_Click" Visible="false" />
-            <asp:Button ID="btnProcesarInventario" runat="server" Text="Procesar Inventario" OnClick="btnProcesarInventario_Click" />
-            <asp:Button ID="btnGenerarCostosPendientes" runat="server" Text="Generar Gastos Pendientes" OnClick="btnGenerarCostosPendientes_Click" />
             <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="as-btn-delete" OnClick="btnCancelar_Click" />
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -189,21 +187,6 @@
                                     <asp:DropDownList ID="ddlUsoCfdi" runat="server" DataTextField="Descripcion" DataValueField="Clave"></asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="as-field vendedor">
-                                <div class="as-label">Vendedor:</div>
-                                <div class="as-value">
-                                    <asp:Label ID="lblVendedor" runat="server"></asp:Label>
-                                    <asp:DropDownList ID="ddlVendedor" runat="server" DataTextField="Nombre" DataValueField="ID"></asp:DropDownList>
-                                </div>
-                            </div>
-                            <div class="as-field orden-compra">
-                                <div class="as-label">Orden de Compra:</div>
-                                <div class="as-value">
-                                    <asp:HiddenField ID="hfldOrdenCompraID" runat="server" Value="-1" />
-                                    <asp:Label ID="lblOrdenCompra" runat="server"></asp:Label>
-                                    <asp:TextBox ID="txbOrdenCompraFactura" runat="server" MaxLength="100"></asp:TextBox>
-                                </div>
-                            </div>
                         </div>
                         <div class="as-field nota">
                             <div class="as-label">Nota:</div>
@@ -216,8 +199,6 @@
                             <div class="as-label">Estatus:</div>
                             <div class="as-value">
                                 <asp:Label ID="lblEstatus" runat="server"></asp:Label>
-                                <asp:Image ID="imgAplicarInventario" runat="server" ImageUrl="~/resources/images/inv-no-procesado.png" ToolTip="Inventario Pendiente" />
-                                <asp:Image ID="imgInventarioProcesado" runat="server" ImageUrl="~/resources/images/inv-procesado.png" ToolTip="Inventario Procesado" />
                             </div>
                         </div>
                         <div id="divDatosCancelacion" runat="server" class="datos-cancelacion">
@@ -397,13 +378,6 @@
                                         ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)(\.\d{1,4})?$" ></asp:RegularExpressionValidator>
                                 </div>
                             </div>
-                            <div class="as-field orden-compra" runat="server" visible="false">
-                                <div class="as-label">Orden de Compra:</div>
-                                <div class="as-value">
-                                    <asp:HiddenField ID="hfldOrdenCompraFactura" runat="server" />
-                                    <asp:TextBox ID="txbOrdenCompra" runat="server" MaxLength="50"></asp:TextBox>
-                                </div>
-                            </div>
                             <div id="divDatosSAT" runat="server" class="datos-sat">
                                 <div class="as-field">
                                     <div class="as-label">Código SAT:</div>
@@ -419,22 +393,6 @@
                                     <div class="as-value buscador-on-top">
                                         <uc1:BuscarUnidadMedidaSAT runat="server" ID="BuscarUnidadMedidaSAT" OnSeleccionado="BuscarUnidadMedidaSAT_Seleccionado" />
                                         <asp:LinkButton ID="lbtnCambiarClaveUnidad" runat="server" Text="Cambiar" CssClass="link" OnClick="lbtnCambiarClaveUnidad_Click"></asp:LinkButton>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="divInventarios" runat="server" visible="false">
-                                <div class="as-field">
-                                    <div class="as-label">Existencia:</div>
-                                    <div class="as-value">
-                                        <asp:Label ID="lblProductoExistencia" runat="server"></asp:Label>
-                                        <asp:Label ID="lblProductoExistenciaUM" runat="server"></asp:Label>
-                                    </div>
-                                </div>
-                                <div class="as-field">
-                                    <div class="as-label">Almacén:</div>
-                                    <div class="as-value">
-                                        <asp:DropDownList ID="ddlConsultaAlmacen" runat="server" DataTextField="Nombre" DataValueField="ID"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ddlConsultaAlmacen_SelectedIndexChanged"></asp:DropDownList>
                                     </div>
                                 </div>
                             </div>
@@ -514,7 +472,7 @@
                                     </div>
                                     <div class="as-grid-column as-buttons-area">
                                         <asp:Button ID="btnDelete" runat="server" Text="Borrar" CommandName="Delete" CssClass="as-btn-delete" 
-                                            Visible='<%# !ReadOnly && !Convert.ToBoolean(Eval("InventarioProcesado")) %>' />
+                                            Visible='<%# !ReadOnly %>' />
                                     </div>
                                 </div>
                                 <div id="divDatosSat" runat="server" class="as-grid-row datos-sat" visible='<%# !Convert.ToBoolean(Eval("EsNota")) %>'>
@@ -533,18 +491,6 @@
                                     <div class="as-grid-column nombre">
                                         <div class="as-title">Unidad Medida SAT:</div>
                                         <asp:Label ID="lblClaveUnidad" runat="server" Text='<%# Eval("ClaveUnidad") %>'></asp:Label>
-                                    </div>
-                                    <div id="divOrdenCompra" runat="server" visible='<%# Eval("TieneOrdenCompra") %>' class="as-grid-column nombre">
-                                        <div class="as-title">Orden de Compra:</div>
-                                        <asp:Label ID="lblOrdenCompra" runat="server" Text='<%# Eval("OrdenCompra") %>'></asp:Label>
-                                    </div>
-                                </div>
-                                <div id="divDtlInventario" runat="server" class="as-grid-row inventario" visible='<%# Eval("AplicarInventario") %>'>
-                                    <div class="as-grid-column estatus">
-                                        <asp:Image ID="imgDtlAplicarInventario" runat="server" ImageUrl="~/resources/images/inv-no-procesado.png" 
-                                            Visible='<%# !Convert.ToBoolean(Eval("InventarioProcesado")) %>' ToolTip="Inventario Pendiente" />
-                                        <asp:Image ID="imgDtlInventarioProcesado" runat="server" ImageUrl="~/resources/images/inv-procesado.png" 
-                                            Visible='<%# Eval("InventarioProcesado") %>' ToolTip="Inventario Procesado" />
                                     </div>
                                 </div>
                             </asp:LinkButton>
@@ -647,72 +593,6 @@
                                         </div>
                                     </div>
                                 </asp:LinkButton>
-                            </ItemTemplate>
-                        </asp:DataList>
-                    </div>
-                </div>
-                <div id="divGastos" runat="server" class="as-data-area page-gastos">
-                    <div class="as-data-spacer"></div>
-                    <div class="as-content-section-title-bar">Gastos</div>
-                    <div class="as-data-content">
-                        <asp:DataList ID="dlstGastos" runat="server" CssClass="as-data-grid">
-                            <HeaderStyle CssClass="as-grid-header" />
-                            <ItemStyle CssClass="as-grid-detail as-grid-row-normal" />
-                            <AlternatingItemStyle CssClass="as-grid-detail as-grid-row-alternate" />
-                            <HeaderTemplate>
-                                <div class="as-grid-row">
-                                    <div class="as-grid-column numero">Número</div>
-                                    <div class="as-grid-column fecha">Fecha</div>
-                                    <div class="as-grid-column concepto">Concepto</div>
-                                    <div class="as-grid-column importe">Subtotal</div>
-                                    <div class="as-grid-column importe">IVA</div>
-                                    <div class="as-grid-column importe">Importe</div>
-                                    <div class="as-grid-column moneda">&nbsp</div>
-                                    <div class="as-grid-column tipo-cambio">Tipo Cambio</div>
-                                    <div class="as-grid-column numero">Num Parte</div>
-                                </div>
-                            </HeaderTemplate>
-                            <ItemTemplate>
-                                <div class="as-grid-row">
-                                    <div class="as-grid-column numero">
-                                        <div class="as-label">Número:</div>
-                                        <div class="as-value"><asp:Label ID="lblNumero" runat="server" Text='<%# Eval("Numero") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column fecha">
-                                        <div class="as-label">Fecha:</div>
-                                        <div class="as-value"><asp:Label ID="lblFecha" runat="server" Text='<%# AntaresSoft.AppUtilities.GetFechaEspanol(Eval("Fecha", "{0:dd/MMM/yyyy}")) %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column concepto">
-                                        <div class="as-label">Concepto:</div>
-                                        <div class="as-value"><asp:Label ID="lblConcepto" runat="server" Text='<%# Eval("Concepto") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column importe">
-                                        <div class="as-label">Subtotal:</div>
-                                        <div class="as-value"><asp:Label ID="lblSubtotal" runat="server" Text='<%# Eval("Subtotal", "{0:#,##0.00}") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column importe">
-                                        <div class="as-label">IVA:</div>
-                                        <div class="as-value">
-                                            <asp:Label ID="lblIVA" runat="server" Text='<%# Eval("IVA", "{0:#,##0.00}") %>'></asp:Label>
-                                        </div>
-                                    </div>
-                                    <div class="as-grid-column importe">
-                                        <div class="as-label">Importe:</div>
-                                        <div class="as-value"><asp:Label ID="lblImporte" runat="server" Text='<%# Eval("Importe", "{0:#,##0.00}") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column moneda">
-                                        <div class="as-label">Moneda:</div>
-                                        <div class="as-value"><asp:Label ID="lblMoneda" runat="server" Text='<%# Eval("MonedaClave") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column tipo-cambio">
-                                        <div class="as-label">Tipo Cambio:</div>
-                                        <div class="as-value"><asp:Label ID="lblTipoCambio" runat="server" Text='<%# Eval("TipoCambio", "{0:0.####}") %>'></asp:Label></div>
-                                    </div>
-                                    <div class="as-grid-column numero">
-                                        <div class="as-label">Num Parte:</div>
-                                        <div class="as-value"><asp:Label ID="lblProductoCodigo" runat="server" Text='<%# Eval("ProductoCodigo") %>'></asp:Label></div>
-                                    </div>
-                                </div>
                             </ItemTemplate>
                         </asp:DataList>
                     </div>

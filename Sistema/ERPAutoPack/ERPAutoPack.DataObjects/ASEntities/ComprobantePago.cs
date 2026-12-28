@@ -412,16 +412,16 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 _detalleLoaded = false;
                 detalle = ComprobantePagoDetalle;
 
-                _total_ret_iva = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "R" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA).Sum(i => i.Importe) * cpd.TipoCambio);
-                _total_ret_isr = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "R" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.ISR).Sum(i => i.Importe) * cpd.TipoCambio);
-                _total_ret_ieps = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "R" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IEPS).Sum(i => i.Importe) * cpd.TipoCambio);
-                _total_iva16_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.16).Sum(i => i.Base) * cpd.TipoCambio);
-                _total_iva16 = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.16).Sum(i => i.Importe) * cpd.TipoCambio);
-                _total_iva8_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.08).Sum(i => i.Base) * cpd.TipoCambio);
-                _total_iva8 = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.08).Sum(i => i.Importe) * cpd.TipoCambio);
-                _total_iva0_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0).Sum(i => i.Base) * cpd.TipoCambio);
-                _total_iva0 = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0).Sum(i => i.Importe) * cpd.TipoCambio);
-                _total_iva_exento_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.TiposImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Exento).Sum(i => i.Base) * cpd.TipoCambio);
+                _total_ret_iva = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "R" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA).Sum(i => i.Importe) * cpd.TipoCambio);
+                _total_ret_isr = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "R" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.ISR).Sum(i => i.Importe) * cpd.TipoCambio);
+                _total_ret_ieps = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "R" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IEPS).Sum(i => i.Importe) * cpd.TipoCambio);
+                _total_iva16_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.16).Sum(i => i.Base) * cpd.TipoCambio);
+                _total_iva16 = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.16).Sum(i => i.Importe) * cpd.TipoCambio);
+                _total_iva8_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.08).Sum(i => i.Base) * cpd.TipoCambio);
+                _total_iva8 = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0.08).Sum(i => i.Importe) * cpd.TipoCambio);
+                _total_iva0_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0).Sum(i => i.Base) * cpd.TipoCambio);
+                _total_iva0 = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Tasa && i.TasaCuota == 0).Sum(i => i.Importe) * cpd.TipoCambio);
+                _total_iva_exento_base = detalle.Sum(cpd => cpd.Impuestos.Where(i => i.TipoImp == "T" && i.Impuesto == ASFacturas.Constants.ClavesImpuesto.IVA && i.TipoFactor == ASFacturas.Constants.TiposFactor.Exento).Sum(i => i.Base) * cpd.TipoCambio);
 
                 IgnoreLogRegistryHeader = true;
                 Save();

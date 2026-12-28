@@ -120,7 +120,6 @@ namespace ASWebFramework.facturacion
             rbtnlFiltroVigenteCancelado.SelectedValue = "0";
             rbtnlFiltroTrimbrado.SelectedValue = "0";
             chbFiltroFacturasPendientePago.Checked = false;
-            chbFiltroInventarioPendiente.Checked = false;
             ReadList();
         }
 
@@ -251,10 +250,6 @@ namespace ASWebFramework.facturacion
                 FrameworkUtilities.SetPageSearchFilter(page, "est", rbtnlFiltroVigenteCancelado.SelectedValue);
             if (rbtnlFiltroTrimbrado.SelectedValue != "0")
                 FrameworkUtilities.SetPageSearchFilter(page, "timb", rbtnlFiltroTrimbrado.SelectedValue);
-            if (!string.IsNullOrWhiteSpace(txbFiltroOrdenCompra.Text))
-                FrameworkUtilities.SetPageSearchFilter(page, "ordenCompra", txbFiltroOrdenCompra.Text.Trim());
-            if (chbFiltroInventarioPendiente.Checked)
-                FrameworkUtilities.SetPageSearchFilter(page, "factInvPend", "1");
         }
 
         private void GetPageSearchFilters()
@@ -308,13 +303,6 @@ namespace ASWebFramework.facturacion
                     case "timb":
                         verFiltros = true;
                         rbtnlFiltroTrimbrado.SelectedValue = filter.Value;
-                        break;
-                    case "ordenCompra":
-                        txbFiltroOrdenCompra.Text = filter.Value;
-                        break;
-                    case "factInvPend":
-                        verFiltros = true;
-                        chbFiltroInventarioPendiente.Checked = filter.Value == "1";
                         break;
                 }
             }
@@ -390,15 +378,13 @@ namespace ASWebFramework.facturacion
 
         private List<Factura> ReadFacturas(bool refresh = true)
         {
-            string buscarOrdenCompra;
             double total;
             List<Factura> facturas;
 
             facturas = null;
             try
             {
-                buscarOrdenCompra = string.IsNullOrWhiteSpace(txbFiltroOrdenCompra.Text) ? null : txbFiltroOrdenCompra.Text;
-                facturas = Factura.GetFacturasEmitidas(EmpresaID, incluir_cancelados: true, buscarOrdenCompra: buscarOrdenCompra).OrderByDescending(c => c.Fecha.Date).ThenByDescending(c => Convert.ToInt32(c.Numero)).ToList();
+                facturas = Factura.GetFacturasEmitidas(EmpresaID, incluir_cancelados: true).OrderByDescending(c => c.Fecha.Date).ThenByDescending(c => Convert.ToInt32(c.Numero)).ToList();
 
                 if (string.IsNullOrWhiteSpace(ASPanelAbrirBuscar.TextoBuscar))
                     // Filtrar por fechas

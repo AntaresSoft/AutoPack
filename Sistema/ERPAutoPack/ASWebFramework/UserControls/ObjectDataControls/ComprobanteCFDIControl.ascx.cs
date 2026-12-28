@@ -4,11 +4,7 @@ using AntaresSoft.CatalogosSAT;
 using AntaresSoft.Modulos;
 using ERPAutoPack.DataObjects.ASEntities;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace ASWebFramework.UserControls.ObjectDataControls
 {
@@ -318,8 +314,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
                         btnFacturaGlobal.Visible = true;
                     }
-                    divVendedor.Visible = true;
-                    divOrdenCompra.Visible = true;
                     break;
                 case TiposComprobante.NotaCrédito:
                     lblVentanaTitulo.Text = "Nota de Crédito";
@@ -332,8 +326,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     divUsoCfdi.Visible = true;
                     divExportacion.Visible = true;
                     divTipoRelacion.Visible = true;
-                    divVendedor.Visible = false;
-                    divOrdenCompra.Visible = false;
 
                     ddlMoneda.Enabled = true;
                     ddlMetodoPago.Enabled = true;
@@ -363,8 +355,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     divUsoCfdi.Visible = true;
                     divExportacion.Visible = false;
                     divTipoRelacion.Visible = false;
-                    divVendedor.Visible = false;
-                    divOrdenCompra.Visible = false;
 
                     ddlMoneda.Enabled = false;
                     ddlMetodoPago.Enabled = false;
@@ -423,8 +413,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             if (ddlUsoCfdi.Items.Count > 0)
                 ddlUsoCfdi.SelectedIndex = 0;
             ddlTipoRelacion.SelectedIndex = 0;
-            ddlVendedor.SelectedIndex = 0;
-            txbOrdenCompra.Text = "";
 
             txbTipoCambio.Enabled = false;
             ddlMetodoPago.Enabled = true;
@@ -512,7 +500,6 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             Empresa empresa;
             ComprobanteCFDI comprobante;
             ClienteConfigCFDI configCfdi;
-            OrdenCompra ordenCompra;
 
             try
             {

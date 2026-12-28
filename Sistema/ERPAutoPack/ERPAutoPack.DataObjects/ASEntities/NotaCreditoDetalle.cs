@@ -34,7 +34,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private double _impuestos_retenidos;
         private string _objeto_imp;
         private bool _es_nota;
-        private string _orden_compra;
 
         private NotaCredito _notaCredito;
         private Producto _producto;
@@ -197,12 +196,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _es_nota;
             set => _es_nota = value;
         }
-        public string OrdenCompra
-        {
-            get => _orden_compra;
-            set => _orden_compra = value;
-        }
-        public bool TieneOrdenCompra => !string.IsNullOrWhiteSpace(_orden_compra);
 
         public NotaCredito NotaCredito
         {
@@ -250,12 +243,12 @@ namespace ERPAutoPack.DataObjects.ASEntities
             objName = "NotaCreditoDetalle";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE id=@id";
             sqlInsert = "INSERT INTO " + tblName + @"(nota_credito_id, producto_id, codigo, concepto, cantidad, precio_unitario, descuento, unidad_medida_id, unidad_medida, claveprodserv, claveunidad,
-                    iva_porc, isr_porc, ieps_porc, iva, ieps, ret_iva, ret_isr, ret_ieps, objeto_imp, es_nota, orden_compra)
+                    iva_porc, isr_porc, ieps_porc, iva, ieps, ret_iva, ret_isr, ret_ieps, objeto_imp, es_nota)
                 VALUES(@nota_credito_id, @producto_id, @codigo, @concepto, @cantidad, @precio_unitario, @descuento, @unidad_medida_id, @unidad_medida, @claveprodserv, @claveunidad,
-                    @iva_porc, @isr_porc, @ieps_porc, @iva, @ieps, @ret_iva, @ret_isr, @ret_ieps, @objeto_imp, @es_nota, @orden_compra)";
+                    @iva_porc, @isr_porc, @ieps_porc, @iva, @ieps, @ret_iva, @ret_isr, @ret_ieps, @objeto_imp, @es_nota)";
             sqlUpdate = "UPDATE " + tblName + @" 
                 SET producto_id=@producto_id, codigo=@codigo, concepto=@concepto, cantidad=@cantidad, precio_unitario=@precio_unitario, descuento=@descuento, unidad_medida_id=@unidad_medida_id, unidad_medida=@unidad_medida, claveprodserv=@claveprodserv, claveunidad=@claveunidad,
-                    iva_porc=@iva_porc, isr_porc=@isr_porc, ieps_porc=@ieps_porc, iva=@iva, ieps=@ieps, ret_iva=@ret_iva, ret_isr=@ret_isr, ret_ieps=@ret_ieps, objeto_imp=@objeto_imp, orden_compra=@orden_compra
+                    iva_porc=@iva_porc, isr_porc=@isr_porc, ieps_porc=@ieps_porc, iva=@iva, ieps=@ieps, ret_iva=@ret_iva, ret_isr=@ret_isr, ret_ieps=@ret_ieps, objeto_imp=@objeto_imp
                 WHERE id=@id";
             sqlDelete = "DELETE FROM " + tblName + " WHERE id=@id";
         }
@@ -288,7 +281,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _impuestos_retenidos = 0;
             _objeto_imp = null;
             _es_nota = false;
-            _orden_compra = null;
 
             _notaCredito = new NotaCredito(ComprobanteCFDI.ComprobanteCFDIEmitidoRecibido.None);
             _producto = new Producto();
@@ -318,7 +310,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("ret_ieps", _ret_ieps);
             record.AddColumn("objeto_imp", _objeto_imp);
             record.AddColumn("es_nota", _es_nota);
-            record.AddColumn("orden_compra", _orden_compra);
         }
 
         protected override void ReadFieldsFromRecord(ASDatabase.ASDBRecord record)
@@ -352,7 +343,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "impuestos_retenidos": _impuestos_retenidos = field.ValueDouble(); break;
                     case "objeto_imp": _objeto_imp = field.ValueString(); break;
                     case "es_nota": _es_nota = field.ValueBoolean(); break;
-                    case "orden_compra": _orden_compra = field.ValueString(); break;
                     default: break;
                 }
             }

@@ -164,6 +164,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
             btnSave.Text = "Agregar";
             btnDelete.Visible = false;
+
+            txbNombre.Enabled = true;
+            txbAbreviacion.Enabled = true;
+            btnBuscarClaveUnidad.Visible = true;
+            btnSave.Enabled = true;
+            btnDelete.Enabled = true;
         }
 
         private void ReadObject(int id)
@@ -180,6 +186,15 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 txbNombre.Text = unidadMedida.Nombre;
                 txbAbreviacion.Text = unidadMedida.Abreviacion;
                 txbCatClaveUnidad.Text = unidadMedida.CatClaveUnidad;
+
+                if (unidadMedida.CatClaveUnidad == "ACT")
+                {
+                    txbNombre.Enabled = false;
+                    txbAbreviacion.Enabled = false;
+                    btnBuscarClaveUnidad.Visible = false;
+                    btnSave.Enabled = false;
+                    btnDelete.Enabled = false;
+                }
             }
             catch (Exception e)
             {

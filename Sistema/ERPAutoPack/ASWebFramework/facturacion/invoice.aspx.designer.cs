@@ -69,15 +69,6 @@ namespace ASWebFramework.facturacion
         protected global::System.Web.UI.WebControls.Button btnEnviar;
 
         /// <summary>
-        /// btnProcesarInventario control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnProcesarInventario;
-
-        /// <summary>
         /// btnCancelar control.
         /// </summary>
         /// <remarks>
@@ -139,15 +130,6 @@ namespace ASWebFramework.facturacion
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ObjectDataControls.DireccionControl DireccionControl;
-
-        /// <summary>
-        /// TerminosCondicionesControl control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ASWebFramework.UserControls.ObjectDataControls.TerminosCondicionesControl TerminosCondicionesControl;
 
         /// <summary>
         /// UnidadMedidaControl control.
@@ -330,24 +312,6 @@ namespace ASWebFramework.facturacion
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revTipoCambio;
 
         /// <summary>
-        /// lblOrdenCompra control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOrdenCompra;
-
-        /// <summary>
-        /// txbOrdenCompraFactura control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbOrdenCompraFactura;
-
-        /// <summary>
         /// lblNota control.
         /// </summary>
         /// <remarks>
@@ -373,24 +337,6 @@ namespace ASWebFramework.facturacion
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblEstatus;
-
-        /// <summary>
-        /// imgAplicarInventario control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Image imgAplicarInventario;
-
-        /// <summary>
-        /// imgInventarioProcesado control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Image imgInventarioProcesado;
 
         /// <summary>
         /// divDatosCancelacion control.
@@ -517,15 +463,6 @@ namespace ASWebFramework.facturacion
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelHeader;
-
-        /// <summary>
-        /// btnTerminosCondiciones control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnTerminosCondiciones;
 
         /// <summary>
         /// lblErrorMessageHeader control.
@@ -724,51 +661,6 @@ namespace ASWebFramework.facturacion
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator rfvDescuento;
-
-        /// <summary>
-        /// txbOrdenCompra control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txbOrdenCompra;
-
-        /// <summary>
-        /// divInventarios control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divInventarios;
-
-        /// <summary>
-        /// lblProductoExistencia control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblProductoExistencia;
-
-        /// <summary>
-        /// lblProductoExistenciaUM control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblProductoExistenciaUM;
-
-        /// <summary>
-        /// ddlConsultaAlmacen control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlConsultaAlmacen;
 
         /// <summary>
         /// divAgregarNota control.
