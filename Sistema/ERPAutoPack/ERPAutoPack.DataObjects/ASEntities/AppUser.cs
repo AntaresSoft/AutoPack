@@ -25,6 +25,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
         public string Username => _sysUser.Username;
         public string Name => _sysUser.Name;
         public string Email => _sysUser.Email;
+        public string Telefono => "";
 
         public SysUser SysUser
         {

@@ -14,7 +14,7 @@ namespace ASWebFramework
 
         public static class LocationsAndPaths
         {
-            public const string CompanyLogoPath = "/resources/images/yourLogoHere.png";
+            public const string CompanyLogoPath = "/resources/images/autopack_logo.png";
             public const string ImportTemplatesDirectory = "/ImportTemplates/";
 
             public const string PageConfiguracionInicial = "/configuracion_inicial.aspx";

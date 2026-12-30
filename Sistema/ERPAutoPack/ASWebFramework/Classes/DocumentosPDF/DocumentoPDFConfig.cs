@@ -2,6 +2,7 @@
 using ERPAutoPack.DataObjects.ASEntities;
 using PdfSharp;
 using PdfSharp.Drawing;
+using System.Drawing;
 
 namespace AntaresSoft
 {
@@ -13,8 +14,8 @@ namespace AntaresSoft
             Invoice, ProformaInvoice }
 
         // Valores custom
-        private XPen penAutoPackDefault, penAutoPackDefaultThin, penWhite, penRed;
-        private XBrush brushGris, brushGrisClaro, brushAutoPackDefault, brushWhite;
+        private XPen penAutoPackDefault, penAutoPackDefaultThin, penWhite, penRed, penGray;
+        private XBrush brushGray, brushLightGray, brushAutoPackDefault, brushWhite, brushRed;
 
         private TipoDocumento Documento;        // Tipo de documento
 
@@ -27,15 +28,17 @@ namespace AntaresSoft
             fontNameDefault = "Arial";
 
             brushDefault = new XSolidBrush(XColor.FromArgb(0, 0, 0));
-            brushGris = new XSolidBrush(XColor.FromArgb(100, 100, 100));
-            brushGrisClaro = new XSolidBrush(XColor.FromArgb(247, 247, 247));
+            brushGray = new XSolidBrush(XColor.FromArgb(100, 100, 100));
+            brushLightGray = new XSolidBrush(XColor.FromArgb(247, 247, 247));
             brushAutoPackDefault = new XSolidBrush(XColor.FromArgb(23, 63, 112));
             brushWhite = new XSolidBrush(XColor.FromArgb(255, 255, 255));
+            brushRed = new XSolidBrush(XColors.Red);
 
             penAutoPackDefault = new XPen(XColor.FromArgb(23, 63, 112), 2);
-            penAutoPackDefaultThin = new XPen(XColor.FromArgb(23, 63, 112), 1);
+            penAutoPackDefaultThin = new XPen(XColor.FromArgb(23, 63, 112), 0.5);
             penWhite = new XPen(XColor.FromArgb(255, 255, 255));
             penRed = new XPen(XColors.Red, 1);
+            penGray = new XPen(XColor.FromArgb(100, 100, 100), 0.5);
 
         }
         private void Configuracion(TipoDocumento doc = TipoDocumento.Default)
@@ -68,8 +71,8 @@ namespace AntaresSoft
                 case TipoDocumento.Cotizacion:
                 case TipoDocumento.OrdenCompra:
                 case TipoDocumento.Remision:
-                    marginTop = 20;
-                    marginLeft = 20;
+                    marginTop = 50;
+                    marginLeft = 50;
                     altoFooter = 20;
                     break;
                 case TipoDocumento.Factura:
@@ -116,15 +119,17 @@ namespace AntaresSoft
                 case TipoDocumento.Cotizacion:
                 case TipoDocumento.OrdenCompra:
                 case TipoDocumento.Remision:
-                    logoMaxHeight = 110;
-                    logoMaxWidth = (marginRight - marginLeft) / 2;
+                    logoMaxHeight = 50;
+                    logoMaxWidth = 140;
+                    logoX = marginRight - logoMaxWidth;
 
                     topHeader = marginTop;
-                    topHeader2 = topHeader + 110;
-                    topDetailHeader = topHeader2 + 220;
-                    detailHeaderHeight = 25;
+                    topHeader2 = topHeader + 70;
+                    topDetailHeader = topHeader2 + 160;
+                    detailHeaderHeight = 20;
                     topDetail = topDetailHeader + detailHeaderHeight + 5;
-                    topSummary = topFooter - 115;
+                    topSummary = topFooter - 200;
+                    topFooter = marginBottom - 50;
                     altoEspacioEntreRenglones = 5;
 
                     printLogo = true;
@@ -132,7 +137,7 @@ namespace AntaresSoft
                     printColumnasEncabezado = false;
                     espacioEntreRenglones = true;
 
-                    fontDetailHeader = new XFont(fontNameDefault, 10, XFontStyle.Bold);
+                    fontDetailHeader = new XFont(fontNameDefault, 8, XFontStyle.Bold);
                     break;
                 case TipoDocumento.Factura:
                 case TipoDocumento.NotaCredito:

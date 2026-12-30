@@ -555,7 +555,9 @@ namespace AntaresSoft
         partial void PrintPlantillaDocumentoFin(object obj);
         partial void PrintPlantillaDocumentoFooter();
 
-        private double PrintColumnasRenglon(Reporte columnas, Reporte.Renglon renglon, XFont font, XBrush brush, double posY, double altura = 0, object obj = null, bool esEncabezado = false, int fromIndex = -1, int toIndex = -1, bool paintRow = false, bool printLogoAll = false)
+        private double PrintColumnasRenglon(Reporte columnas, Reporte.Renglon renglon, XFont font, XBrush brush, double posY, double altura = 0,
+            object obj = null, bool esEncabezado = false, int fromIndex = -1, int toIndex = -1, bool paintRow = false, bool printLogoAll = false,
+            bool paintLines = false, XPen linePen = null)
         {
             int columnaPos, renglonCount;
             double posX, posXPrint, posYPrint, margenIzquierda, margenDerecha;
@@ -637,8 +639,9 @@ namespace AntaresSoft
 
                         if (printText)
                             DrawStringCentered(texto, celdaFont == null ? font : celdaFont, brush, rect);
-                        //gfx.DrawRectangle(penBlack, rect);
-                        //gfx.DrawLine(penBlack, posX, posY, posX, posY + altoRenglon);
+                            //tf.DrawString(texto, celdaFont == null ? font : celdaFont, brush, rect);
+                        if (paintLines)
+                            gfx.DrawLine(linePen ?? penBlack, posX, posY, posX, posY + altoRenglon.Sum() + +(esEncabezado || !espacioEntreRenglones ? 0 : altoEspacioEntreRenglones == 0 ? altura : altoEspacioEntreRenglones));
                     }
                     // Imprimir etiquetas del renglon
                     if (renglonPrint.Etiquetas.Count > 0 && columnaPos == 0)
@@ -662,7 +665,8 @@ namespace AntaresSoft
                 posX += columna.PdfTamano;
                 columnaPos++;
             }
-            //gfx.DrawLine(penBlack, posX, posY, posX, posY + altoRenglon);
+            if (paintLines)
+                gfx.DrawLine(linePen ?? penBlack, posX, posY, posX, posY + altoRenglon.Sum() + +(esEncabezado || !espacioEntreRenglones ? 0 : altoEspacioEntreRenglones == 0 ? altura : altoEspacioEntreRenglones));
 
             if (!esEncabezado && espacioEntreRenglones)
                 posY += altoEspacioEntreRenglones == 0 ? altura : altoEspacioEntreRenglones;
@@ -694,12 +698,16 @@ namespace AntaresSoft
 
             return posY;
         }
-        private double PrintColumnasDetalle(Reporte columnas, XFont font, XBrush brush, double posY, double altura = 0, object obj = null, int fromIndex = -1, int toIndex = -1, bool paintRow = false, bool printLogoAll = false,
-            bool validarContinuarNuevaPagina = false, double posYLimite = 0)
+        private double PrintColumnasDetalle(Reporte columnas, XFont font, XBrush brush, double posY, double altura = 0, 
+            object obj = null, int fromIndex = -1, int toIndex = -1, bool paintRow = false, bool printLogoAll = false,
+            bool validarContinuarNuevaPagina = false, double posYLimite = 0,
+            bool paintLines = false, XPen linePen = null)
         {
             int rowCount = 0;
             foreach (Reporte.Renglon renglon in columnas.Renglones)
-                posY = PrintColumnasRenglon(columnas, renglon, font, brush, posY, altura, obj, false, fromIndex, toIndex, !paintRow ? false : rowCount++ % 2 == 1, printLogoAll);
+                posY = PrintColumnasRenglon(columnas, renglon, font, brush, posY, altura, 
+                    obj, false, fromIndex, toIndex, !paintRow ? false : rowCount++ % 2 == 1, printLogoAll,
+                    paintLines, linePen);
 
             if (validarContinuarNuevaPagina)
                 posY = PosYValidarPaginaNueva(posY, 0, posYLimite, obj, printLogoAll);
