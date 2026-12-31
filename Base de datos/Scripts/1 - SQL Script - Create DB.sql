@@ -2,40 +2,14 @@
 	Title:		ERP AutoPack DB
 	Script:		1. Create DataBase
 	Author:		Gabriel Marquez
-	Date:		19/Dic/2026
-	Change:		19/Dic/2026
+	Date:		30/Dic/2026
+	Change:		30/Dic/2026
 
 	Version:	1.0
 ***************************************************/
 
 /** Create database structure **/
 
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_almacenes](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[registry_header_id] [int] NULL,
-	[borrado] [bit] NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[activo] [bit] NOT NULL,
-	[nombre] [varchar](50) NULL,
-	[default_entrada] [bit] NOT NULL,
-	[default_salida] [bit] NOT NULL,
-	[estructurado] [bit] NOT NULL,
-	[fifo] [bit] NOT NULL,
- CONSTRAINT [PK_tbl_almacenes] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -114,24 +88,16 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-SET ANSI_PADDING ON
-GO
 CREATE TABLE [dbo].[tbl_cliente_contactos](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[cliente_id] [int] NOT NULL,
-	[contacto] [varchar](255) NOT NULL,
-	[telefono] [varchar](20) NULL,
-	[correo] [varchar](255) NULL,
-	[puesto] [varchar](100) NULL,
-	[deleted] [bit] NOT NULL DEFAULT ((0)),
+	[contacto_id] [int] NOT NULL,
  CONSTRAINT [PK_tbl_cliente_contactos] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-GO
-SET ANSI_PADDING OFF
 GO
 SET ANSI_NULLS ON
 GO
@@ -156,8 +122,9 @@ SET ANSI_PADDING ON
 GO
 CREATE TABLE [dbo].[tbl_clientes](
 	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
+	[registry_header_id] [int] NULL,
 	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_clientes_borrado_1]  DEFAULT ((0)),
+	[empresa_id] [int] NOT NULL,
 	[activo] [bit] NOT NULL CONSTRAINT [DF_tbl_clientes_activo]  DEFAULT ((1)),
 	[direccion_id] [int] NULL,
 	[numero] [int] NOT NULL CONSTRAINT [DF_tbl_clientes_numero]  DEFAULT ((0)),
@@ -171,7 +138,6 @@ CREATE TABLE [dbo].[tbl_clientes](
 	[iva_exento] [bit] NOT NULL CONSTRAINT [DF_tbl_clientes_iva_exento]  DEFAULT ((0)),
 	[periodo_pago] [int] NULL,
 	[dia_de_pago] [int] NULL,
-	[registry_header_id] [int] NULL,
  CONSTRAINT [PK_tbl_clientes] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -188,7 +154,7 @@ GO
 CREATE TABLE [dbo].[tbl_comentarios](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[user_id] [int] NOT NULL,
-	[fecha] [datetime] NOT NULL,
+	[fecha] [datetime] NOT NULL CONSTRAINT [DF_tbl_comentarios_fecha]  DEFAULT (getdate()),
 	[comentario] [text] NOT NULL,
  CONSTRAINT [PK_tbl_comentarios] PRIMARY KEY CLUSTERED 
 (
@@ -423,65 +389,28 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE TABLE [dbo].[tbl_conteo_ciclico_localidades](
+SET ANSI_PADDING ON
+GO
+CREATE TABLE [dbo].[tbl_contactos](
 	[id] [int] IDENTITY(1,1) NOT NULL,
-	[conteo_ciclico_id] [int] NOT NULL,
-	[almacen_id] [int] NOT NULL,
-	[localidad_id] [int] NULL,
- CONSTRAINT [PK_tbl_conteo_ciclico_localidades] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_conteo_ciclico_registros](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[conteo_ciclico_id] [int] NOT NULL,
-	[almacen_id] [int] NOT NULL,
-	[localidad_id] [int] NULL,
-	[producto_id] [int] NOT NULL,
-	[unidad_medida_id] [int] NOT NULL,
-	[cantidad_actual] [numeric](18, 4) NOT NULL,
-	[cantidad_nueva] [numeric](18, 4) NOT NULL,
-	[capturado] [bit] NOT NULL,
-	[procesado] [bit] NOT NULL,
-	[entrada_detalle_id] [int] NULL,
-	[salida_detalle_id] [int] NULL,
- CONSTRAINT [PK_tbl_conteo_ciclico_registros] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_conteos_ciclicos](
-	[id] [int] IDENTITY(1,1) NOT NULL,
+	[registry_header_id] [int] NULL,
+	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_contactos_borrado]  DEFAULT ((0)),
 	[empresa_id] [int] NOT NULL,
-	[creado_por_id] [int] NOT NULL,
-	[fecha] [datetime] NOT NULL,
-	[numero] [int] NOT NULL,
-	[notas] [text] NULL,
-	[capturado] [bit] NOT NULL,
-	[completado] [bit] NOT NULL,
-	[fecha_completado] [datetime] NULL,
-	[entrada_id] [int] NULL,
-	[salida_id] [int] NULL,
-	[cancelado] [bit] NOT NULL,
- CONSTRAINT [PK_tbl_conteos_ciclicos] PRIMARY KEY CLUSTERED 
+	[tipo] [varchar](20) NULL,
+	[nombre] [varchar](255) NOT NULL,
+	[telefono] [varchar](20) NULL,
+	[correo] [varchar](255) NULL,
+	[empresa] [varchar](255) NULL,
+	[departamento] [varchar](100) NULL,
+	[puesto] [varchar](100) NULL,
+ CONSTRAINT [PK_tbl_contactos] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+) ON [PRIMARY]
 
+GO
+SET ANSI_PADDING OFF
 GO
 SET ANSI_NULLS ON
 GO
@@ -574,8 +503,9 @@ SET ANSI_PADDING ON
 GO
 CREATE TABLE [dbo].[tbl_cotizaciones](
 	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
+	[registry_header_id] [int] NULL,
 	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_cotizaciones_borrado]  DEFAULT ((0)),
+	[empresa_id] [int] NOT NULL,
 	[cliente_id] [int] NOT NULL,
 	[cliente_contacto_id] [int] NULL,
 	[fecha] [date] NOT NULL CONSTRAINT [DF_tbl_cotizaciones_fecha]  DEFAULT (getdate()),
@@ -585,15 +515,16 @@ CREATE TABLE [dbo].[tbl_cotizaciones](
 	[tiempo_entrega] [varchar](50) NULL,
 	[vigencia] [varchar](50) NULL,
 	[terminos_pago] [varchar](50) NULL,
-	[condiciones_entrega] [varchar](50) NULL,
-	[representante_ventas] [varchar](255) NULL,
+	[referencia] [varchar](100) NULL,
 	[nota] [text] NULL,
 	[subtotal] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_cotizaciones_subtotal]  DEFAULT ((0)),
 	[descuento_porc] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_cotizaciones_descuento_porc]  DEFAULT ((0)),
 	[descuento] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_cotizaciones_descuento]  DEFAULT ((0)),
 	[impuesto_porc] [numeric](5, 4) NOT NULL CONSTRAINT [DF_tbl_cotizaciones_impuesto_porc]  DEFAULT ((0)),
 	[impuesto]  AS (([subtotal]-[descuento])*[impuesto_porc]),
-	[total]  AS (([subtotal]-[descuento])*((1)+[impuesto_porc])),
+	[ret_isr_porc] [numeric](5, 4) NOT NULL CONSTRAINT [DF_tbl_cotizaciones_ret_isr_porc]  DEFAULT ((0)),
+	[ret_isr]  AS (([subtotal]-[descuento])*[ret_isr_porc]),
+	[total]  AS (([subtotal]-[descuento])*(((1)+[impuesto_porc])-[ret_isr_porc])),
 	[pago] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_cotizaciones_pago]  DEFAULT ((0)),
 	[desglosar_impuesto] [bit] NOT NULL CONSTRAINT [DF_tbl_cotizaciones_desglosar_impuesto]  DEFAULT ((1)),
 	[moneda_id] [int] NOT NULL,
@@ -609,73 +540,12 @@ CREATE TABLE [dbo].[tbl_cotizaciones](
 	[aprobado_por_id] [int] NULL,
 	[cancelado_por_id] [int] NULL,
 	[folder_id] [int] NULL,
-	[registry_header_id] [int] NULL,
-	[vendedor_id] [int] NULL,
 	[incluir_imagenes_ids] [varchar](255) NULL,
  CONSTRAINT [PK_tbl_cotizaciones] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_cuenta_por_pagar_pagos](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[cuenta_por_pagar_id] [int] NOT NULL,
-	[fecha_pago] [date] NOT NULL,
-	[importe] [numeric](18, 6) NOT NULL,
-	[moneda_id] [int] NOT NULL,
-	[tipo_cambio] [numeric](18, 6) NOT NULL,
-	[tipo_cambio_real] [numeric](18, 6) NOT NULL,
-	[referencia] [varchar](100) NULL,
- CONSTRAINT [PK_tbl_cuenta_por_pagar_pagos] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_cuentas_por_pagar](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[registry_header_id] [int] NULL,
-	[borrado] [bit] NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[proveedor_id] [int] NOT NULL,
-	[fecha_emision] [date] NOT NULL,
-	[factura] [varchar](100) NULL,
-	[moneda_id] [int] NOT NULL,
-	[fecha_programada_pago] [date] NULL,
-	[total] [numeric](18, 6) NOT NULL,
-	[pago] [numeric](18, 6) NOT NULL,
-	[saldo]  AS ([total]-[pago]),
-	[pagado] [bit] NOT NULL,
-	[cancelado] [bit] NOT NULL,
-	[fecha_pagado] [date] NULL,
-	[fecha_cancelado] [datetime] NULL,
-	[cancelado_por_id] [int] NULL,
-	[descripcion] [varchar](255) NULL,
-	[folder_id] [int] NULL,
- CONSTRAINT [PK_tbl_cuentas_por_pagar] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
 
 GO
 SET ANSI_PADDING OFF
@@ -847,125 +717,6 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE TABLE [dbo].[tbl_entrada_detalle](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[entrada_id] [int] NOT NULL,
-	[almacen_id] [int] NOT NULL,
-	[localidad_id] [int] NULL,
-	[existencia_id] [int] NULL,
-	[producto_id] [int] NOT NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
-	[unidad_medida_id] [int] NOT NULL,
-	[unidad_medida_factor] [numeric](18, 4) NOT NULL,
-	[procesado] [bit] NOT NULL,
-	[costo] [numeric](18, 4) NOT NULL,
-	[moneda_id] [int] NULL,
-	[tipo_cambio] [numeric](18, 4) NOT NULL,
- CONSTRAINT [PK_tbl_entrada_detalle] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_entradas](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[creado_por_id] [int] NOT NULL,
-	[fecha] [datetime] NOT NULL,
-	[numero] [int] NOT NULL,
-	[referencia] [varchar](50) NULL,
-	[nota] [text] NULL,
-	[origen] [varchar](20) NOT NULL,
-	[enlazado] [bit] NOT NULL,
-	[procesado] [bit] NOT NULL,
-	[fecha_procesado] [datetime] NULL,
-	[procesado_por_id] [int] NULL,
-	[cancelado] [bit] NOT NULL,
-	[fecha_cancelado] [datetime] NULL,
-	[cancelado_por_id] [int] NULL,
- CONSTRAINT [PK_tbl_entradas] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_existencia_costos](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[existencia_id] [int] NOT NULL,
-	[fecha] [datetime] NOT NULL,
-	[costo] [numeric](18, 4) NOT NULL,
-	[moneda_id] [int] NOT NULL,
-	[tipo_cambio] [numeric](18, 4) NOT NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
- CONSTRAINT [PK_tbl_existencia_costos] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_existencia_movimientos](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[existencia_id] [int] NOT NULL,
-	[fecha] [datetime] NOT NULL,
-	[tipo] [varchar](1) NOT NULL,
-	[origen] [varchar](20) NOT NULL,
-	[origen_referencia] [varchar](50) NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
-	[saldo] [numeric](18, 4) NOT NULL,
-	[username] [varchar](20) NOT NULL,
- CONSTRAINT [PK_tbl_existencia_movimientos] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_existencias](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[producto_id] [int] NOT NULL,
-	[almacen_id] [int] NOT NULL,
-	[localidad_id] [int] NULL,
-	[fecha_creado] [datetime] NOT NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
-	[unidad_medida_id] [int] NOT NULL,
- CONSTRAINT [PK_tbl_existencias] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
 SET ANSI_PADDING ON
 GO
 CREATE TABLE [dbo].[tbl_factura_detalle](
@@ -995,12 +746,6 @@ CREATE TABLE [dbo].[tbl_factura_detalle](
 	[impuestos_retenidos]  AS (([ret_iva]+[ret_isr])+[ret_ieps]),
 	[es_nota] [bit] NOT NULL CONSTRAINT [DF_tbl_factura_detalle_es_nota]  DEFAULT ((0)),
 	[objeto_imp] [varchar](2) NULL,
-	[orden_compra] [varchar](50) NULL,
-	[aplicar_inventario] [bit] NOT NULL DEFAULT ((0)),
-	[inventario_procesado] [bit] NOT NULL DEFAULT ((0)),
-	[salida_detalle_id] [int] NULL,
-	[gasto] [numeric](18, 6) NOT NULL DEFAULT ((0)),
-	[costos_generados] [bit] NOT NULL DEFAULT ((0)),
  CONSTRAINT [PK_tbl_factura_detalle] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -1030,8 +775,6 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-SET ANSI_PADDING ON
-GO
 CREATE TABLE [dbo].[tbl_facturas](
 	[comprobante_cfdi_id] [int] NOT NULL,
 	[iva] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_facturas_iva]  DEFAULT ((0)),
@@ -1044,18 +787,6 @@ CREATE TABLE [dbo].[tbl_facturas](
 	[pagada] [bit] NOT NULL CONSTRAINT [DF_tbl_facturas_pagada]  DEFAULT ((0)),
 	[parcialidad] [int] NOT NULL CONSTRAINT [DF_tbl_facturas_parcialidad]  DEFAULT ((1)),
 	[fecha_programada_pago] [date] NULL,
-	[descripcion] [varchar](255) NULL,
-	[orden_compra_id] [int] NULL,
-	[orden_compra] [varchar](100) NULL,
-	[vendedor] [varchar](100) NULL,
-	[costo] [numeric](18, 6) NOT NULL CONSTRAINT [DF__tbl_factu__costo__5F7E2DAC]  DEFAULT ((0)),
-	[vendedor_id] [int] NULL,
-	[inventario_procesado] [bit] NOT NULL CONSTRAINT [DF__tbl_factu__inven__607251E5]  DEFAULT ((0)),
-	[salida_id] [int] NULL,
-	[aplicar_inventario] [bit] NOT NULL CONSTRAINT [DF__tbl_factu__aplic__6166761E]  DEFAULT ((0)),
-	[inventario_parcial] [bit] NOT NULL CONSTRAINT [DF__tbl_factu__inven__625A9A57]  DEFAULT ((0)),
-	[direccion_envio_id] [int] NULL,
-	[salida_id_list] [varchar](255) NULL,
 	[tax_exempt] [bit] NOT NULL DEFAULT ((0)),
  CONSTRAINT [PK_tbl_facturas] PRIMARY KEY CLUSTERED 
 (
@@ -1063,8 +794,6 @@ CREATE TABLE [dbo].[tbl_facturas](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-GO
-SET ANSI_PADDING OFF
 GO
 SET ANSI_NULLS ON
 GO
@@ -1076,75 +805,6 @@ CREATE TABLE [dbo].[tbl_folders](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[nombre] [varchar](50) NULL,
  CONSTRAINT [PK_tbl_folders] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_gastos](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[registry_header_id] [int] NULL,
-	[borrado] [bit] NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[fecha] [date] NOT NULL,
-	[numero] [int] NOT NULL,
-	[concepto] [varchar](255) NOT NULL,
-	[moneda_id] [int] NOT NULL,
-	[tipo_cambio] [numeric](18, 4) NOT NULL,
-	[cliente_id] [int] NULL,
-	[factura_id] [int] NULL,
-	[orden_compra_id] [int] NULL,
-	[factura_folio] [varchar](100) NULL,
-	[orden_compra_folio] [varchar](100) NULL,
-	[pagado] [bit] NOT NULL,
-	[cancelado] [bit] NOT NULL,
-	[fecha_pagado] [date] NULL,
-	[fecha_cancelado] [datetime] NULL,
-	[cancelado_por_id] [int] NULL,
-	[folder_id] [int] NULL,
-	[factura_detalle_id] [int] NULL,
-	[producto_codigo] [varchar](50) NULL,
-	[subtotal] [numeric](18, 4) NOT NULL,
-	[iva] [numeric](18, 6) NOT NULL,
-	[total]  AS ([subtotal]*((1)+[iva])),
-	[costo_unitario] [numeric](18, 4) NOT NULL,
-	[existencia_costo_id] [int] NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
-	[producto_id] [int] NULL,
-	[remision_id] [int] NULL,
-	[remision_detalle_id] [int] NULL,
-	[remision_folio] [varchar](100) NULL,
- CONSTRAINT [PK_tbl_gastos] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_localidades](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[borrado] [bit] NOT NULL,
-	[almacen_id] [int] NOT NULL,
-	[nombre] [varchar](50) NOT NULL,
-	[codigo] [varchar](50) NULL,
- CONSTRAINT [PK_tbl_localidades] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
@@ -1184,28 +844,27 @@ CREATE TABLE [dbo].[tbl_nota_credito_detalle](
 	[producto_id] [int] NULL,
 	[codigo] [varchar](100) NULL,
 	[concepto] [text] NULL,
-	[cantidad] [numeric](18, 6) NOT NULL,
-	[precio_unitario] [numeric](18, 6) NOT NULL,
+	[cantidad] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_cantidad]  DEFAULT ((0)),
+	[precio_unitario] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_precio_unitario]  DEFAULT ((0)),
 	[importe]  AS ([cantidad]*[precio_unitario]),
-	[descuento] [numeric](18, 6) NOT NULL,
+	[descuento] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_descuento]  DEFAULT ((0)),
 	[total]  AS ([cantidad]*[precio_unitario]-[descuento]),
 	[unidad_medida_id] [int] NULL,
 	[unidad_medida] [varchar](20) NULL,
 	[claveprodserv] [varchar](8) NULL,
 	[claveunidad] [varchar](3) NULL,
-	[iva_porc] [numeric](18, 6) NOT NULL,
-	[isr_porc] [numeric](18, 6) NOT NULL,
-	[ieps_porc] [numeric](18, 6) NOT NULL,
-	[iva] [numeric](18, 6) NOT NULL,
-	[ieps] [numeric](18, 6) NOT NULL,
-	[ret_iva] [numeric](18, 6) NOT NULL,
-	[ret_isr] [numeric](18, 6) NOT NULL,
-	[ret_ieps] [numeric](18, 6) NOT NULL,
+	[iva_porc] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_iva_porc]  DEFAULT ((0)),
+	[isr_porc] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_isr_porc]  DEFAULT ((0)),
+	[ieps_porc] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_ieps_porc]  DEFAULT ((0)),
+	[iva] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_iva]  DEFAULT ((0)),
+	[ieps] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_ieps]  DEFAULT ((0)),
+	[ret_iva] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_ret_iva]  DEFAULT ((0)),
+	[ret_isr] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_ret_isr]  DEFAULT ((0)),
+	[ret_ieps] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_ret_ieps]  DEFAULT ((0)),
 	[impuestos_trasladados]  AS ([iva]+[ieps]),
 	[impuestos_retenidos]  AS (([ret_iva]+[ret_isr])+[ret_ieps]),
-	[es_nota] [bit] NOT NULL,
+	[es_nota] [bit] NOT NULL CONSTRAINT [DF_tbl_nota_credito_detalle_es_nota]  DEFAULT ((0)),
 	[objeto_imp] [varchar](2) NULL,
-	[orden_compra] [varchar](50) NULL,
  CONSTRAINT [PK_tbl_nota_credito_detalle] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -1221,77 +880,17 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[tbl_notas_credito](
 	[comprobante_cfdi_id] [int] NOT NULL,
-	[iva] [numeric](18, 6) NOT NULL,
-	[ieps] [numeric](18, 6) NOT NULL,
-	[ret_iva] [numeric](18, 6) NOT NULL,
-	[ret_isr] [numeric](18, 6) NOT NULL,
-	[ret_ieps] [numeric](18, 6) NOT NULL,
+	[iva] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_notas_credito_iva]  DEFAULT ((0)),
+	[ieps] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_notas_credito_ieps]  DEFAULT ((0)),
+	[ret_iva] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_notas_credito_ret_iva]  DEFAULT ((0)),
+	[ret_isr] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_notas_credito_ret_isr]  DEFAULT ((0)),
+	[ret_ieps] [numeric](18, 6) NOT NULL CONSTRAINT [DF_tbl_notas_credito_ret_ieps]  DEFAULT ((0)),
  CONSTRAINT [PK_tbl_notas_credito] PRIMARY KEY CLUSTERED 
 (
 	[comprobante_cfdi_id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_oportunidad_comentarios](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[oportunidad_id] [int] NOT NULL,
-	[comentario_id] [int] NOT NULL,
- CONSTRAINT [PK_tbl_oportunidad_comentarios] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_oportunidades](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[registry_header_id] [int] NULL,
-	[borrado] [bit] NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[cliente_id] [int] NULL,
-	[folder_id] [int] NULL,
-	[numero] [int] NOT NULL,
-	[planta] [varchar](100) NULL,
-	[contacto] [varchar](50) NULL,
-	[tipo_proyecto] [varchar](1) NOT NULL,
-	[proyecto] [varchar](255) NULL,
-	[prioridad] [int] NOT NULL,
-	[sort] [int] NOT NULL,
-	[vendedores_id] [varchar](100) NULL,
-	[terminado] [bit] NOT NULL,
-	[cancelado] [bit] NOT NULL,
-	[fecha_creado] [date] NOT NULL,
-	[fecha_conclusion] [date] NULL,
-	[fecha_terminado] [date] NULL,
-	[fecha_cancelado] [date] NULL,
-	[fecha_ultima_actualizacion] [date] NULL,
-	[fecha_seguimiento] [date] NULL,
-	[estatus] [varchar](1) NULL,
-	[avance_estatus] [int] NOT NULL,
-	[avance_porc] [numeric](18, 2) NOT NULL,
-	[oportunidad_estatus] [int] NOT NULL,
-	[oportunidad_porc] [numeric](18, 2) NOT NULL,
-	[monto] [numeric](18, 4) NOT NULL,
-	[moneda_id] [int] NOT NULL,
- CONSTRAINT [PK_tbl_oportunidades] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
 GO
 SET ANSI_NULLS ON
 GO
@@ -1327,34 +926,11 @@ CREATE TABLE [dbo].[tbl_orden_compra_detalle](
 	[total]  AS ([cantidad]*[precio_unitario]),
 	[es_nota] [bit] NOT NULL CONSTRAINT [DF_tbl_orden_compra_detalle_es_nota]  DEFAULT ((0)),
 	[unidad_medida] [varchar](10) NULL,
-	[aplicar_inventario] [bit] NOT NULL CONSTRAINT [DF__tbl_orden__aplic__37E53D9E]  DEFAULT ((0)),
-	[cantidad_recibida] [numeric](18, 4) NOT NULL CONSTRAINT [DF__tbl_orden__canti__33208881]  DEFAULT ((0)),
-	[recibido] [bit] NOT NULL CONSTRAINT [DF__tbl_orden__recib__3414ACBA]  DEFAULT ((0)),
  CONSTRAINT [PK_tbl_orden_compra_detalle] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_orden_compra_facturas](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[orden_compra_id] [int] NOT NULL,
-	[factura_numero] [varchar](50) NOT NULL,
-	[total] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_orden_compra_facturas_importe]  DEFAULT ((0)),
- CONSTRAINT [PK_tbl_orden_compra_facturas] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
 
 GO
 SET ANSI_PADDING OFF
@@ -1383,17 +959,15 @@ SET ANSI_PADDING ON
 GO
 CREATE TABLE [dbo].[tbl_ordenes_compra](
 	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
+	[registry_header_id] [int] NULL,
 	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_borrado]  DEFAULT ((0)),
-	[proveedor_id] [int] NULL,
+	[empresa_id] [int] NOT NULL,
+	[proveedor_id] [int] NOT NULL,
 	[proveedor_contacto_id] [int] NULL,
-	[cliente_id] [int] NULL,
-	[cliente_contacto_id] [int] NULL,
 	[fecha] [datetime] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_fecha]  DEFAULT (getdate()),
 	[prefijo_numero] [int] NULL,
-	[numero] [varchar](50) NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_numero]  DEFAULT ((0)),
+	[numero] [int] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_numero]  DEFAULT ((0)),
 	[descripcion] [varchar](255) NULL,
-	[terminos_pago] [varchar](50) NULL,
 	[nota] [text] NULL,
 	[subtotal] [numeric](18, 4) NULL CONSTRAINT [DF_tbl_ordenes_compra_subtotal]  DEFAULT ((0)),
 	[descuento] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_descuento]  DEFAULT ((0)),
@@ -1404,7 +978,6 @@ CREATE TABLE [dbo].[tbl_ordenes_compra](
 	[desglosar_impuesto] [bit] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_desglosar_impuesto]  DEFAULT ((1)),
 	[moneda_id] [int] NOT NULL,
 	[tipo_cambio] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_tipo_cambio]  DEFAULT ((1)),
-	[total_recibido] [numeric](18, 4) NOT NULL CONSTRAINT [DF__tbl_orden__total__6AA5C795]  DEFAULT ((0)),
 	[guardado] [bit] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_guardado]  DEFAULT ((0)),
 	[aprobado] [bit] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_aprobado]  DEFAULT ((0)),
 	[pagado] [bit] NOT NULL CONSTRAINT [DF_tbl_ordenes_compra_pagado]  DEFAULT ((0)),
@@ -1415,14 +988,8 @@ CREATE TABLE [dbo].[tbl_ordenes_compra](
 	[aprobado_por] [varchar](255) NULL,
 	[aprobado_por_id] [int] NULL,
 	[cancelado_por_id] [int] NULL,
-	[registry_header_id] [int] NULL,
 	[folder_id] [int] NULL,
 	[direccion_envio_id] [int] NULL,
-	[recibido] [bit] NOT NULL CONSTRAINT [DF__tbl_orden__recib__336AA144]  DEFAULT ((0)),
-	[recibido_parcial] [bit] NOT NULL CONSTRAINT [DF__tbl_orden__recib__345EC57D]  DEFAULT ((0)),
-	[entrada_id] [int] NULL,
-	[entrada_id_list] [varchar](255) NULL,
-	[orden_compra_relacionada_id] [int] NULL,
  CONSTRAINT [PK_tbl_ordenes_compra] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -1471,9 +1038,9 @@ CREATE TABLE [dbo].[tbl_producto_unidades_medida](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[producto_id] [int] NOT NULL,
 	[unidad_medida_id] [int] NOT NULL,
-	[factor] [numeric](18, 4) NOT NULL,
+	[factor] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_producto_unidades_medida_factor]  DEFAULT ((1)),
 	[display_name] [varchar](20) NULL,
-	[invertido] [bit] NOT NULL,
+	[invertido] [bit] NOT NULL CONSTRAINT [DF_tbl_producto_unidades_medida_invertido]  DEFAULT ((0)),
  CONSTRAINT [PK_tbl_producto_unidades_medida] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -1491,8 +1058,9 @@ SET ANSI_PADDING ON
 GO
 CREATE TABLE [dbo].[tbl_productos](
 	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
+	[registry_header_id] [int] NULL,
 	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_productos_borrado]  DEFAULT ((0)),
+	[empresa_id] [int] NOT NULL,
 	[activo] [bit] NOT NULL CONSTRAINT [DF_tbl_productos_activo]  DEFAULT ((1)),
 	[codigo] [varchar](50) NULL,
 	[nombre] [text] NULL,
@@ -1512,7 +1080,6 @@ CREATE TABLE [dbo].[tbl_productos](
 	[costo_unitario] [numeric](18, 4) NOT NULL CONSTRAINT [DF_tbl_productos_cotso_unitario]  DEFAULT ((0)),
 	[moneda_precio_id] [int] NOT NULL,
 	[moneda_costo_id] [int] NOT NULL,
-	[registry_header_id] [int] NULL,
  CONSTRAINT [PK_tbl_productos] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
@@ -1526,24 +1093,16 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-SET ANSI_PADDING ON
-GO
 CREATE TABLE [dbo].[tbl_proveedor_contactos](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[proveedor_id] [int] NOT NULL,
-	[contacto] [varchar](255) NOT NULL,
-	[telefono] [varchar](20) NULL,
-	[correo] [varchar](255) NULL,
-	[puesto] [varchar](100) NULL,
-	[deleted] [bit] NOT NULL DEFAULT ((0)),
+	[contacto_id] [int] NOT NULL,
  CONSTRAINT [PK_tbl_proveedor_contactos] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
-GO
-SET ANSI_PADDING OFF
 GO
 SET ANSI_NULLS ON
 GO
@@ -1568,8 +1127,9 @@ SET ANSI_PADDING ON
 GO
 CREATE TABLE [dbo].[tbl_proveedores](
 	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
+	[registry_header_id] [int] NULL,
 	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_proveedores_borrado]  DEFAULT ((0)),
+	[empresa_id] [int] NOT NULL,
 	[activo] [bit] NOT NULL CONSTRAINT [DF_tbl_proveedores_activo]  DEFAULT ((1)),
 	[direccion_id] [int] NULL,
 	[numero] [int] NOT NULL CONSTRAINT [DF_tbl_proveedores_numero]  DEFAULT ((0)),
@@ -1578,7 +1138,6 @@ CREATE TABLE [dbo].[tbl_proveedores](
 	[nombre_fiscal] [varchar](255) NULL,
 	[id_fiscal] [varchar](40) NULL,
 	[impuesto_porc] [numeric](5, 4) NOT NULL CONSTRAINT [DF_tbl_proveedores_impuesto_porc_1]  DEFAULT ((0)),
-	[registry_header_id] [int] NULL,
 	[periodo_pago] [int] NULL,
 	[dia_de_pago] [int] NULL,
  CONSTRAINT [PK_tbl_proveedores] PRIMARY KEY CLUSTERED 
@@ -1633,160 +1192,6 @@ CREATE TABLE [dbo].[tbl_registry_header_log](
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_remision_detalle](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[remision_id] [int] NOT NULL,
-	[producto_id] [int] NULL,
-	[codigo] [varchar](100) NULL,
-	[concepto] [text] NOT NULL,
-	[cantidad] [numeric](18, 6) NOT NULL,
-	[precio_unitario] [numeric](18, 6) NOT NULL,
-	[importe]  AS ([cantidad]*[precio_unitario]),
-	[descuento] [numeric](18, 6) NOT NULL,
-	[total]  AS ([cantidad]*[precio_unitario]-[descuento]),
-	[unidad_medida_id] [int] NULL,
-	[unidad_medida] [varchar](20) NULL,
-	[impuesto_porc] [numeric](18, 6) NOT NULL,
-	[impuesto] [numeric](18, 6) NOT NULL,
-	[es_nota] [bit] NOT NULL,
-	[orden_compra] [varchar](50) NULL,
-	[gasto] [numeric](18, 6) NOT NULL,
-	[aplicar_inventario] [bit] NOT NULL,
-	[inventario_procesado] [bit] NOT NULL,
-	[salida_detalle_id] [int] NULL,
-	[costos_generados] [bit] NOT NULL,
- CONSTRAINT [PK_tbl_remision_detalle] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_remisiones](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[registry_header_id] [int] NULL,
-	[borrado] [bit] NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[cliente_id] [int] NOT NULL,
-	[fecha] [date] NOT NULL,
-	[numero] [int] NOT NULL,
-	[descripcion] [varchar](255) NULL,
-	[nota] [text] NULL,
-	[subtotal] [numeric](18, 6) NOT NULL,
-	[descuento] [numeric](18, 6) NOT NULL,
-	[impuesto] [numeric](18, 6) NOT NULL,
-	[total]  AS (([subtotal]-[descuento])+[impuesto]),
-	[moneda_id] [int] NOT NULL,
-	[tipo_cambio] [numeric](18, 6) NOT NULL,
-	[guardado] [bit] NOT NULL,
-	[cancelado] [bit] NOT NULL,
-	[fecha_cancelado] [datetime] NULL,
-	[cancelado_por_id] [int] NULL,
-	[vendedor_id] [int] NULL,
-	[vendedor] [varchar](100) NULL,
-	[orden_compra] [varchar](100) NULL,
-	[costo] [numeric](18, 6) NOT NULL,
-	[aplicar_inventario] [bit] NOT NULL,
-	[inventario_parcial] [bit] NOT NULL,
-	[inventario_procesado] [bit] NOT NULL,
-	[salida_id] [int] NULL,
-	[salida_id_list] [varchar](255) NULL,
-	[factura_id] [int] NULL,
-	[estatus] [int] NOT NULL,
- CONSTRAINT [PK_tbl_remisiones] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-
-GO
-SET ANSI_PADDING OFF
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_salida_detalle](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[salida_id] [int] NOT NULL,
-	[almacen_id] [int] NOT NULL,
-	[localidad_id] [int] NULL,
-	[existencia_id] [int] NULL,
-	[producto_id] [int] NOT NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
-	[unidad_medida_id] [int] NOT NULL,
-	[unidad_medida_factor] [numeric](18, 4) NOT NULL,
-	[procesado] [bit] NOT NULL,
- CONSTRAINT [PK_tbl_salida_detalle] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[tbl_salida_detalle_costos](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[salida_detalle_id] [int] NOT NULL,
-	[existencia_costo_id] [int] NOT NULL,
-	[fecha] [date] NOT NULL,
-	[cantidad] [numeric](18, 4) NOT NULL,
- CONSTRAINT [PK_tbl_salida_detalle_costos] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_salidas](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[creado_por_id] [int] NOT NULL,
-	[fecha] [datetime] NOT NULL,
-	[numero] [int] NOT NULL,
-	[referencia] [varchar](50) NULL,
-	[nota] [text] NULL,
-	[origen] [varchar](20) NOT NULL,
-	[enlazado] [bit] NOT NULL,
-	[procesado] [bit] NOT NULL,
-	[fecha_procesado] [datetime] NULL,
-	[procesado_por_id] [int] NULL,
-	[cancelado] [bit] NOT NULL,
-	[fecha_cancelado] [datetime] NULL,
-	[cancelado_por_id] [int] NULL,
-	[costos_procesado] [bit] NOT NULL,
- CONSTRAINT [PK_tbl_salidas] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 
 GO
 SET ANSI_PADDING OFF
@@ -2148,29 +1553,13 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+SET ANSI_PADDING ON
+GO
 CREATE TABLE [dbo].[tbl_users](
 	[id] [int] IDENTITY(1,1) NOT NULL,
 	[sys_user_id] [int] NOT NULL,
+	[telefono] [varchar](50) NULL,
  CONSTRAINT [PK_tbl_users] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-SET ANSI_PADDING ON
-GO
-CREATE TABLE [dbo].[tbl_vendedores](
-	[id] [int] IDENTITY(1,1) NOT NULL,
-	[empresa_id] [int] NOT NULL,
-	[fecha_alta] [datetime] NOT NULL CONSTRAINT [DF_tbl_vendedores_fecha_alta]  DEFAULT (getdate()),
-	[nombre] [varchar](100) NOT NULL,
-	[borrado] [bit] NOT NULL CONSTRAINT [DF_tbl_vendedores_borrado]  DEFAULT ((0)),
- CONSTRAINT [PK_tbl_vendedores] PRIMARY KEY CLUSTERED 
 (
 	[id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
@@ -2191,265 +1580,7 @@ CREATE UNIQUE NONCLUSTERED INDEX [IX_tbl_users_sys_user_id] ON [dbo].[tbl_users]
 	[sys_user_id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 GO
-ALTER TABLE [dbo].[tbl_almacenes] ADD  CONSTRAINT [DF_tbl_almacenes_borrado]  DEFAULT ((0)) FOR [borrado]
-GO
-ALTER TABLE [dbo].[tbl_almacenes] ADD  CONSTRAINT [DF_tbl_almacenes_activo]  DEFAULT ((1)) FOR [activo]
-GO
-ALTER TABLE [dbo].[tbl_almacenes] ADD  CONSTRAINT [DF_tbl_almacenes_default_entrada]  DEFAULT ((0)) FOR [default_entrada]
-GO
-ALTER TABLE [dbo].[tbl_almacenes] ADD  CONSTRAINT [DF_tbl_almacenes_default_salida]  DEFAULT ((0)) FOR [default_salida]
-GO
-ALTER TABLE [dbo].[tbl_almacenes] ADD  CONSTRAINT [DF_tbl_almacenes_estructurado]  DEFAULT ((0)) FOR [estructurado]
-GO
-ALTER TABLE [dbo].[tbl_almacenes] ADD  CONSTRAINT [DF_tbl_almacenes_fifo]  DEFAULT ((1)) FOR [fifo]
-GO
-ALTER TABLE [dbo].[tbl_comentarios] ADD  CONSTRAINT [DF_tbl_comentarios_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] ADD  CONSTRAINT [DF_tbl_conteo_ciclico_registros_cantidad_actual]  DEFAULT ((0)) FOR [cantidad_actual]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] ADD  CONSTRAINT [DF_tbl_conteo_ciclico_registros_cantidad_nueva]  DEFAULT ((0)) FOR [cantidad_nueva]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] ADD  CONSTRAINT [DF_tbl_conteo_ciclico_registros_capturado]  DEFAULT ((0)) FOR [capturado]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] ADD  CONSTRAINT [DF_tbl_conteo_ciclico_registros_procesado]  DEFAULT ((0)) FOR [procesado]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] ADD  CONSTRAINT [DF_tbl_conteos_ciclicos_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] ADD  CONSTRAINT [DF_tbl_conteos_ciclicos_numero]  DEFAULT ((0)) FOR [numero]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] ADD  CONSTRAINT [DF_tbl_conteos_ciclicos_capturado]  DEFAULT ((0)) FOR [capturado]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] ADD  CONSTRAINT [DF_tbl_conteos_ciclicos_completado]  DEFAULT ((0)) FOR [completado]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] ADD  CONSTRAINT [DF_tbl_conteos_ciclicos_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_cuenta_por_pagar_pagos] ADD  CONSTRAINT [DF_tbl_cuenta_por_pagar_pagos_fecha]  DEFAULT (getdate()) FOR [fecha_pago]
-GO
-ALTER TABLE [dbo].[tbl_cuenta_por_pagar_pagos] ADD  CONSTRAINT [DF_tbl_cuenta_por_pagar_pagos_importe]  DEFAULT ((0)) FOR [importe]
-GO
-ALTER TABLE [dbo].[tbl_cuenta_por_pagar_pagos] ADD  CONSTRAINT [DF_tbl_cuenta_por_pagar_pagos_tipo_cambio]  DEFAULT ((1)) FOR [tipo_cambio]
-GO
-ALTER TABLE [dbo].[tbl_cuenta_por_pagar_pagos] ADD  CONSTRAINT [DF_tbl_cuenta_por_pagar_pagos_tipo_cambio_real]  DEFAULT ((1)) FOR [tipo_cambio_real]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] ADD  CONSTRAINT [DF_tbl_cuentas_por_pagar_borrado]  DEFAULT ((0)) FOR [borrado]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] ADD  CONSTRAINT [DF_tbl_cuentas_por_pagar_importe]  DEFAULT ((0)) FOR [total]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] ADD  CONSTRAINT [DF_tbl_cuentas_por_pagar_pago]  DEFAULT ((0)) FOR [pago]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] ADD  CONSTRAINT [DF_tbl_cuentas_por_pagar_pagado]  DEFAULT ((0)) FOR [pagado]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] ADD  CONSTRAINT [DF_tbl_cuentas_por_pagar_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] ADD  CONSTRAINT [DF_tbl_entrada_detalle_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] ADD  CONSTRAINT [DF_tbl_entrada_detalle_unidad_medida_factor]  DEFAULT ((1)) FOR [unidad_medida_factor]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] ADD  CONSTRAINT [DF_tbl_entrada_detalle_procesado]  DEFAULT ((0)) FOR [procesado]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] ADD  DEFAULT ((0)) FOR [costo]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] ADD  DEFAULT ((1)) FOR [tipo_cambio]
-GO
-ALTER TABLE [dbo].[tbl_entradas] ADD  CONSTRAINT [DF_tbl_entradas_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_entradas] ADD  CONSTRAINT [DF_tbl_entradas_numero_1]  DEFAULT ((0)) FOR [numero]
-GO
-ALTER TABLE [dbo].[tbl_entradas] ADD  CONSTRAINT [DF_tbl_entradas_tipo]  DEFAULT ('Entrada') FOR [origen]
-GO
-ALTER TABLE [dbo].[tbl_entradas] ADD  CONSTRAINT [DF_tbl_entradas_enlazado]  DEFAULT ((0)) FOR [enlazado]
-GO
-ALTER TABLE [dbo].[tbl_entradas] ADD  CONSTRAINT [DF_tbl_entradas_procesada]  DEFAULT ((0)) FOR [procesado]
-GO
-ALTER TABLE [dbo].[tbl_entradas] ADD  CONSTRAINT [DF_tbl_entradas_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos] ADD  CONSTRAINT [DF_tbl_existencia_costos_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos] ADD  CONSTRAINT [DF_tbl_existencia_costos_costo]  DEFAULT ((0)) FOR [costo]
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos] ADD  CONSTRAINT [DF_tbl_existencia_costos_tipo_cambio]  DEFAULT ((1)) FOR [tipo_cambio]
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos] ADD  CONSTRAINT [DF_tbl_existencia_costos_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_existencia_movimientos] ADD  CONSTRAINT [DF_tbl_existencia_movimientos_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_existencia_movimientos] ADD  CONSTRAINT [DF_tbl_existencia_movimientos_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_existencia_movimientos] ADD  CONSTRAINT [DF_tbl_existencia_movimientos_saldo]  DEFAULT ((0)) FOR [saldo]
-GO
-ALTER TABLE [dbo].[tbl_existencias] ADD  CONSTRAINT [DF_tbl_existencias_fecha_creado]  DEFAULT (getdate()) FOR [fecha_creado]
-GO
-ALTER TABLE [dbo].[tbl_existencias] ADD  CONSTRAINT [DF_tbl_existencias_existencia_1]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  CONSTRAINT [DF_tbl_gastos_borrado]  DEFAULT ((0)) FOR [borrado]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  CONSTRAINT [DF_tbl_gastos_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  CONSTRAINT [DF_tbl_gastos_numero]  DEFAULT ((0)) FOR [numero]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  CONSTRAINT [DF_tbl_gastos_tipo_cambio]  DEFAULT ((1)) FOR [tipo_cambio]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  CONSTRAINT [DF_tbl_gastos_pagado]  DEFAULT ((0)) FOR [pagado]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  CONSTRAINT [DF_tbl_gastos_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  DEFAULT ((0)) FOR [subtotal]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  DEFAULT ((0)) FOR [iva]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  DEFAULT ((0)) FOR [costo_unitario]
-GO
-ALTER TABLE [dbo].[tbl_gastos] ADD  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_localidades] ADD  CONSTRAINT [DF_tbl_localidades_borrado]  DEFAULT ((0)) FOR [borrado]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_precio_unitario]  DEFAULT ((0)) FOR [precio_unitario]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_descuento]  DEFAULT ((0)) FOR [descuento]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_iva_porc]  DEFAULT ((0)) FOR [iva_porc]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_isr_porc]  DEFAULT ((0)) FOR [isr_porc]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_ieps_porc]  DEFAULT ((0)) FOR [ieps_porc]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_iva]  DEFAULT ((0)) FOR [iva]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_ieps]  DEFAULT ((0)) FOR [ieps]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_ret_iva]  DEFAULT ((0)) FOR [ret_iva]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_ret_isr]  DEFAULT ((0)) FOR [ret_isr]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_ret_ieps]  DEFAULT ((0)) FOR [ret_ieps]
-GO
-ALTER TABLE [dbo].[tbl_nota_credito_detalle] ADD  CONSTRAINT [DF_tbl_nota_credito_detalle_es_nota]  DEFAULT ((0)) FOR [es_nota]
-GO
-ALTER TABLE [dbo].[tbl_notas_credito] ADD  CONSTRAINT [DF_tbl_notas_credito_iva]  DEFAULT ((0)) FOR [iva]
-GO
-ALTER TABLE [dbo].[tbl_notas_credito] ADD  CONSTRAINT [DF_tbl_notas_credito_ieps]  DEFAULT ((0)) FOR [ieps]
-GO
-ALTER TABLE [dbo].[tbl_notas_credito] ADD  CONSTRAINT [DF_tbl_notas_credito_ret_iva]  DEFAULT ((0)) FOR [ret_iva]
-GO
-ALTER TABLE [dbo].[tbl_notas_credito] ADD  CONSTRAINT [DF_tbl_notas_credito_ret_isr]  DEFAULT ((0)) FOR [ret_isr]
-GO
-ALTER TABLE [dbo].[tbl_notas_credito] ADD  CONSTRAINT [DF_tbl_notas_credito_ret_ieps]  DEFAULT ((0)) FOR [ret_ieps]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_deleted]  DEFAULT ((0)) FOR [borrado]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_numero]  DEFAULT ((0)) FOR [numero]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_prioridad]  DEFAULT ((0)) FOR [prioridad]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_sort]  DEFAULT ((0)) FOR [sort]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_terminado]  DEFAULT ((0)) FOR [terminado]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_fecha_creado]  DEFAULT (getdate()) FOR [fecha_creado]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_avance_estatus]  DEFAULT ((0)) FOR [avance_estatus]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_avance_porc]  DEFAULT ((0)) FOR [avance_porc]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_oportunidad_estatus]  DEFAULT ((0)) FOR [oportunidad_estatus]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF_tbl_oportunidades_oportunidad_porc]  DEFAULT ((0)) FOR [oportunidad_porc]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] ADD  CONSTRAINT [DF__tbl_oport__monto__41399DAE]  DEFAULT ((0)) FOR [monto]
-GO
-ALTER TABLE [dbo].[tbl_producto_unidades_medida] ADD  CONSTRAINT [DF_tbl_producto_unidades_medida_factor]  DEFAULT ((1)) FOR [factor]
-GO
-ALTER TABLE [dbo].[tbl_producto_unidades_medida] ADD  CONSTRAINT [DF_tbl_producto_unidades_medida_invertido]  DEFAULT ((0)) FOR [invertido]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_precio_unitario]  DEFAULT ((0)) FOR [precio_unitario]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_descuento]  DEFAULT ((0)) FOR [descuento]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_iva_porc]  DEFAULT ((0)) FOR [impuesto_porc]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_impuesto]  DEFAULT ((0)) FOR [impuesto]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_es_nota]  DEFAULT ((0)) FOR [es_nota]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_gasto]  DEFAULT ((0)) FOR [gasto]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_aplicar_inventario]  DEFAULT ((0)) FOR [aplicar_inventario]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  CONSTRAINT [DF_tbl_remision_detalle_inventario_procesado]  DEFAULT ((0)) FOR [inventario_procesado]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] ADD  DEFAULT ((0)) FOR [costos_generados]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_borrado]  DEFAULT ((0)) FOR [borrado]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_numero]  DEFAULT ((0)) FOR [numero]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_subtotal]  DEFAULT ((0)) FOR [subtotal]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_descuento]  DEFAULT ((0)) FOR [descuento]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_impuesto]  DEFAULT ((0)) FOR [impuesto]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_tipo_cambio]  DEFAULT ((1)) FOR [tipo_cambio]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_guardado]  DEFAULT ((0)) FOR [guardado]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_costo]  DEFAULT ((0)) FOR [costo]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_aplicar_inventario]  DEFAULT ((0)) FOR [aplicar_inventario]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_inventario_parcial]  DEFAULT ((0)) FOR [inventario_parcial]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  CONSTRAINT [DF_tbl_remisiones_inventario_procesado]  DEFAULT ((0)) FOR [inventario_procesado]
-GO
-ALTER TABLE [dbo].[tbl_remisiones] ADD  DEFAULT ((0)) FOR [estatus]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] ADD  CONSTRAINT [DF_tbl_salida_detalle_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] ADD  CONSTRAINT [DF_tbl_salida_detalle_unidad_medida_factor]  DEFAULT ((1)) FOR [unidad_medida_factor]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] ADD  CONSTRAINT [DF_tbl_salida_detalle_procesado]  DEFAULT ((0)) FOR [procesado]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle_costos] ADD  CONSTRAINT [DF_tbl_salida_detalle_costos_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle_costos] ADD  CONSTRAINT [DF_tbl_salida_detalle_costos_cantidad]  DEFAULT ((0)) FOR [cantidad]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  CONSTRAINT [DF_tbl_salidas_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  CONSTRAINT [DF_tbl_salidas_numero]  DEFAULT ((0)) FOR [numero]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  CONSTRAINT [DF_tbl_salidas_origen]  DEFAULT ('Entrada') FOR [origen]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  CONSTRAINT [DF_tbl_salidas_enlazado]  DEFAULT ((0)) FOR [enlazado]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  CONSTRAINT [DF_tbl_salidas_procesado]  DEFAULT ((0)) FOR [procesado]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  CONSTRAINT [DF_tbl_salidas_cancelado]  DEFAULT ((0)) FOR [cancelado]
-GO
-ALTER TABLE [dbo].[tbl_salidas] ADD  DEFAULT ((0)) FOR [costos_procesado]
-GO
 ALTER TABLE [dbo].[tbl_user_log] ADD  CONSTRAINT [DF_tbl_user_log_fecha]  DEFAULT (getdate()) FOR [fecha]
-GO
-ALTER TABLE [dbo].[tbl_almacenes]  WITH CHECK ADD  CONSTRAINT [FK_tbl_almacenes_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_almacenes] CHECK CONSTRAINT [FK_tbl_almacenes_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_almacenes]  WITH CHECK ADD  CONSTRAINT [FK_tbl_almacenes_tbl_registry_header] FOREIGN KEY([registry_header_id])
-REFERENCES [dbo].[tbl_registry_header] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_almacenes] CHECK CONSTRAINT [FK_tbl_almacenes_tbl_registry_header]
 GO
 ALTER TABLE [dbo].[tbl_archivos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_archivos_tbl_folders] FOREIGN KEY([folder_id])
 REFERENCES [dbo].[tbl_folders] ([id])
@@ -2465,9 +1596,14 @@ ALTER TABLE [dbo].[tbl_cliente_configcfdi] CHECK CONSTRAINT [FK_tbl_cliente_conf
 GO
 ALTER TABLE [dbo].[tbl_cliente_contactos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cliente_contactos_tbl_clientes] FOREIGN KEY([cliente_id])
 REFERENCES [dbo].[tbl_clientes] ([id])
-ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_cliente_contactos] CHECK CONSTRAINT [FK_tbl_cliente_contactos_tbl_clientes]
+GO
+ALTER TABLE [dbo].[tbl_cliente_contactos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cliente_contactos_tbl_contactos] FOREIGN KEY([contacto_id])
+REFERENCES [dbo].[tbl_contactos] ([id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[tbl_cliente_contactos] CHECK CONSTRAINT [FK_tbl_cliente_contactos_tbl_contactos]
 GO
 ALTER TABLE [dbo].[tbl_cliente_direcciones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cliente_direcciones_tbl_clientes] FOREIGN KEY([cliente_id])
 REFERENCES [dbo].[tbl_clientes] ([id])
@@ -2590,79 +1726,17 @@ REFERENCES [dbo].[tbl_comprobantes_cfdi] ([id])
 GO
 ALTER TABLE [dbo].[tbl_comprobantes_relacionados] CHECK CONSTRAINT [FK_tbl_comprobantes_relacionados_tbl_comprobantes_cfdi_relacionado]
 GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_localidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_localidades_tbl_almacenes] FOREIGN KEY([almacen_id])
-REFERENCES [dbo].[tbl_almacenes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_localidades] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_localidades_tbl_almacenes]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_localidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_localidades_tbl_conteos_ciclicos] FOREIGN KEY([conteo_ciclico_id])
-REFERENCES [dbo].[tbl_conteos_ciclicos] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_localidades] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_localidades_tbl_conteos_ciclicos]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_localidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_localidades_tbl_localidades] FOREIGN KEY([localidad_id])
-REFERENCES [dbo].[tbl_localidades] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_localidades] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_localidades_tbl_localidades]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_almacenes] FOREIGN KEY([almacen_id])
-REFERENCES [dbo].[tbl_almacenes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_almacenes]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_conteos_ciclicos] FOREIGN KEY([conteo_ciclico_id])
-REFERENCES [dbo].[tbl_conteos_ciclicos] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_conteos_ciclicos]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_entrada_detalle] FOREIGN KEY([entrada_detalle_id])
-REFERENCES [dbo].[tbl_entrada_detalle] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_entrada_detalle]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_localidades] FOREIGN KEY([localidad_id])
-REFERENCES [dbo].[tbl_localidades] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_localidades]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_productos] FOREIGN KEY([producto_id])
-REFERENCES [dbo].[tbl_productos] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_salida_detalle] FOREIGN KEY([salida_detalle_id])
-REFERENCES [dbo].[tbl_salida_detalle] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_salida_detalle]
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_unidades_medida] FOREIGN KEY([unidad_medida_id])
-REFERENCES [dbo].[tbl_unidades_medida] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteo_ciclico_registros] CHECK CONSTRAINT [FK_tbl_conteo_ciclico_registros_tbl_unidades_medida]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_empresas] FOREIGN KEY([empresa_id])
+ALTER TABLE [dbo].[tbl_contactos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_contactos_tbl_empresas] FOREIGN KEY([empresa_id])
 REFERENCES [dbo].[tbl_empresas] ([id])
+ON DELETE CASCADE
 GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] CHECK CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_empresas]
+ALTER TABLE [dbo].[tbl_contactos] CHECK CONSTRAINT [FK_tbl_contactos_tbl_empresas]
 GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_entradas] FOREIGN KEY([entrada_id])
-REFERENCES [dbo].[tbl_entradas] ([id])
+ALTER TABLE [dbo].[tbl_contactos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_contactos_tbl_registry_header] FOREIGN KEY([registry_header_id])
+REFERENCES [dbo].[tbl_registry_header] ([id])
+ON DELETE CASCADE
 GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] CHECK CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_entradas]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_salidas] FOREIGN KEY([salida_id])
-REFERENCES [dbo].[tbl_salidas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] CHECK CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_salidas]
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_users_creado_por] FOREIGN KEY([creado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_conteos_ciclicos] CHECK CONSTRAINT [FK_tbl_conteos_ciclicos_tbl_users_creado_por]
+ALTER TABLE [dbo].[tbl_contactos] CHECK CONSTRAINT [FK_tbl_contactos_tbl_registry_header]
 GO
 ALTER TABLE [dbo].[tbl_control_folios]  WITH CHECK ADD  CONSTRAINT [FK_tbl_control_folios_tbl_empresas] FOREIGN KEY([empresa_id])
 REFERENCES [dbo].[tbl_empresas] ([id])
@@ -2704,11 +1778,6 @@ REFERENCES [dbo].[tbl_cotizaciones] ([id])
 ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_cotizacion_terminos_condiciones] CHECK CONSTRAINT [FK_tbl_cotizacion_terminos_condiciones_tbl_cotizaciones]
-GO
-ALTER TABLE [dbo].[tbl_cotizaciones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cotizacion_tbl_vendedores] FOREIGN KEY([vendedor_id])
-REFERENCES [dbo].[tbl_vendedores] ([id])
-GO
-ALTER TABLE [dbo].[tbl_cotizaciones] CHECK CONSTRAINT [FK_tbl_cotizacion_tbl_vendedores]
 GO
 ALTER TABLE [dbo].[tbl_cotizaciones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cotizaciones_tbl_cliente_contactos] FOREIGN KEY([cliente_contacto_id])
 REFERENCES [dbo].[tbl_cliente_contactos] ([id])
@@ -2752,45 +1821,6 @@ ALTER TABLE [dbo].[tbl_cotizaciones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cotizac
 REFERENCES [dbo].[tbl_users] ([sys_user_id])
 GO
 ALTER TABLE [dbo].[tbl_cotizaciones] CHECK CONSTRAINT [FK_tbl_cotizaciones_tbl_users_cancelado_por]
-GO
-ALTER TABLE [dbo].[tbl_cuenta_por_pagar_pagos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuenta_por_pagar_pagos_tbl_cuentas_por_pagar] FOREIGN KEY([cuenta_por_pagar_id])
-REFERENCES [dbo].[tbl_cuentas_por_pagar] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_cuenta_por_pagar_pagos] CHECK CONSTRAINT [FK_tbl_cuenta_por_pagar_pagos_tbl_cuentas_por_pagar]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] CHECK CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_folders] FOREIGN KEY([folder_id])
-REFERENCES [dbo].[tbl_folders] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] CHECK CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_folders]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_monedas] FOREIGN KEY([moneda_id])
-REFERENCES [dbo].[tbl_monedas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] CHECK CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_proveedores] FOREIGN KEY([proveedor_id])
-REFERENCES [dbo].[tbl_proveedores] ([id])
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] CHECK CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_proveedores]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_registry_header] FOREIGN KEY([registry_header_id])
-REFERENCES [dbo].[tbl_registry_header] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] CHECK CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_registry_header]
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar]  WITH CHECK ADD  CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_users_cancelado_por] FOREIGN KEY([cancelado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_cuentas_por_pagar] CHECK CONSTRAINT [FK_tbl_cuentas_por_pagar_tbl_users_cancelado_por]
 GO
 ALTER TABLE [dbo].[tbl_direcciones_envio]  WITH CHECK ADD  CONSTRAINT [FK_tbl_direcciones_envio_tbl_direcciones] FOREIGN KEY([direccion_id])
 REFERENCES [dbo].[tbl_direcciones] ([id])
@@ -2839,101 +1869,6 @@ REFERENCES [dbo].[tbl_direcciones] ([id])
 GO
 ALTER TABLE [dbo].[tbl_empresas] CHECK CONSTRAINT [FK_tbl_empresas_tbl_direcciones]
 GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_almacenes] FOREIGN KEY([almacen_id])
-REFERENCES [dbo].[tbl_almacenes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_almacenes]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_entradas] FOREIGN KEY([entrada_id])
-REFERENCES [dbo].[tbl_entradas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_entradas]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_existencias] FOREIGN KEY([existencia_id])
-REFERENCES [dbo].[tbl_existencias] ([id])
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_existencias]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_localidades] FOREIGN KEY([localidad_id])
-REFERENCES [dbo].[tbl_localidades] ([id])
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_localidades]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_monedas] FOREIGN KEY([moneda_id])
-REFERENCES [dbo].[tbl_monedas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_productos] FOREIGN KEY([producto_id])
-REFERENCES [dbo].[tbl_productos] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entrada_detalle_tbl_unidades_medida] FOREIGN KEY([unidad_medida_id])
-REFERENCES [dbo].[tbl_unidades_medida] ([id])
-GO
-ALTER TABLE [dbo].[tbl_entrada_detalle] CHECK CONSTRAINT [FK_tbl_entrada_detalle_tbl_unidades_medida]
-GO
-ALTER TABLE [dbo].[tbl_entradas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entradas_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_entradas] CHECK CONSTRAINT [FK_tbl_entradas_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_entradas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entradas_tbl_users_cancelado_por] FOREIGN KEY([cancelado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_entradas] CHECK CONSTRAINT [FK_tbl_entradas_tbl_users_cancelado_por]
-GO
-ALTER TABLE [dbo].[tbl_entradas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entradas_tbl_users_creado_por] FOREIGN KEY([creado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_entradas] CHECK CONSTRAINT [FK_tbl_entradas_tbl_users_creado_por]
-GO
-ALTER TABLE [dbo].[tbl_entradas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_entradas_tbl_users_procesado_por] FOREIGN KEY([procesado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_entradas] CHECK CONSTRAINT [FK_tbl_entradas_tbl_users_procesado_por]
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencia_costos_tbl_existencias] FOREIGN KEY([existencia_id])
-REFERENCES [dbo].[tbl_existencias] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos] CHECK CONSTRAINT [FK_tbl_existencia_costos_tbl_existencias]
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencia_costos_tbl_monedas] FOREIGN KEY([moneda_id])
-REFERENCES [dbo].[tbl_monedas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_existencia_costos] CHECK CONSTRAINT [FK_tbl_existencia_costos_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_existencia_movimientos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencia_movimientos_tbl_existencias] FOREIGN KEY([existencia_id])
-REFERENCES [dbo].[tbl_existencias] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_existencia_movimientos] CHECK CONSTRAINT [FK_tbl_existencia_movimientos_tbl_existencias]
-GO
-ALTER TABLE [dbo].[tbl_existencias]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencias_tbl_almacenes] FOREIGN KEY([almacen_id])
-REFERENCES [dbo].[tbl_almacenes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_existencias] CHECK CONSTRAINT [FK_tbl_existencias_tbl_almacenes]
-GO
-ALTER TABLE [dbo].[tbl_existencias]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencias_tbl_localidades] FOREIGN KEY([localidad_id])
-REFERENCES [dbo].[tbl_localidades] ([id])
-GO
-ALTER TABLE [dbo].[tbl_existencias] CHECK CONSTRAINT [FK_tbl_existencias_tbl_localidades]
-GO
-ALTER TABLE [dbo].[tbl_existencias]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencias_tbl_productos] FOREIGN KEY([producto_id])
-REFERENCES [dbo].[tbl_productos] ([id])
-GO
-ALTER TABLE [dbo].[tbl_existencias] CHECK CONSTRAINT [FK_tbl_existencias_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_existencias]  WITH CHECK ADD  CONSTRAINT [FK_tbl_existencias_tbl_unidades_medida] FOREIGN KEY([unidad_medida_id])
-REFERENCES [dbo].[tbl_unidades_medida] ([id])
-GO
-ALTER TABLE [dbo].[tbl_existencias] CHECK CONSTRAINT [FK_tbl_existencias_tbl_unidades_medida]
-GO
 ALTER TABLE [dbo].[tbl_factura_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_factura_detalle_tbl_facturas] FOREIGN KEY([factura_id])
 REFERENCES [dbo].[tbl_facturas] ([comprobante_cfdi_id])
 ON DELETE CASCADE
@@ -2945,12 +1880,6 @@ REFERENCES [dbo].[tbl_productos] ([id])
 ON DELETE SET NULL
 GO
 ALTER TABLE [dbo].[tbl_factura_detalle] CHECK CONSTRAINT [FK_tbl_factura_detalle_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_factura_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_factura_detalle_tbl_salida_detalle] FOREIGN KEY([salida_detalle_id])
-REFERENCES [dbo].[tbl_salida_detalle] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_factura_detalle] CHECK CONSTRAINT [FK_tbl_factura_detalle_tbl_salida_detalle]
 GO
 ALTER TABLE [dbo].[tbl_factura_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_factura_detalle_tbl_unidades_medida] FOREIGN KEY([unidad_medida_id])
 REFERENCES [dbo].[tbl_unidades_medida] ([id])
@@ -2968,102 +1897,6 @@ REFERENCES [dbo].[tbl_comprobantes_cfdi] ([id])
 ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_facturas] CHECK CONSTRAINT [FK_tbl_facturas_tbl_comprobantes_cfdi]
-GO
-ALTER TABLE [dbo].[tbl_facturas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_facturas_tbl_direcciones] FOREIGN KEY([direccion_envio_id])
-REFERENCES [dbo].[tbl_direcciones] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_facturas] CHECK CONSTRAINT [FK_tbl_facturas_tbl_direcciones]
-GO
-ALTER TABLE [dbo].[tbl_facturas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_facturas_tbl_ordenes_compra] FOREIGN KEY([orden_compra_id])
-REFERENCES [dbo].[tbl_ordenes_compra] ([id])
-GO
-ALTER TABLE [dbo].[tbl_facturas] CHECK CONSTRAINT [FK_tbl_facturas_tbl_ordenes_compra]
-GO
-ALTER TABLE [dbo].[tbl_facturas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_facturas_tbl_salidas] FOREIGN KEY([salida_id])
-REFERENCES [dbo].[tbl_salidas] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_facturas] CHECK CONSTRAINT [FK_tbl_facturas_tbl_salidas]
-GO
-ALTER TABLE [dbo].[tbl_facturas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_facturas_tbl_vendedores] FOREIGN KEY([vendedor_id])
-REFERENCES [dbo].[tbl_vendedores] ([id])
-GO
-ALTER TABLE [dbo].[tbl_facturas] CHECK CONSTRAINT [FK_tbl_facturas_tbl_vendedores]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_clientes] FOREIGN KEY([cliente_id])
-REFERENCES [dbo].[tbl_clientes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_clientes]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_existencia_costos] FOREIGN KEY([existencia_costo_id])
-REFERENCES [dbo].[tbl_existencia_costos] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_existencia_costos]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_factura_detalle] FOREIGN KEY([factura_detalle_id])
-REFERENCES [dbo].[tbl_factura_detalle] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_factura_detalle]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_facturas] FOREIGN KEY([factura_id])
-REFERENCES [dbo].[tbl_facturas] ([comprobante_cfdi_id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_facturas]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_folders] FOREIGN KEY([folder_id])
-REFERENCES [dbo].[tbl_folders] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_folders]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_monedas] FOREIGN KEY([moneda_id])
-REFERENCES [dbo].[tbl_monedas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_ordenes_compra] FOREIGN KEY([orden_compra_id])
-REFERENCES [dbo].[tbl_ordenes_compra] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_ordenes_compra]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_productos] FOREIGN KEY([producto_id])
-REFERENCES [dbo].[tbl_productos] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_registry_header] FOREIGN KEY([registry_header_id])
-REFERENCES [dbo].[tbl_registry_header] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_registry_header]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_remision_detalle] FOREIGN KEY([remision_detalle_id])
-REFERENCES [dbo].[tbl_remision_detalle] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_remision_detalle]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_remisiones] FOREIGN KEY([remision_id])
-REFERENCES [dbo].[tbl_remisiones] ([id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_remisiones]
-GO
-ALTER TABLE [dbo].[tbl_gastos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_gastos_tbl_users_cancelado_por] FOREIGN KEY([cancelado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_gastos] CHECK CONSTRAINT [FK_tbl_gastos_tbl_users_cancelado_por]
-GO
-ALTER TABLE [dbo].[tbl_localidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_localidades_tbl_almacenes] FOREIGN KEY([almacen_id])
-REFERENCES [dbo].[tbl_almacenes] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_localidades] CHECK CONSTRAINT [FK_tbl_localidades_tbl_almacenes]
 GO
 ALTER TABLE [dbo].[tbl_nota_credito_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_nota_credito_detalle_tbl_notas_credito] FOREIGN KEY([nota_credito_id])
 REFERENCES [dbo].[tbl_notas_credito] ([comprobante_cfdi_id])
@@ -3087,44 +1920,6 @@ REFERENCES [dbo].[tbl_comprobantes_cfdi] ([id])
 ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_notas_credito] CHECK CONSTRAINT [FK_tbl_notas_credito_tbl_comprobantes_cfdi]
-GO
-ALTER TABLE [dbo].[tbl_oportunidad_comentarios]  WITH CHECK ADD  CONSTRAINT [FK_tbl_oportunidad_comentarios_tbl_comentarios] FOREIGN KEY([comentario_id])
-REFERENCES [dbo].[tbl_comentarios] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_oportunidad_comentarios] CHECK CONSTRAINT [FK_tbl_oportunidad_comentarios_tbl_comentarios]
-GO
-ALTER TABLE [dbo].[tbl_oportunidad_comentarios]  WITH CHECK ADD  CONSTRAINT [FK_tbl_oportunidad_comentarios_tbl_oportunidades] FOREIGN KEY([oportunidad_id])
-REFERENCES [dbo].[tbl_oportunidades] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_oportunidad_comentarios] CHECK CONSTRAINT [FK_tbl_oportunidad_comentarios_tbl_oportunidades]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades]  WITH CHECK ADD  CONSTRAINT [FJ_tbl_oportunidades_tbl_clientes] FOREIGN KEY([cliente_id])
-REFERENCES [dbo].[tbl_clientes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] CHECK CONSTRAINT [FJ_tbl_oportunidades_tbl_clientes]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_oportunidades_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] CHECK CONSTRAINT [FK_tbl_oportunidades_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_oportunidades_tbl_folders] FOREIGN KEY([folder_id])
-REFERENCES [dbo].[tbl_folders] ([id])
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] CHECK CONSTRAINT [FK_tbl_oportunidades_tbl_folders]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_oportunidades_tbl_monedas] FOREIGN KEY([moneda_id])
-REFERENCES [dbo].[tbl_monedas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] CHECK CONSTRAINT [FK_tbl_oportunidades_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_oportunidades]  WITH CHECK ADD  CONSTRAINT [FK_tbl_oportunidades_tbl_oportunidades] FOREIGN KEY([registry_header_id])
-REFERENCES [dbo].[tbl_registry_header] ([id])
-GO
-ALTER TABLE [dbo].[tbl_oportunidades] CHECK CONSTRAINT [FK_tbl_oportunidades_tbl_oportunidades]
 GO
 ALTER TABLE [dbo].[tbl_orden_compra_comentarios]  WITH CHECK ADD  CONSTRAINT [FK_tbl_orden_compra_comentarios_tbl_comentarios] FOREIGN KEY([comentario_id])
 REFERENCES [dbo].[tbl_comentarios] ([id])
@@ -3155,27 +1950,11 @@ REFERENCES [dbo].[tbl_unidades_medida] ([id])
 GO
 ALTER TABLE [dbo].[tbl_orden_compra_detalle] CHECK CONSTRAINT [FK_tbl_orden_compra_detalle_tbl_unidades_medida]
 GO
-ALTER TABLE [dbo].[tbl_orden_compra_facturas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_orden_compra_facturas_tbl_ordenes_compra] FOREIGN KEY([orden_compra_id])
-REFERENCES [dbo].[tbl_ordenes_compra] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_orden_compra_facturas] CHECK CONSTRAINT [FK_tbl_orden_compra_facturas_tbl_ordenes_compra]
-GO
 ALTER TABLE [dbo].[tbl_orden_compra_terminos_condiciones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_orden_compra_terminos_condiciones_tbl_ordenes_compra] FOREIGN KEY([orden_compra_id])
 REFERENCES [dbo].[tbl_ordenes_compra] ([id])
 ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_orden_compra_terminos_condiciones] CHECK CONSTRAINT [FK_tbl_orden_compra_terminos_condiciones_tbl_ordenes_compra]
-GO
-ALTER TABLE [dbo].[tbl_ordenes_compra]  WITH CHECK ADD  CONSTRAINT [FK_tbl_ordenes_compra_tbl_cliente_contactos] FOREIGN KEY([cliente_contacto_id])
-REFERENCES [dbo].[tbl_cliente_contactos] ([id])
-GO
-ALTER TABLE [dbo].[tbl_ordenes_compra] CHECK CONSTRAINT [FK_tbl_ordenes_compra_tbl_cliente_contactos]
-GO
-ALTER TABLE [dbo].[tbl_ordenes_compra]  WITH CHECK ADD  CONSTRAINT [FK_tbl_ordenes_compra_tbl_clientes] FOREIGN KEY([cliente_id])
-REFERENCES [dbo].[tbl_clientes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_ordenes_compra] CHECK CONSTRAINT [FK_tbl_ordenes_compra_tbl_clientes]
 GO
 ALTER TABLE [dbo].[tbl_ordenes_compra]  WITH CHECK ADD  CONSTRAINT [FK_tbl_ordenes_compra_tbl_direcciones] FOREIGN KEY([direccion_envio_id])
 REFERENCES [dbo].[tbl_direcciones] ([id])
@@ -3199,11 +1978,6 @@ ALTER TABLE [dbo].[tbl_ordenes_compra]  WITH CHECK ADD  CONSTRAINT [FK_tbl_orden
 REFERENCES [dbo].[tbl_monedas] ([id])
 GO
 ALTER TABLE [dbo].[tbl_ordenes_compra] CHECK CONSTRAINT [FK_tbl_ordenes_compra_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_ordenes_compra]  WITH CHECK ADD  CONSTRAINT [FK_tbl_ordenes_compra_tbl_ordenes_compra_relacionada] FOREIGN KEY([orden_compra_relacionada_id])
-REFERENCES [dbo].[tbl_ordenes_compra] ([id])
-GO
-ALTER TABLE [dbo].[tbl_ordenes_compra] CHECK CONSTRAINT [FK_tbl_ordenes_compra_tbl_ordenes_compra_relacionada]
 GO
 ALTER TABLE [dbo].[tbl_ordenes_compra]  WITH CHECK ADD  CONSTRAINT [FK_tbl_ordenes_compra_tbl_proveedor_contactos] FOREIGN KEY([proveedor_contacto_id])
 REFERENCES [dbo].[tbl_proveedor_contactos] ([id])
@@ -3269,6 +2043,11 @@ REFERENCES [dbo].[tbl_unidades_medida] ([id])
 GO
 ALTER TABLE [dbo].[tbl_productos] CHECK CONSTRAINT [FK_tbl_productos_tbl_unidades_medida_salida]
 GO
+ALTER TABLE [dbo].[tbl_proveedor_contactos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_proveedor_contactos_tbl_contactos] FOREIGN KEY([contacto_id])
+REFERENCES [dbo].[tbl_contactos] ([id])
+GO
+ALTER TABLE [dbo].[tbl_proveedor_contactos] CHECK CONSTRAINT [FK_tbl_proveedor_contactos_tbl_contactos]
+GO
 ALTER TABLE [dbo].[tbl_proveedor_contactos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_proveedor_contactos_tbl_proveedores] FOREIGN KEY([proveedor_id])
 REFERENCES [dbo].[tbl_proveedores] ([id])
 ON DELETE CASCADE
@@ -3330,130 +2109,6 @@ REFERENCES [dbo].[tbl_users] ([sys_user_id])
 ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_registry_header_log] CHECK CONSTRAINT [FK_tbl_registry_header_log_tbl_users]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remision_detalle_tbl_productos] FOREIGN KEY([producto_id])
-REFERENCES [dbo].[tbl_productos] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] CHECK CONSTRAINT [FK_tbl_remision_detalle_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remision_detalle_tbl_remisiones] FOREIGN KEY([remision_id])
-REFERENCES [dbo].[tbl_remisiones] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] CHECK CONSTRAINT [FK_tbl_remision_detalle_tbl_remisiones]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remision_detalle_tbl_salida_detalle] FOREIGN KEY([salida_detalle_id])
-REFERENCES [dbo].[tbl_salida_detalle] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] CHECK CONSTRAINT [FK_tbl_remision_detalle_tbl_salida_detalle]
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remision_detalle_tbl_unidades_medida] FOREIGN KEY([unidad_medida_id])
-REFERENCES [dbo].[tbl_unidades_medida] ([id])
-GO
-ALTER TABLE [dbo].[tbl_remision_detalle] CHECK CONSTRAINT [FK_tbl_remision_detalle_tbl_unidades_medida]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_clientes] FOREIGN KEY([cliente_id])
-REFERENCES [dbo].[tbl_clientes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_clientes]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_facturas] FOREIGN KEY([factura_id])
-REFERENCES [dbo].[tbl_facturas] ([comprobante_cfdi_id])
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_facturas]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_monedas] FOREIGN KEY([moneda_id])
-REFERENCES [dbo].[tbl_monedas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_monedas]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_registry_header] FOREIGN KEY([registry_header_id])
-REFERENCES [dbo].[tbl_registry_header] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_registry_header]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_salidas] FOREIGN KEY([salida_id])
-REFERENCES [dbo].[tbl_salidas] ([id])
-ON DELETE SET NULL
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_salidas]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_users_cancelado_por] FOREIGN KEY([cancelado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_users_cancelado_por]
-GO
-ALTER TABLE [dbo].[tbl_remisiones]  WITH CHECK ADD  CONSTRAINT [FK_tbl_remisiones_tbl_vendedores] FOREIGN KEY([vendedor_id])
-REFERENCES [dbo].[tbl_vendedores] ([id])
-GO
-ALTER TABLE [dbo].[tbl_remisiones] CHECK CONSTRAINT [FK_tbl_remisiones_tbl_vendedores]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_tbl_almacenes] FOREIGN KEY([almacen_id])
-REFERENCES [dbo].[tbl_almacenes] ([id])
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] CHECK CONSTRAINT [FK_tbl_salida_detalle_tbl_almacenes]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_tbl_localidades] FOREIGN KEY([localidad_id])
-REFERENCES [dbo].[tbl_localidades] ([id])
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] CHECK CONSTRAINT [FK_tbl_salida_detalle_tbl_localidades]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_tbl_productos] FOREIGN KEY([producto_id])
-REFERENCES [dbo].[tbl_productos] ([id])
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] CHECK CONSTRAINT [FK_tbl_salida_detalle_tbl_productos]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_tbl_salidas] FOREIGN KEY([salida_id])
-REFERENCES [dbo].[tbl_salidas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] CHECK CONSTRAINT [FK_tbl_salida_detalle_tbl_salidas]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_tbl_unidades_medida] FOREIGN KEY([unidad_medida_id])
-REFERENCES [dbo].[tbl_unidades_medida] ([id])
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle] CHECK CONSTRAINT [FK_tbl_salida_detalle_tbl_unidades_medida]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle_costos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_costos_tbl_existencia_costos] FOREIGN KEY([existencia_costo_id])
-REFERENCES [dbo].[tbl_existencia_costos] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle_costos] CHECK CONSTRAINT [FK_tbl_salida_detalle_costos_tbl_existencia_costos]
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle_costos]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salida_detalle_costos_tbl_salida_detalle1] FOREIGN KEY([salida_detalle_id])
-REFERENCES [dbo].[tbl_salida_detalle] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_salida_detalle_costos] CHECK CONSTRAINT [FK_tbl_salida_detalle_costos_tbl_salida_detalle1]
-GO
-ALTER TABLE [dbo].[tbl_salidas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salidas_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-GO
-ALTER TABLE [dbo].[tbl_salidas] CHECK CONSTRAINT [FK_tbl_salidas_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_salidas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salidas_tbl_users_cancelado_por] FOREIGN KEY([cancelado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_salidas] CHECK CONSTRAINT [FK_tbl_salidas_tbl_users_cancelado_por]
-GO
-ALTER TABLE [dbo].[tbl_salidas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salidas_tbl_users_creado_por] FOREIGN KEY([creado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_salidas] CHECK CONSTRAINT [FK_tbl_salidas_tbl_users_creado_por]
-GO
-ALTER TABLE [dbo].[tbl_salidas]  WITH CHECK ADD  CONSTRAINT [FK_tbl_salidas_tbl_users_procesado_por] FOREIGN KEY([procesado_por_id])
-REFERENCES [dbo].[tbl_users] ([sys_user_id])
-GO
-ALTER TABLE [dbo].[tbl_salidas] CHECK CONSTRAINT [FK_tbl_salidas_tbl_users_procesado_por]
 GO
 ALTER TABLE [dbo].[tbl_sys_menu_options]  WITH CHECK ADD  CONSTRAINT [FK_tbl_sys_menu_options_tbl_sys_menu_sections] FOREIGN KEY([menu_section_id])
 REFERENCES [dbo].[tbl_sys_menu_sections] ([id])
@@ -3532,17 +2187,6 @@ ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbl_user_log] CHECK CONSTRAINT [FK_tbl_user_log_tbl_users]
 GO
-ALTER TABLE [dbo].[tbl_vendedores]  WITH CHECK ADD  CONSTRAINT [FK_tbl_vendedores_tbl_empresas] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_empresas] ([id])
-ON DELETE CASCADE
-GO
-ALTER TABLE [dbo].[tbl_vendedores] CHECK CONSTRAINT [FK_tbl_vendedores_tbl_empresas]
-GO
-ALTER TABLE [dbo].[tbl_vendedores]  WITH CHECK ADD  CONSTRAINT [FK_tbl_vendedores_tbl_proveedor_direcciones] FOREIGN KEY([empresa_id])
-REFERENCES [dbo].[tbl_proveedor_direcciones] ([id])
-GO
-ALTER TABLE [dbo].[tbl_vendedores] CHECK CONSTRAINT [FK_tbl_vendedores_tbl_proveedor_direcciones]
-GO
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -3570,6 +2214,7 @@ BEGIN
         DELETE tbl_sys_app_roles WHERE EXISTS(SELECT * FROM deleted WHERE [id] = tbl_sys_app_roles.id)
     END
 END
+
 
 
 
@@ -3612,6 +2257,7 @@ END
 
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3632,6 +2278,7 @@ BEGIN
 
 	DELETE FROM tbl_sys_options WHERE id IN (SELECT option_id FROM deleted);
 END
+
 
 
 
@@ -3670,6 +2317,7 @@ BEGIN
 END
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3702,6 +2350,7 @@ BEGIN
 END
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3722,6 +2371,7 @@ BEGIN
 
 	DELETE FROM tbl_sys_options WHERE id IN (SELECT option_id FROM deleted);
 END
+
 
 
 
@@ -3760,6 +2410,7 @@ BEGIN
 END
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3792,6 +2443,7 @@ BEGIN
 END
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3815,6 +2467,7 @@ BEGIN
     FROM tbl_sys_roles r, inserted o
     WHERE r.admin=1;
 END
+
 
 
 
@@ -3855,6 +2508,7 @@ END
 
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3889,6 +2543,7 @@ END
 
 
 
+
 GO
 SET ANSI_NULLS ON
 GO
@@ -3917,6 +2572,7 @@ BEGIN
         UPDATE tbl_sys_roles SET name=i.name, admin=i.admin FROM tbl_sys_roles r INNER JOIN inserted i ON r.id=i.id;
     END
 END
+
 
 
 

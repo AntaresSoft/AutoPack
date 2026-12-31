@@ -105,11 +105,12 @@ namespace AntaresSoft
                     logoX = marginRight - logoMaxWidth;
                     break;
                 case TipoDocumento.DocumentoImagenes:
-                    logoMaxHeight = 110;
-                    logoMaxWidth = (marginRight - marginLeft) / 2;
+                    logoMaxHeight = 50;
+                    logoMaxWidth = 140;
+                    logoX = marginRight - logoMaxWidth;
 
                     topHeader = marginTop;
-                    topHeader2 = topHeader + 110;
+                    topHeader2 = topHeader + 70;
                     topDetailHeader = topHeader2 + 160;
 
                     printLogo = true;

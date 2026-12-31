@@ -2,8 +2,8 @@
 	Title:		ERP AutoPack DB
 	Script:		2. Initial data
 	Author:		Gabriel Márquez
-	Date:		19/Dic/2026
-	Change:		19/Dic/2026
+	Date:		30/Dic/2026
+	Change:		30/Dic/2026
 
 	Version:	1.0
 ***************************************************/
