@@ -55,7 +55,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
             tblName = "tbl_users";
             objName = "User";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE sys_user_id=@id";
-            sqlInsert = "INSERT INTO " + tblName + "(sys_user_id, telefono) VALUES (@sys_user_id, telefono)";
+            sqlInsert = "INSERT INTO " + tblName + "(sys_user_id, telefono) VALUES (@sys_user_id, @telefono)";
             sqlUpdate = "UPDATE " + tblName + " SET sys_user_id=@sys_user_id, telefono=@telefono WHERE sys_user_id=@id";
             sqlDelete = "DELETE FROM " + tblName + " WHERE sys_user_id=@id";
         }
