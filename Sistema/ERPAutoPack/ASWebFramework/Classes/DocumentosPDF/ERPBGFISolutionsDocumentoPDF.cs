@@ -376,7 +376,7 @@ namespace AntaresSoft
         {
             double centralX, condComerTop, totalesTop, terminosTop, footerTextTop;
             double altoTexto, rowHeight, detailRows;
-            bool empresaMexicana;
+            bool empresaMexicana, aplicarRetISR;
             Reporte condComerCols;
             XFont font;
             XRect rect;
@@ -384,6 +384,7 @@ namespace AntaresSoft
             rowHeight = 15;
             detailRows = 15;
             empresaMexicana = cotizacion.Empresa.EsEmpresaMexicana();
+            aplicarRetISR = cotizacion.Empresa.DatosFiscales().RetISR && cotizacion.Cliente.TipoPersona == "M";
 
             GeneralPlantilla(primeraPagina, empresaMexicana ? "COTIZACIÓN" : "QUOTE", cotizacion.Folio);
 
@@ -478,7 +479,8 @@ namespace AntaresSoft
             rect = new XRect(marginRight - 157, totalesTop + rowHeight + 3, 80, rowHeight);
             tf.DrawString($"IVA ({cotizacion.ImpuestoPorc * 100}%)", font, brushAutoPackDefault, rect);
             rect = new XRect(marginRight - 157, totalesTop + rowHeight * 2 + 3, 80, rowHeight);
-            tf.DrawString("ISR (1.25%)", font, brushAutoPackDefault, rect);
+            if (aplicarRetISR)
+                tf.DrawString($"ISR ({cotizacion.RetISRPorc * 100}%)", font, brushAutoPackDefault, rect);
             rect = new XRect(marginRight - 157, totalesTop + rowHeight * 3 + 3, 80, rowHeight);
             tf.DrawString("TOTAL", font, brushAutoPackDefault, rect);
 
@@ -486,8 +488,8 @@ namespace AntaresSoft
             font = new XFont(fontNameDefault, 8, XFontStyle.Regular);
             rect = new XRect(marginLeft, footerTextTop, marginRight - marginLeft, altoTexto);
             tf.DrawString(
-                $"Presupuesto elaborado por: {cotizacion.RegistryHeader?.CreadoPor?.SysUser?.Name}, " +
-                (string.IsNullOrEmpty(cotizacion.RegistryHeader?.CreadoPor?.Telefono) ? "" : $"Tel: {cotizacion.RegistryHeader?.CreadoPor?.Telefono}") +
+                $"Presupuesto elaborado por: {cotizacion.RegistryHeader?.CreadoPor?.SysUser?.Name} " +
+                (string.IsNullOrEmpty(cotizacion.RegistryHeader?.CreadoPor?.Telefono) ? "" : $"Tel: {cotizacion.RegistryHeader?.CreadoPor?.Telefono} ") +
                 (string.IsNullOrEmpty(cotizacion.RegistryHeader?.CreadoPor?.Email) ? "" : $"Correo: {cotizacion.RegistryHeader?.CreadoPor?.Email}"),
                 font, brushAutoPackDefault, rect);
             font = new XFont(fontNameDefault, 8, XFontStyle.Bold);
@@ -517,7 +519,7 @@ namespace AntaresSoft
             condComerCols.AddRenglonColumna(cotizacion.Moneda?.Clave ?? "");
             condComerCols.AddRenglonColumna(cotizacion.TerminosPago ?? "");
             condComerCols.AddRenglonColumna(cotizacion.TiempoEntrega ?? "");
-            condComerCols.AddRenglonColumna("");
+            condComerCols.AddRenglonColumna(cotizacion.Referencia ?? "");
             font = new XFont(fontNameDefault, 8);
             PrintColumnasDetalle(condComerCols, font, brushDefault, condComerTop + detailHeaderHeight + 2, paintLines: true, linePen: penAutoPackDefaultThin);
 
@@ -531,7 +533,8 @@ namespace AntaresSoft
             rect = new XRect(marginRight - 80, totalesTop + rowHeight + 3, 80, rowHeight);
             tf.DrawString(cotizacion.Impuesto.ToString("#,##0.00"), font, brushAutoPackDefault, rect);
             rect = new XRect(marginRight - 80, totalesTop + rowHeight * 2 + 3, 80, rowHeight);
-            tf.DrawString("", font, brushAutoPackDefault, rect);
+            if (aplicarRetISR)
+                tf.DrawString(cotizacion.RetISR.ToString("#,##0.00"), font, brushAutoPackDefault, rect);
             rect = new XRect(marginRight - 80, totalesTop + rowHeight * 3 + 3, 80, rowHeight);
             tf.DrawString(cotizacion.Total.ToString("#,##0.00"), font, brushAutoPackDefault, rect);
             #endregion

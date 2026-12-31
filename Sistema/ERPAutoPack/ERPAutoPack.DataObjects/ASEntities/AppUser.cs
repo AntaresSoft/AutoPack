@@ -11,6 +11,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
     {
         #region Private Fields
         private int _sys_user_id;
+        private string _telefono;
 
         private SysUser _sysUser;
         #endregion
@@ -25,7 +26,11 @@ namespace ERPAutoPack.DataObjects.ASEntities
         public string Username => _sysUser.Username;
         public string Name => _sysUser.Name;
         public string Email => _sysUser.Email;
-        public string Telefono => "";
+        public string Telefono
+        {
+            get => _telefono;
+            set => _telefono = value;
+        }
 
         public SysUser SysUser
         {
@@ -50,8 +55,8 @@ namespace ERPAutoPack.DataObjects.ASEntities
             tblName = "tbl_users";
             objName = "User";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE sys_user_id=@id";
-            sqlInsert = "INSERT INTO " + tblName + "(sys_user_id) VALUES (@sys_user_id)";
-            sqlUpdate = "UPDATE " + tblName + " SET sys_user_id=@sys_user_id WHERE sys_user_id=@id";
+            sqlInsert = "INSERT INTO " + tblName + "(sys_user_id, telefono) VALUES (@sys_user_id, telefono)";
+            sqlUpdate = "UPDATE " + tblName + " SET sys_user_id=@sys_user_id, telefono=@telefono WHERE sys_user_id=@id";
             sqlDelete = "DELETE FROM " + tblName + " WHERE sys_user_id=@id";
         }
 
@@ -59,6 +64,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
         {
             base.Initialize();
             _sys_user_id = -1;
+            _telefono = null;
 
             _sysUser = new SysUser();
         }
@@ -66,6 +72,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
         protected override void SetRecordForSave(ASDatabase.ASDBRecord record)
         {
             record.AddColumn("sys_user_id", _sys_user_id);
+            record.AddColumn("telefono", _telefono);
         }
 
         protected override void ReadFieldsFromRecord(ASDatabase.ASDBRecord record)
@@ -75,6 +82,7 @@ namespace ERPAutoPack.DataObjects.ASEntities
                 switch (field.Name)
                 {
                     case "sys_user_id": _sys_user_id = field.ValueInt32(); break;
+                    case "telefono": _telefono = field.ValueString(); break;
                     default: break;
                 }
             }

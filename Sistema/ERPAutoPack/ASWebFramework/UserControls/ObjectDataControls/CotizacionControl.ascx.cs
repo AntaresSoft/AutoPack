@@ -31,6 +31,16 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             get => ViewState["MonedaLocal"] as string;
             set => ViewState.Add("MonedaLocal", value);
         }
+        private bool ClientePersonaMoral
+        {
+            get => (bool)(ViewState["ClientePersonaMoral"] ?? false);
+            set => ViewState.Add("ClientePersonaMoral", value);
+        }
+        private bool AplicarRetISR
+        {
+            get => (bool)(ViewState["AplicarRetISR"] ?? false);
+            set => ViewState.Add("AplicarRetISR", value);
+        }
         private bool Copiar
         {
             get => (bool)(ViewState["Copiar"] ?? false);
@@ -215,6 +225,8 @@ namespace ASWebFramework.UserControls.ObjectDataControls
 
         private void ClearFields()
         {
+            bool aplicarRet;
+
             CotizacionID = -1;
             ClienteID = -1;
             lblNombre.Text = "";
@@ -228,8 +240,12 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             txbTipoCambio.Text = "1";
             txbTipoCambio.Enabled = false;
             txbImpuesto.Text = (EmpresaDatosFiscales.GetIVAPorcByEmpresaID(EmpresaID) * 100).ToString("0.##");
+            txbRetISRPorc.Text = (EmpresaDatosFiscales.GetRetISRPorcByEmpresaID(EmpresaID, out aplicarRet) * 100).ToString("0.##");
             txbTiempoEntrega.Text = "";
             txbTerminosPago.Text = "";
+            txbReferencia.Text = "";
+
+            AplicarRetISR = aplicarRet;
         }
 
         private void SetEmpresa(int empresaId)
@@ -265,6 +281,9 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                 lblNombre.Text = cliente.Nombre;
                 lblTelefono.Text = cliente.Direccion.Telefono;
                 lblCorreo.Text = cliente.Direccion.Correo;
+                ClientePersonaMoral = cliente.TipoPersona == "M";
+
+                divRetISR.Visible = AplicarRetISR && ClientePersonaMoral;
 
                 // Contactos
                 BuscarClienteContacto.Inicializar(ClienteID);
@@ -286,7 +305,7 @@ namespace ASWebFramework.UserControls.ObjectDataControls
             // Guardar datos del objeto
             int moneda_id;
             double tipo_cambio;
-            double impuesto;
+            double impuesto, retIsrPorc;
             Cotizacion cotizacion;
 
             try
@@ -297,17 +316,23 @@ namespace ASWebFramework.UserControls.ObjectDataControls
                     impuesto = 0;
                 else
                     impuesto = impuesto / 100;
+                if (!(AplicarRetISR && ClientePersonaMoral) || !double.TryParse(txbRetISRPorc.Text, out retIsrPorc))
+                    retIsrPorc = 0;
+                else
+                    retIsrPorc = retIsrPorc / 100;
 
                 cotizacion = new Cotizacion()
                 {
                     EmpresaID = EmpresaID,
                     ClienteID = ClienteID,
                     ImpuestoPorc = impuesto,
+                    RetISRPorc = retIsrPorc,
                     MonedaID = moneda_id,
                     TipoCambio = tipo_cambio,
                     ClienteContactoID = BuscarClienteContacto.ClienteContactoID,
                     TiempoEntrega = txbTiempoEntrega.Text,
-                    TerminosPago = txbTerminosPago.Text
+                    TerminosPago = txbTerminosPago.Text,
+                    Referencia = txbReferencia.Text
                 };
                 cotizacion.Save();
 

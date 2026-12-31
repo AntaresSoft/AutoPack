@@ -101,7 +101,14 @@
                                 <div class="as-value">
                                     <asp:Label ID="lblTerminosPago" runat="server"></asp:Label>
                                     <asp:TextBox ID="txbTerminosPago" runat="server" MaxLength="50"></asp:TextBox>
+                                </div>
                             </div>
+                            <div class="as-field referencia">
+                                <div class="as-label">Referencia / O.C.:</div>
+                                <div class="as-value">
+                                    <asp:Label ID="lblReferencia" runat="server"></asp:Label>
+                                    <asp:TextBox ID="txbReferencia" runat="server" MaxLength="100"></asp:TextBox>
+                                </div>
                             </div>
                         </div>
                         <div class="as-header-row">
@@ -170,19 +177,37 @@
                                     </div>
                                 </div>
                             </div>
-                            <div id="divImpuesto" runat="server" class="as-field porcentaje" >
+                            <div id="divImpuesto" runat="server">
                                 <div id="divImpuestoPorcLectura" runat="server">
-                                    <div class="as-label"><asp:Label ID="lblImpuestoLecturaLabel" runat="server" Text="IVA"></asp:Label> <asp:Label ID="lblImpuestoPorc" runat="server"></asp:Label>%:</div>
-                                    <div class="as-value"><asp:Label ID="lblImpuesto" runat="server"></asp:Label></div>
+                                    <div class="as-field porcentaje">
+                                        <div class="as-label"><asp:Label ID="lblImpuestoLecturaLabel" runat="server" Text="IVA"></asp:Label> <asp:Label ID="lblImpuestoPorc" runat="server"></asp:Label>%:</div>
+                                        <div class="as-value"><asp:Label ID="lblImpuesto" runat="server"></asp:Label></div>
+                                    </div>
+                                    <div id="divRetISRLectura" runat="server" class="as-field porcentaje">
+                                        <div class="as-label">Ret ISR <asp:Label ID="lblRetISRPorc" runat="server"></asp:Label>%:</div>
+                                        <div class="as-value"><asp:Label ID="lblRetISR" runat="server"></asp:Label></div>
+                                    </div>
                                 </div>
                                 <div id="divImpuestoPorcEscritura" runat="server">
-                                    <div class="as-label">Porcentaje <asp:Label ID="lblImpuestoEscrituraLabel" runat="server" Text="IVA"></asp:Label>:</div>
-                                    <div class="as-value">
-                                        <asp:TextBox ID="txbImpuesto" runat="server"></asp:TextBox> %
-                                        <asp:RegularExpressionValidator ID="revImpuesto" runat="server" 
-                                            ControlToValidate="txbImpuesto" CssClass="as-error-message" Display="Dynamic" 
-                                            ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)?(\.\d{1,4})?$" ValidationGroup="Header"
-                                            SetFocusOnError="True">Valor inválido</asp:RegularExpressionValidator>
+                                    <div class="as-field porcentaje">
+                                        <div class="as-label">Porcentaje <asp:Label ID="lblImpuestoEscrituraLabel" runat="server" Text="IVA"></asp:Label>:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbImpuesto" runat="server"></asp:TextBox> %
+                                            <asp:RegularExpressionValidator ID="revImpuesto" runat="server" 
+                                                ControlToValidate="txbImpuesto" CssClass="as-error-message" Display="Dynamic" 
+                                                ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)?(\.\d{1,4})?$" ValidationGroup="Header"
+                                                SetFocusOnError="True">Valor inválido</asp:RegularExpressionValidator>
+                                        </div>
+                                    </div>
+                                    <div id="divRetISREscritura" runat="server" class="as-field porcentaje">
+                                        <div class="as-label">Porcentaje Ret ISR:</div>
+                                        <div class="as-value">
+                                            <asp:TextBox ID="txbRetISRPorc" runat="server"></asp:TextBox> %
+                                            <asp:RegularExpressionValidator ID="revRetISRPorc" runat="server" 
+                                                ControlToValidate="txbRetISRPorc" CssClass="as-error-message" Display="Dynamic" 
+                                                ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)?(\.\d{1,4})?$" ValidationGroup="Header"
+                                                SetFocusOnError="True">Valor inválido</asp:RegularExpressionValidator>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

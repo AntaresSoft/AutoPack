@@ -163,6 +163,14 @@ namespace ERPAutoPack.DataObjects.ASEntities
             datosFiscales = new EmpresaDatosFiscales(empresaId);
             return datosFiscales.IVAPorc;
         }
+        public static double GetRetISRPorcByEmpresaID(int empresaId, out bool aplicarRetencion)
+        {
+            EmpresaDatosFiscales datosFiscales;
+
+            datosFiscales = new EmpresaDatosFiscales(empresaId);
+            aplicarRetencion = datosFiscales.RetISR;
+            return datosFiscales.RetISR ? datosFiscales.RetISRPorc : 0;
+        }
         #endregion
     }
 

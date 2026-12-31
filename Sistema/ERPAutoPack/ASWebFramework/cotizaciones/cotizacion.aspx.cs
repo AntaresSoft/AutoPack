@@ -50,6 +50,16 @@ namespace ASWebFramework.cotizaciones
             get => (bool)(ViewState["EmpresaMexicana"] ?? false);
             set => ViewState.Add("EmpresaMexicana", value);
         }
+        private bool AplicarRetISR
+        {
+            get => (bool)(ViewState["AplicarRetISR"] ?? false);
+            set => ViewState.Add("AplicarRetISR", value);
+        }
+        private bool ClientePersonaMoral
+        {
+            get => (bool)(ViewState["ClientePersonaMoral"] ?? false);
+            set => ViewState.Add("ClientePersonaMoral", value);
+        }
 
         protected bool ReadOnly
         {
@@ -419,6 +429,7 @@ namespace ASWebFramework.cotizaciones
                 lblImpuestoEscrituraLabel.Text = empresa.EsEmpresaMexicana() ? "IVA" : "Tax";
 
                 MonedaLocal = !string.IsNullOrEmpty(empresa.MonedaLocal) ? empresa.MonedaLocal : Moneda.MonedaLocalClave;
+                AplicarRetISR = empresa.DatosFiscales().RetISR;
             }
         }
 
@@ -433,6 +444,7 @@ namespace ASWebFramework.cotizaciones
             lblContacto.Visible = !edit;
             lblTiempoEntrega.Visible = !edit;
             lblTerminosPago.Visible = !edit;
+            lblReferencia.Visible = !edit;
             lblNota.Visible = !edit;
             divDescuentoLectura.Visible = !edit || hfldModificarDescuento.Value == "0";
             divImpuestoPorcLectura.Visible = !edit;
@@ -443,6 +455,7 @@ namespace ASWebFramework.cotizaciones
             divTipoCambio.Visible = edit || lblMoneda.Text != Moneda.MonedaLocalClave;
             txbTiempoEntrega.Visible = edit;
             txbTerminosPago.Visible = edit;
+            txbReferencia.Visible = edit;
             txbNota.Visible = edit;
             divDescuentoEscritura.Visible = edit && hfldModificarDescuento.Value == "1";
             divImpuestoPorcEscritura.Visible = edit;
@@ -492,11 +505,14 @@ namespace ASWebFramework.cotizaciones
                 hfldClienteCorreo.Value = cotizacion.Cliente.Direccion.Correo;
                 lblClienteNumero.Text = cotizacion.Cliente.Numero.ToString();
                 lblClienteNombre.Text = cotizacion.Cliente.Nombre;
+                ClientePersonaMoral = cotizacion.Cliente.TipoPersona == "M";
                 lblContacto.Text = cotizacion.ClienteContacto.Nombre;
                 lblTiempoEntrega.Text = cotizacion.TiempoEntrega;
                 txbTiempoEntrega.Text = cotizacion.TiempoEntrega;
                 lblTerminosPago.Text = cotizacion.TerminosPago;
                 txbTerminosPago.Text = cotizacion.TerminosPago;
+                lblReferencia.Text = cotizacion.Referencia;
+                txbReferencia.Text = cotizacion.Referencia;
                 lblCreadoPor.Text = cotizacion.RegistryHeader.CreadoPor.Name;
                 lblCanceladoPor.Text = cotizacion.CanceladoPor.Name;
                 lblFechaCancelado.Text = cotizacion.FechaCancelado == null ? "-" : AppUtilities.GetFechaEspanol(cotizacion.FechaCancelado.Value);
@@ -527,6 +543,9 @@ namespace ASWebFramework.cotizaciones
                 lblImpuestoPorc.Text = (cotizacion.ImpuestoPorc * 100).ToString("0.##");
                 lblImpuesto.Text = cotizacion.Impuesto.ToString("#,##0.00");
                 txbImpuesto.Text = cotizacion.ImpuestoPorc == 0 ? "" : (cotizacion.ImpuestoPorc * 100).ToString("0.##");
+                lblRetISRPorc.Text = (cotizacion.RetISRPorc * 100).ToString("0.##");
+                lblRetISR.Text = cotizacion.RetISR.ToString("#,##0.00");
+                txbRetISRPorc.Text = cotizacion.RetISRPorc == 0 ? "" : (cotizacion.RetISRPorc * 100).ToString("0.##");
                 lblTotal.Text = cotizacion.Total.ToString("#,##0.00");
 
                 lblMoneda2.Text = cotizacion.Moneda.Clave;
@@ -545,7 +564,9 @@ namespace ASWebFramework.cotizaciones
 
                 divTipoCambio.Visible = cotizacion.Moneda.Clave != MonedaLocal;
                 divDescuento.Visible = !ReadOnly || ReadOnly && cotizacion.Descuento > 0;
-                divImpuesto.Visible = !ReadOnly || ReadOnly && cotizacion.Impuesto > 0;
+                divImpuesto.Visible = !ReadOnly || ReadOnly && cotizacion.Impuesto + cotizacion.RetISR > 0;
+                divRetISRLectura.Visible = AplicarRetISR && ClientePersonaMoral;
+                divRetISREscritura.Visible = AplicarRetISR && ClientePersonaMoral;
 
                 // Leer detalle
                 GetDetail();
@@ -604,10 +625,12 @@ namespace ASWebFramework.cotizaciones
                 cotizacion.ClienteContactoID = BuscarClienteContacto.ClienteContactoID;
                 cotizacion.TiempoEntrega = txbTiempoEntrega.Text;
                 cotizacion.TerminosPago = txbTerminosPago.Text;
+                cotizacion.Referencia = txbReferencia.Text;
                 cotizacion.Nota = txbNota.Text;
                 cotizacion.MonedaID = Convert.ToInt32(ddlMoneda.SelectedValue);
                 cotizacion.TipoCambio = txbTipoCambio.Text == "" ? 1 : Convert.ToDouble(txbTipoCambio.Text);
                 cotizacion.ImpuestoPorc = string.IsNullOrEmpty(txbImpuesto.Text) ? 0 : Convert.ToDouble(txbImpuesto.Text) / 100;
+                cotizacion.RetISRPorc = !(AplicarRetISR && ClientePersonaMoral) || string.IsNullOrEmpty(txbRetISRPorc.Text) ? 0 : Convert.ToDouble(txbRetISRPorc.Text) / 100;
                 cotizacion.Save();
 
                 // Guardar descuento general
@@ -852,6 +875,11 @@ namespace ASWebFramework.cotizaciones
                     ClienteID = cliente.ID;
                     lblClienteNumero.Text = cliente.Numero.ToString();
                     lblClienteNombre.Text = cliente.Nombre;
+
+                    ClientePersonaMoral = cliente.TipoPersona == "M";
+                    divRetISRLectura.Visible = AplicarRetISR && ClientePersonaMoral;
+                    divRetISREscritura.Visible = AplicarRetISR && ClientePersonaMoral;
+                    txbRetISRPorc.Text = !(AplicarRetISR && ClientePersonaMoral) ? "0" : (EmpresaDatosFiscales.GetRetISRPorcByEmpresaID(EmpresaID, out _) * 100).ToString("0.##");
                 }
             }
             catch (Exception e)

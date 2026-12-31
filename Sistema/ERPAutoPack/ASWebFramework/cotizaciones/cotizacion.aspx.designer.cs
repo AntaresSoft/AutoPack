@@ -303,6 +303,24 @@ namespace ASWebFramework.cotizaciones
         protected global::System.Web.UI.WebControls.TextBox txbTerminosPago;
 
         /// <summary>
+        /// lblReferencia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblReferencia;
+
+        /// <summary>
+        /// txbReferencia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbReferencia;
+
+        /// <summary>
         /// lblCreadoPor control.
         /// </summary>
         /// <remarks>
@@ -546,6 +564,33 @@ namespace ASWebFramework.cotizaciones
         protected global::System.Web.UI.WebControls.Label lblImpuesto;
 
         /// <summary>
+        /// divRetISRLectura control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRetISRLectura;
+
+        /// <summary>
+        /// lblRetISRPorc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblRetISRPorc;
+
+        /// <summary>
+        /// lblRetISR control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblRetISR;
+
+        /// <summary>
         /// divImpuestoPorcEscritura control.
         /// </summary>
         /// <remarks>
@@ -580,6 +625,33 @@ namespace ASWebFramework.cotizaciones
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revImpuesto;
+
+        /// <summary>
+        /// divRetISREscritura control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRetISREscritura;
+
+        /// <summary>
+        /// txbRetISRPorc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbRetISRPorc;
+
+        /// <summary>
+        /// revRetISRPorc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revRetISRPorc;
 
         /// <summary>
         /// lblTotal control.

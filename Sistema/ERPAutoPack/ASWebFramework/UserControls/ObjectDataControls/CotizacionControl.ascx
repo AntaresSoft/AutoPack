@@ -90,6 +90,17 @@
                                         SetFocusOnError="True">Valor inválido</asp:RegularExpressionValidator>
                                 </div>
                             </div>
+                            <div id="divRetISR" runat="server" class="as-field porcentaje">
+                                <div class="as-label">Porcentaje Ret ISR:</div>
+                                <div class="as-value">
+                                    <asp:TextBox ID="txbRetISRPorc" runat="server"></asp:TextBox> %
+                                    <asp:RegularExpressionValidator ID="revRetISRPorc" runat="server" 
+                                        ControlToValidate="txbRetISRPorc" CssClass="as-error-message" Display="Dynamic" 
+                                        ValidationExpression="^(\d+|\d{1,3}(,\d{3})*)?(\.\d{1,4})?$" ValidationGroup="Crear"
+                                        SetFocusOnError="True">Valor inválido</asp:RegularExpressionValidator>
+                                </div>
+                            </div>
+                            <div class="as-data-spacer"></div>
                             <div class="as-field tiempo-entrega">
                                 <div class="as-label">Tiempo de entrega:</div>
                                 <div class="as-value"><asp:TextBox ID="txbTiempoEntrega" runat="server" MaxLength="50"></asp:TextBox></div>
@@ -97,6 +108,10 @@
                             <div class="as-field terminos-pago">
                                 <div class="as-label">Términos de pago:</div>
                                 <div class="as-value"><asp:TextBox ID="txbTerminosPago" runat="server" MaxLength="50"></asp:TextBox></div>
+                            </div>
+                            <div class="as-field referencia">
+                                <div class="as-label">Referencia / O.C.:</div>
+                                <div class="as-value"><asp:TextBox ID="txbReferencia" runat="server" MaxLength="100"></asp:TextBox></div>
                             </div>
                         </div>
                         <div class="as-buttons-area">

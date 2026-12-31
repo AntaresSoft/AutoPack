@@ -124,6 +124,12 @@
                                     ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" ></asp:RegularExpressionValidator>
                             </div>
                         </div>
+                        <div class="as-field telefono">
+                            <div class="as-label">Teléfono:</div>
+                            <div class="as-value">
+                                <asp:TextBox ID="txbTelefono" runat="server" MaxLength="50"></asp:TextBox>
+                            </div>
+                        </div>
                     </div>
                     <div id="divPreferences" runat="server" class="as-data-area">
                     </div>

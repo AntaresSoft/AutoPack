@@ -415,6 +415,9 @@ body {
                 display: block;
                 margin-bottom: 3px;
             }
+        .page-header-detail .as-data-header .as-data-area .referencia input[type=text] {
+            width: 150px;
+        }
         .page-header-detail .as-data-header .as-data-area .nota textarea {
             width: 500px;
             height: 100px;
@@ -1760,6 +1763,9 @@ body {
     }
     .control-cotizacion .as-data-area .condiciones-entrega input[type=text] {
         width: 150px;
+    }
+    .control-cotizacion .as-data-area .referencia input[type=text] {
+        width: 100px;
     }
 
 /* Control Orden Compra */

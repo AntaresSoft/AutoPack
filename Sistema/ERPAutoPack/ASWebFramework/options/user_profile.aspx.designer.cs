@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ASWebFramework.options {
-    
-    
-    public partial class user_profile {
-        
+namespace ASWebFramework.options
+{
+
+
+    public partial class user_profile
+    {
+
         /// <summary>
         /// imgUserPhoto control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgUserPhoto;
-        
+
         /// <summary>
         /// upPopupWindows control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upPopupWindows;
-        
+
         /// <summary>
         /// divPhoto control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPhoto;
-        
+
         /// <summary>
         /// imgPhoto control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgPhoto;
-        
+
         /// <summary>
         /// fupPhoto control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fupPhoto;
-        
+
         /// <summary>
         /// btnSavePhoto control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSavePhoto;
-        
+
         /// <summary>
         /// btnCancelPhoto control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelPhoto;
-        
+
         /// <summary>
         /// btnDeletePhoto control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnDeletePhoto;
-        
+
         /// <summary>
         /// lblErrorMessagePhoto control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessagePhoto;
-        
+
         /// <summary>
         /// pnlPassword control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlPassword;
-        
+
         /// <summary>
         /// txbPassword control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbPassword;
-        
+
         /// <summary>
         /// rfvPassword control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPassword;
-        
+
         /// <summary>
         /// txbNewPassword control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNewPassword;
-        
+
         /// <summary>
         /// rfvNewPassword control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvNewPassword;
-        
+
         /// <summary>
         /// txbNewPassword2 control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbNewPassword2;
-        
+
         /// <summary>
         /// rfvNewPassword2 control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvNewPassword2;
-        
+
         /// <summary>
         /// cmvNewPassord control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CompareValidator cmvNewPassord;
-        
+
         /// <summary>
         /// btnSavePassword control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSavePassword;
-        
+
         /// <summary>
         /// btnCancelPassword control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelPassword;
-        
+
         /// <summary>
         /// lblErrorMessagePassword control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblErrorMessagePassword;
-        
+
         /// <summary>
         /// upActions control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upActions;
-        
+
         /// <summary>
         /// btnBack control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBack;
-        
+
         /// <summary>
         /// btnSave control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-        
+
         /// <summary>
         /// btnPassword control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPassword;
-        
+
         /// <summary>
         /// btnPhoto control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnPhoto;
-        
+
         /// <summary>
         /// upContent control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel upContent;
-        
+
         /// <summary>
         /// MessageBox control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AntaresSoft.ASUserControls.ASMessageBox MessageBox;
-        
+
         /// <summary>
         /// ASTabs control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::ASWebFramework.UserControls.ASUserControls.ASTabs ASTabs;
-        
+
         /// <summary>
         /// pnlUsuarios control.
         /// </summary>
@@ -272,7 +274,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlUsuarios;
-        
+
         /// <summary>
         /// divUserData control.
         /// </summary>
@@ -281,7 +283,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divUserData;
-        
+
         /// <summary>
         /// txbUsername control.
         /// </summary>
@@ -290,7 +292,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbUsername;
-        
+
         /// <summary>
         /// rfvUsername control.
         /// </summary>
@@ -299,7 +301,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvUsername;
-        
+
         /// <summary>
         /// lblRole control.
         /// </summary>
@@ -308,7 +310,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRole;
-        
+
         /// <summary>
         /// txbName control.
         /// </summary>
@@ -317,7 +319,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbName;
-        
+
         /// <summary>
         /// rfvName control.
         /// </summary>
@@ -326,7 +328,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvName;
-        
+
         /// <summary>
         /// txbEmail control.
         /// </summary>
@@ -335,7 +337,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbEmail;
-        
+
         /// <summary>
         /// revEmail control.
         /// </summary>
@@ -344,7 +346,16 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revEmail;
-        
+
+        /// <summary>
+        /// txbTelefono control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbTelefono;
+
         /// <summary>
         /// divPreferences control.
         /// </summary>
@@ -353,7 +364,7 @@ namespace ASWebFramework.options {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPreferences;
-        
+
         /// <summary>
         /// btnSave2 control.
         /// </summary>

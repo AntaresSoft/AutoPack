@@ -1,6 +1,7 @@
 ﻿using AntaresSoft;
 using AntaresSoft.ASWebFrameworkLib;
 using AntaresSoft.ASWebFrameworkLib.WebFrameworkDataObjects;
+using ERPAutoPack.DataObjects.ASEntities;
 using System;
 using System.IO;
 
@@ -144,11 +145,13 @@ namespace ASWebFramework.options
         private void ReadUser()
         {
             SysUser user;
+            AppUser appUser;
             //UsuarioPreferencia preferencias;
 
             try
             {
                 user = new SysUser(UserID);
+                appUser = new AppUser(UserID);
                 if (user.NotSet)
                     Navigation.RedirectToFrameworkModule(FrameworkModules.Modules.Home);
                 else
@@ -160,6 +163,8 @@ namespace ASWebFramework.options
                     lblRole.Text = user.Role.NotSet ? "-" : user.Role.Name;
                     txbName.Text = user.Name;
                     txbEmail.Text = user.Email;
+                    txbTelefono.Text = appUser.Telefono;
+
                     imgPhoto.ImageUrl = user.PhotoPath;
                     if (!String.IsNullOrEmpty(user.PhotoPath))
                         imgUserPhoto.ImageUrl = user.PhotoPath;
@@ -178,11 +183,13 @@ namespace ASWebFramework.options
         private void SaveUser()
         {
             SysUser user;
+            AppUser appUser;
             //UsuarioPreferencia preferencias;
 
             try
             {
                 user = new SysUser(UserID);
+                appUser = new AppUser(UserID);
                 //preferencias = new UsuarioPreferencia(UsuarioID);
 
                 // User data
@@ -190,6 +197,8 @@ namespace ASWebFramework.options
                 user.Name = txbName.Text;
                 user.Email = txbEmail.Text;
                 user.Save();
+                appUser.Telefono = txbTelefono.Text;
+                appUser.Save();
 
                 // User preferences
 

@@ -249,6 +249,33 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revImpuesto;
 
         /// <summary>
+        /// divRetISR control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divRetISR;
+
+        /// <summary>
+        /// txbRetISRPorc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbRetISRPorc;
+
+        /// <summary>
+        /// revRetISRPorc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revRetISRPorc;
+
+        /// <summary>
         /// txbTiempoEntrega control.
         /// </summary>
         /// <remarks>
@@ -265,6 +292,15 @@ namespace ASWebFramework.UserControls.ObjectDataControls
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txbTerminosPago;
+
+        /// <summary>
+        /// txbReferencia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txbReferencia;
 
         /// <summary>
         /// btnCrearCotizacion control.

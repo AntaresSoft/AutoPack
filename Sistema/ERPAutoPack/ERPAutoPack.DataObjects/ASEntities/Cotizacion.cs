@@ -19,12 +19,15 @@ namespace ERPAutoPack.DataObjects.ASEntities
         private string _tiempo_entrega;
         private string _vigencia;
         private string _terminos_pago;
+        private string _referencia;
         private string _nota;
         private double _subtotal;
         private double _descuento_porc;
         private double _descuento;
         private double _impuesto_porc;
         private double _impuesto;
+        private double _ret_isr_porc;
+        private double _ret_isr;
         private double _total;
         private double _pago;
         private bool _desglosar_impuesto;
@@ -115,6 +118,16 @@ namespace ERPAutoPack.DataObjects.ASEntities
             get => _terminos_pago;
             set => _terminos_pago = value;
         }
+        public string Nota
+        {
+            get => _nota;
+            set => _nota = string.IsNullOrEmpty(value) ? null : value.Trim().Trim('\n');
+        }
+        public string Referencia
+        {
+            get => _referencia;
+            set => _referencia = value;
+        }
         public double Subtotal
         {
             get => _subtotal;
@@ -135,6 +148,15 @@ namespace ERPAutoPack.DataObjects.ASEntities
         public double Impuesto
         {
             get => _impuesto;
+        }
+        public double RetISRPorc
+        {
+            get => _ret_isr_porc;
+            set => _ret_isr_porc = value;
+        }
+        public double RetISR
+        {
+            get => _ret_isr;
         }
         public double Total
         {
@@ -162,11 +184,6 @@ namespace ERPAutoPack.DataObjects.ASEntities
         {
             get => _tipo_cambio;
             set => _tipo_cambio = value;
-        }
-        public string Nota
-        {
-            get => _nota;
-            set => _nota = string.IsNullOrEmpty(value) ? null : value.Trim().Trim('\n');
         }
         public bool Guardado
         {
@@ -340,15 +357,15 @@ namespace ERPAutoPack.DataObjects.ASEntities
             objName = "Cotización";
             sqlSelect = "SELECT * FROM " + tblName + " WHERE id=@id";
             sqlInsert = "INSERT INTO " + tblName + @"(registry_header_id, empresa_id, cliente_id, cliente_contacto_id, fecha, prefijo_numero, numero, descripcion,
-                    tiempo_entrega, vigencia, terminos_pago, nota,
-                    descuento_porc, impuesto_porc, desglosar_impuesto, moneda_id, tipo_cambio, folder_id)
+                    tiempo_entrega, vigencia, terminos_pago, referencia, nota,
+                    descuento_porc, impuesto_porc, ret_isr_porc, desglosar_impuesto, moneda_id, tipo_cambio, folder_id)
                 VALUES (@registry_header_id, @empresa_id, @cliente_id, @cliente_contacto_id, @fecha, @prefijo_numero, @numero, @descripcion,
-                    @tiempo_entrega, @vigencia, @terminos_pago, @nota,
-                    @descuento_porc, @impuesto_porc, @desglosar_impuesto, @moneda_id, @tipo_cambio, @folder_id)";
+                    @tiempo_entrega, @vigencia, @terminos_pago, @referencia, @nota,
+                    @descuento_porc, @impuesto_porc, @ret_isr_porc, @desglosar_impuesto, @moneda_id, @tipo_cambio, @folder_id)";
             sqlUpdate = "UPDATE " + tblName + @" SET 
                     cliente_id=@cliente_id, cliente_contacto_id=@cliente_contacto_id, fecha=@fecha, descripcion=@descripcion,
-                    tiempo_entrega=@tiempo_entrega, vigencia=@vigencia, terminos_pago=@terminos_pago, nota=@nota,
-                    subtotal=@subtotal, descuento_porc=@descuento_porc, descuento=@descuento, impuesto_porc=@impuesto_porc, desglosar_impuesto=@desglosar_impuesto,
+                    tiempo_entrega=@tiempo_entrega, vigencia=@vigencia, terminos_pago=@terminos_pago, referencia=@referencia, nota=@nota,
+                    subtotal=@subtotal, descuento_porc=@descuento_porc, descuento=@descuento, impuesto_porc=@impuesto_porc, ret_isr_porc=@ret_isr_porc, desglosar_impuesto=@desglosar_impuesto,
                     moneda_id=@moneda_id, tipo_cambio=@tipo_cambio,
                     guardado=@guardado, aprobado=@aprobado, pagado=@pagado, cancelado=@cancelado, fecha_aprobado=@fecha_aprobado, fecha_pagado=@fecha_pagado, fecha_cancelado=@fecha_cancelado,
                     aprobado_por=@aprobado_por, aprobado_por_id=@aprobado_por_id, cancelado_por_id=@cancelado_por_id,
@@ -371,12 +388,15 @@ namespace ERPAutoPack.DataObjects.ASEntities
             _tiempo_entrega = null;
             _vigencia = null;
             _terminos_pago = null;
+            _referencia = null;
             _nota = null;
             _subtotal = 0;
             _descuento_porc = 0;
             _descuento = 0;
             _impuesto_porc = 0;
             _impuesto = 0;
+            _ret_isr_porc = 0;
+            _ret_isr = 0;
             _total = 0;
             _pago = 0;
             _desglosar_impuesto = true;
@@ -430,11 +450,13 @@ namespace ERPAutoPack.DataObjects.ASEntities
             record.AddColumn("tiempo_entrega", _tiempo_entrega);
             record.AddColumn("vigencia", _vigencia);
             record.AddColumn("terminos_pago", _terminos_pago);
+            record.AddColumn("referencia", _referencia);
             record.AddColumn("nota", _nota);
             record.AddColumn("subtotal", _subtotal);
             record.AddColumn("descuento", _descuento_porc == 0 ? _descuento : _subtotal * _descuento_porc);
             record.AddColumn("descuento_porc", _descuento_porc);
             record.AddColumn("impuesto_porc", _impuesto_porc);
+            record.AddColumn("ret_isr_porc", _ret_isr_porc);
             record.AddColumn("desglosar_impuesto", _desglosar_impuesto);
             record.AddColumn("moneda_id", _moneda_id);
             record.AddColumn("tipo_cambio", _tipo_cambio);
@@ -470,12 +492,15 @@ namespace ERPAutoPack.DataObjects.ASEntities
                     case "tiempo_entrega": _tiempo_entrega = field.ValueString(); break;
                     case "vigencia": _vigencia = field.ValueString(); break;
                     case "terminos_pago": _terminos_pago = field.ValueString(); break;
+                    case "referencia": _referencia = field.ValueString(); break;
                     case "nota": _nota = field.ValueString(); break;
                     case "subtotal": _subtotal = field.ValueDouble(); break;
                     case "descuento_porc": _descuento_porc = field.ValueDouble(); break;
                     case "descuento": _descuento = field.ValueDouble(); break;
                     case "impuesto_porc": _impuesto_porc = field.ValueDouble(); break;
                     case "impuesto": _impuesto = field.ValueDouble(); break;
+                    case "ret_isr_porc": _ret_isr_porc = field.ValueDouble(); break;
+                    case "ret_isr": _ret_isr = field.ValueDouble(); break;
                     case "total": _total = field.ValueDouble(); break;
                     case "pago": _pago = field.ValueDouble(); break;
                     case "desglosar_impuesto": _desglosar_impuesto = field.ValueBoolean(); break;
