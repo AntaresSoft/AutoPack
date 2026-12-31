@@ -198,6 +198,11 @@ namespace ASWebFramework.cotizaciones
         {
             SetEditHeader(false);
         }
+
+        protected void btnTerminosCondiciones_Click(object sender, EventArgs e)
+        {
+            TerminosCondicionesControl.Open(CotizacionID);
+        }
         #endregion
 
         #region Detail
@@ -465,6 +470,7 @@ namespace ASWebFramework.cotizaciones
             btnEditHeader.Visible = !edit;
             btnSaveHeader.Visible = edit;
             btnCancelHeader.Visible = edit;
+            btnTerminosCondiciones.Visible = !edit;
 
             btnGuardar.Enabled = !edit;
 

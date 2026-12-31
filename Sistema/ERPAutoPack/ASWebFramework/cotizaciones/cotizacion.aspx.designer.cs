@@ -114,6 +114,15 @@ namespace ASWebFramework.cotizaciones
         protected global::ASWebFramework.UserControls.ObjectDataControls.ProductoControl ProductoControl;
 
         /// <summary>
+        /// TerminosCondicionesControl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ASWebFramework.UserControls.ObjectDataControls.TerminosCondicionesControl TerminosCondicionesControl;
+
+        /// <summary>
         /// AdjuntarArchivosControl control.
         /// </summary>
         /// <remarks>
@@ -697,6 +706,15 @@ namespace ASWebFramework.cotizaciones
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelHeader;
+
+        /// <summary>
+        /// btnTerminosCondiciones control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnTerminosCondiciones;
 
         /// <summary>
         /// lblErrorMessageHeader control.

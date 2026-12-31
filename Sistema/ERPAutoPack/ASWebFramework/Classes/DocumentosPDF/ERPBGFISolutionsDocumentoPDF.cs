@@ -353,7 +353,7 @@ namespace AntaresSoft
             // Términos y condiciones
             PrintTerminosCondiciones(
                 cotizacion.TerminosCondiciones,
-                marginLeft - 2,
+                marginLeft + 2,
                 topSummary + 80,
                 marginRight - marginLeft - 4,
                 font = new XFont(fontNameDefault, 6, XFontStyle.Regular));
@@ -494,7 +494,7 @@ namespace AntaresSoft
                 font, brushAutoPackDefault, rect);
             font = new XFont(fontNameDefault, 8, XFontStyle.Bold);
             rect = new XRect(marginLeft, footerTextTop + altoTexto, marginRight - marginLeft, altoTexto);
-            tf.DrawString("GRACIAS POR SU CONFIANZA!", font, brushAutoPackDefault, rect);
+            tf.DrawString("!GRACIAS POR SU CONFIANZA!", font, brushAutoPackDefault, rect);
 
             #endregion
 

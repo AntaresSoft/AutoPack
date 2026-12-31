@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/masterPages.master" AutoEventWireup="true" CodeBehind="cotizacion.aspx.cs" Inherits="ASWebFramework.cotizaciones.cotizacion" %>
 <%@ Register Src="~/UserControls/BuscadoresControls/BuscarProducto.ascx" TagPrefix="uc1" TagName="BuscarProducto" %>
 <%@ Register Src="~/UserControls/ObjectDataControls/ProductoControl.ascx" TagPrefix="uc1" TagName="ProductoControl" %>
+<%@ Register Src="~/UserControls/ObjectDataControls/TerminosCondicionesControl.ascx" TagPrefix="uc1" TagName="TerminosCondicionesControl" %>
 <%@ Register Src="~/UserControls/CustomControls/PanelComentariosControl.ascx" TagPrefix="uc1" TagName="PanelComentariosControl" %>
 <%@ Register Src="~/UserControls/CustomControls/AdjuntarArchivosControl.ascx" TagPrefix="uc1" TagName="AdjuntarArchivosControl" %>
 <%@ Register Src="~/UserControls/CustomControls/SeleccionarClienteControl.ascx" TagPrefix="uc1" TagName="SeleccionarClienteControl" %>
@@ -43,6 +44,7 @@
             <ContentTemplate>
                 <AntaresSoft:ASMessageBox ID="MessageBox" runat="server" OnButtonClick="MessageBox_ButtonClick" />  
                 <uc1:ProductoControl runat="server" ID="ProductoControl" OnSaved="ProductoControl_Saved" />
+                <uc1:TerminosCondicionesControl runat="server" id="TerminosCondicionesControl" TipoTerminoCondicion="Cotizacion" />
                 <uc1:AdjuntarArchivosControl runat="server" ID="AdjuntarArchivosControl"
                     OnArchivoAdjuntado="AdjuntarArchivosControl_ArchivoAdjuntado" OnMessageReturned="AdjuntarArchivosControl_MessageReturned" />
                 <uc1:SeleccionarClienteControl runat="server" ID="SeleccionarClienteControl" OnClienteSeleccionado="SeleccionarClienteControl_ClienteSeleccionado" 
@@ -220,6 +222,7 @@
                             <asp:Button ID="btnEditHeader" runat="server" Text="Editar" OnClick="btnEditHeader_Click" />
                             <asp:Button ID="btnSaveHeader" runat="server" Text="Guardar" CssClass="as-btn-save" ValidationGroup="Header" OnClick="btnSaveHeader_Click" />
                             <asp:Button ID="btnCancelHeader" runat="server" Text="Cancelar" CssClass="as-btn-cancel" OnClick="btnCancelHeader_Click" />
+                            <asp:Button ID="btnTerminosCondiciones" runat="server" Text="Términos y condiciones" OnClick="btnTerminosCondiciones_Click" />
                             <div class="as-error-message">
                                 <asp:Label ID="lblErrorMessageHeader" runat="server"></asp:Label>
                             </div>

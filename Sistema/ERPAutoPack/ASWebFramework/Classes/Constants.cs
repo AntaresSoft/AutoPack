@@ -98,9 +98,9 @@ namespace ASWebFramework
         {
             public static Dictionary<string, string> Areas => new Dictionary<string, string>() {
                 { "", "" },
-                //{ new Cotizacion().TermCondAreaCode, "Cotizaciones" },
+                { new Cotizacion().TermCondAreaCode, "Cotizaciones" },
                 //{ new OrdenCompra().TermCondAreaCode, "Ordenes Compra" },
-                { new Factura(ComprobanteCFDI.ComprobanteCFDIEmitidoRecibido.None).TermCondAreaCode, "Invoices" }
+                //{ new Factura(ComprobanteCFDI.ComprobanteCFDIEmitidoRecibido.None).TermCondAreaCode, "Invoices" }
             };
         }
 
